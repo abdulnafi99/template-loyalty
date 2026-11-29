@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PwaStudio — Digital Loyalty + Order PWA untuk Kedai Anda</title>
-<meta name="description" content="Sistem kad loyalti digital dan order melalui app untuk kafe & bisnes kecil. Tiada app store, imbas QR terus guna. Minta demo percuma.">
+<meta name="description" content="Sistem kad loyalti digital dan order melalui app untuk kafe & bisnes kecil. Tiada app store, imbas QR terus guna. Cuba demo sekarang.">
 <meta name="theme-color" content="#0E3B2C">
 <meta property="og:title" content="PwaStudio — Digital Loyalty + Order PWA">
-<meta property="og:description" content="Kad loyalti digital + order dari telefon untuk kafe & kedai makan. Minta demo percuma dengan jenama kedai anda.">
+<meta property="og:description" content="Kad loyalti digital + order dari telefon untuk kafe & kedai makan. Cuba demo 10 reka bentuk terus di telefon anda.">
 <meta property="og:image" content="img/reka-bentuk-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -301,7 +301,7 @@ footer small{color:var(--on-bg-2)}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(11,49,37,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.1);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transition:transform .25s}
 .mbar b{display:block;color:#fff;font-size:17px}
 .mbar small{color:var(--on-bg-2);font-size:12px}
-.mbar .btn{padding:12px 20px}
+.mbar .btn{padding:12px 18px;white-space:nowrap;flex:0 0 auto}
 .mbar.hide{transform:translateY(110%)}
 @media(max-width:760px){.mbar{display:flex}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 
@@ -316,6 +316,9 @@ footer small{color:var(--on-bg-2)}
 .demo-cta .btn{width:100%}
 .demo-cta p{margin-top:12px;color:var(--muted);font-size:14px}
 @media(max-width:860px){.dsteps{grid-template-columns:1fr}.demo-box{grid-template-columns:1fr;padding:22px}}
+.btn-ghost-d{background:#fff;color:var(--ink);border:2px solid var(--line);width:100%}
+.btn-ghost-d:hover{border-color:var(--lime-d)}
+.linkbtn{font-weight:800;color:var(--lime-d);text-decoration:underline;padding:0}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
@@ -334,7 +337,7 @@ footer small{color:var(--on-bg-2)}
     <div class="nav-links">
       <a href="#cara">Cara ia berfungsi</a><a href="#reka-bentuk">Reka bentuk</a><a href="#demo">Demo</a><a href="#soalan">Soalan</a>
     </div>
-    <button class="btn btn-sun" data-plan="demo">Minta demo</button>
+    <button class="btn btn-sun" data-plan="demo">Saya berminat</button>
   </div>
 </nav>
 
@@ -342,15 +345,15 @@ footer small{color:var(--on-bg-2)}
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="badge-sun"><i></i>Demo percuma · tanpa komitmen</span>
+      <span class="badge-sun"><i></i>Cuba demo sekarang · percuma</span>
       <h1>Pelanggan datang sekali.<br><span>Jadikan mereka datang lagi.</span></h1>
       <p>Kad cap digital dan order dari telefon untuk kafe, kedai minuman dan kedai makan. Pelanggan imbas QR, kumpul cap, dan kembali untuk ganjaran. Tak perlu app store, tak perlu kad kertas.</p>
       <div class="ctas">
-        <button class="btn btn-sun" data-plan="demo">Minta demo percuma →</button>
-        <a href="../" target="_blank" rel="noopener" class="btn btn-ghost">Cuba demo langsung</a>
+        <a href="../" target="_blank" rel="noopener" class="btn btn-sun">Cuba demo sekarang →</a>
+        <button class="btn btn-ghost" data-plan="demo">Saya berminat</button>
       </div>
       <ul class="trust">
-        <li><svg><use href="#ok"/></svg>Demo dengan jenama kedai anda</li>
+        <li><svg><use href="#ok"/></svg>Cuba demo terus di telefon</li>
         <li><svg><use href="#ok"/></svg>Kami setup untuk anda</li>
         <li><svg><use href="#ok"/></svg>Bayar sekali, tiada kontrak</li>
       </ul>
@@ -472,27 +475,28 @@ footer small{color:var(--on-bg-2)}
 <!-- 7. DEMO -->
 <section id="demo">
   <div class="wrap">
-    <span class="eyebrow">Demo percuma · tanpa komitmen</span>
-    <h2>Tengok app kedai anda sendiri sebelum buat keputusan</h2>
-    <p class="lead">Isi detail perniagaan anda, dan kami tunjukkan demo dengan nama kedai dan reka bentuk pilihan anda. Kami juga cadangkan pakej yang sesuai dengan cara kedai anda berniaga.</p>
+    <span class="eyebrow">Cuba dulu, baru buat keputusan</span>
+    <h2>Cuba demo sendiri. Berkenan? Kita bincang di WhatsApp.</h2>
+    <p class="lead">Demo app dan dashboard admin boleh dibuka sekarang di telefon atau komputer anda. Tukar antara 10 reka bentuk, cuba kad cap, ganjaran dan order seperti pelanggan sebenar.</p>
     <div class="dsteps">
-      <div class="dstep rv"><span class="n">1</span><h3>Isi detail perniagaan</h3><p>Nama kedai, jenis bisnes, lokasi dan reka bentuk pilihan. Ambil masa kira-kira 2 minit.</p></div>
-      <div class="dstep rv"><span class="n">2</span><h3>Hantar ke WhatsApp</h3><p>Borang dihantar terus kepada kami. Kami balas untuk tetapkan masa demo yang sesuai dengan anda.</p></div>
-      <div class="dstep rv"><span class="n">3</span><h3>Demo &amp; cadangan sistem</h3><p>Kami tunjuk app dengan jenama kedai anda, terangkan pakej dan harga, dan susun sistem ikut keperluan kedai.</p></div>
+      <div class="dstep rv"><span class="n">1</span><h3>Cuba demo</h3><p>Buka demo app dan dashboard admin. Cuba setiap skrin dan tukar reka bentuk sesuka hati.</p></div>
+      <div class="dstep rv"><span class="n">2</span><h3>Pilih reka bentuk &amp; isi detail kedai</h3><p>Berkenan? Tekan "Saya berminat", pilih reka bentuk dan isi detail kedai. Kira-kira 2 minit.</p></div>
+      <div class="dstep rv"><span class="n">3</span><h3>Bincang di WhatsApp</h3><p>Borang dihantar terus kepada kami. Kita bincang pakej, harga dan setup untuk kedai anda di WhatsApp.</p></div>
     </div>
     <div class="demo-box rv">
       <div>
-        <h3>Dalam sesi demo, anda akan:</h3>
+        <h3>Apa yang boleh anda cuba dalam demo:</h3>
         <ul class="list">
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Lihat app loyalti dengan nama dan reka bentuk pilihan kedai anda</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Cuba sendiri kad cap, ganjaran dan order dari telefon</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Lihat dashboard admin: imbas QR ahli, order masuk, laporan</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Dapat cadangan pakej dan harga ikut saiz kedai anda</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>10 reka bentuk: tukar dengan butang palet di skrin utama</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Kad cap, point, tahap ahli dan tebus ganjaran</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Menu, add-on, pickup &amp; pre-order (pakej Loyalty + Order)</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Dashboard admin: imbas QR ahli, order masuk, menu &amp; promosi</li>
         </ul>
       </div>
       <div class="demo-cta">
-        <button class="btn btn-sun" data-plan="demo">Minta demo percuma →</button>
-        <p>Tiada bayaran, tiada komitmen.<br>Kami hubungi anda melalui WhatsApp.</p>
+        <a href="../" target="_blank" rel="noopener" class="btn btn-sun">Buka demo app →</a>
+        <a href="../admin" target="_blank" rel="noopener" class="btn btn-ghost-d" style="margin-top:10px">Buka demo admin</a>
+        <p>PIN admin demo: <b>1234</b><br>Dah cuba? <button class="linkbtn" data-plan="demo">Saya berminat →</button></p>
       </div>
     </div>
     <div class="guarantee rv">
@@ -587,11 +591,11 @@ footer small{color:var(--on-bg-2)}
     <div class="faq">
       <details><summary>Saya tak pandai teknologi. Boleh guna ke?</summary><p>Boleh. Kami yang setup app, logo, warna dan menu untuk anda. Anda cuma imbas QR pelanggan di kaunter dan tekan butang. Kalau tersangkut, WhatsApp kami terus.</p></details>
       <details><summary>Pelanggan perlu muat turun app?</summary><p>Tidak. Ia app web (PWA). Pelanggan imbas QR dan app terus dibuka di pelayar. Mereka juga boleh "Tambah ke skrin utama" supaya ia nampak macam app biasa, di Android dan iPhone.</p></details>
-      <details><summary>Berapa harganya?</summary><p>Bayaran sekali sahaja, dan harga bergantung pada pakej: Sistem Loyalty, atau Loyalty + Order. Kami terangkan pakej dan harga semasa demo, tanpa komitmen. Maintenance bulanan RM30 atau RM50 hanyalah pilihan selepas 30 hari pertama.</p></details>
+      <details><summary>Berapa harganya?</summary><p>Bayaran sekali sahaja, dan harga bergantung pada pakej: Sistem Loyalty, atau Loyalty + Order. Tekan "Saya berminat" dan kami terangkan pakej dan harga di WhatsApp, tanpa komitmen. Maintenance bulanan RM30 atau RM50 hanyalah pilihan selepas 30 hari pertama.</p></details>
       <details><summary>Boleh guna logo dan warna kedai sendiri?</summary><p>Boleh. Branding logo dan warna kedai termasuk dalam semua pakej, dan anda boleh pilih satu daripada 10 reka bentuk.</p></details>
       <details><summary>Saya ambil Loyalty dulu. Boleh tambah Order kemudian?</summary><p>Boleh. Hubungi kami untuk naik taraf ke pakej Loyalty + Order. Kami akan beritahu caj naik taraf.</p></details>
       <details><summary>Bila data pelanggan kedai saya mula disimpan?</summary><p>Selepas pembayaran disahkan, kami masukkan sistem backend (pangkalan data) untuk kedai anda. Ia menyimpan data ahli, point, cap dan order, dan menyegerakkannya antara telefon pelanggan dan dashboard admin. Pautan demo di halaman ini hanyalah contoh paparan, dan data demo disimpan dalam pelayar sahaja.</p></details>
-      <details><summary>Bagaimana nak mula?</summary><p>Tekan "Minta demo percuma", isi detail perniagaan anda dan hantar ke WhatsApp kami. Kami balas untuk tetapkan masa demo. Selepas demo, kalau anda setuju, kami maklumkan cara bayaran dan mula setup. Tiada bayaran semasa minta demo.</p></details>
+      <details><summary>Bagaimana nak mula?</summary><p>Cuba demo app dan dashboard admin dahulu. Kalau berkenan, tekan "Saya berminat", pilih reka bentuk, isi detail kedai dan hantar ke WhatsApp kami. Kita bincang pakej dan harga di WhatsApp, kemudian kami mula setup selepas pembayaran.</p></details>
       <details><summary>Ada diskaun untuk maintenance?</summary><p>Ada. Bayar 6 bulan sekali gus untuk diskaun 10%, atau bayar 12 bulan dan dapat 2 bulan percuma. Loyalty: 6 bulan RM162, 12 bulan RM300. Loyalty + Order: 6 bulan RM270, 12 bulan RM500.</p></details>
       <details><summary>Apa termasuk dalam 30 hari bug fix percuma?</summary><p>Pembaikan masalah pada fungsi sistem asal dalam tempoh 30 hari selepas app diserahkan. Perubahan seperti tambah item, tukar reka bentuk atau fungsi baharu dicaj mengikut jadual caj tambahan.</p></details>
     </div>
@@ -602,11 +606,12 @@ footer small{color:var(--on-bg-2)}
 <section style="padding-top:0">
   <div class="wrap">
     <div class="cta-final rv">
-      <span class="tag tag-dark">Demo percuma · tanpa komitmen</span>
+      <span class="tag tag-dark">Cuba demo · bincang di WhatsApp</span>
       <h2 style="margin-top:14px">Setiap hari tanpa sistem loyalti, ada pelanggan yang tak kembali.</h2>
-      <p>Minta demo sekarang. Isi detail perniagaan dalam 2 minit, dan kami tunjukkan app kedai anda sendiri.</p>
+      <p>Cuba demo sekarang. Berkenan? Pilih reka bentuk, isi detail kedai dalam 2 minit, dan kita bincang di WhatsApp.</p>
       <div class="row">
-        <button class="btn btn-dark" data-plan="demo">Minta demo percuma →</button>
+        <a href="../" target="_blank" rel="noopener" class="btn" style="background:#fff">Cuba demo</a>
+        <button class="btn btn-dark" data-plan="demo">Saya berminat →</button>
       </div>
       <p class="small-q">Ada soalan dulu? <a href="https://wa.me/60196971080?text=Salam%20PwaStudio%2C%20saya%20ada%20soalan%20tentang%20sistem%20loyalty%20%2F%20order." target="_blank" rel="noopener">WhatsApp kami</a></p>
     </div>
@@ -623,16 +628,16 @@ footer small{color:var(--on-bg-2)}
 
 <!-- bar CTA melekat (telefon) -->
 <div class="mbar" id="mbar">
-  <div><b>Demo percuma</b><small>tanpa komitmen · balas melalui WhatsApp</small></div>
-  <button class="btn btn-sun" data-plan="demo">Minta demo</button>
+  <div><b>Dah cuba demo?</b><small>pilih reka bentuk · bincang di WhatsApp</small></div>
+  <button class="btn btn-sun" data-plan="demo">Saya berminat</button>
 </div>
 
 <!-- borang peniaga -->
 <div class="modal" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT">
   <form class="sheet" id="subForm" novalidate>
     <button type="button" class="x" data-close aria-label="Tutup">×</button>
-    <h3 id="payT">Minta Demo Percuma</h3>
-    <p class="intro">Isi detail perniagaan anda dan hantar ke WhatsApp kami. Kami akan balas untuk tetapkan masa demo dan susun sistem ikut keperluan kedai anda. Tiada bayaran, tiada komitmen.</p>
+    <h3 id="payT">Saya Berminat</h3>
+    <p class="intro">Dah cuba demo? Pilih reka bentuk, isi detail kedai, dan hantar ke WhatsApp kami. Kita bincang pakej, harga dan setup di sana. Tiada bayaran, tiada komitmen.</p>
 
     <!-- 1. minat & demo -->
     <div class="blk">
@@ -641,12 +646,6 @@ footer small{color:var(--on-bg-2)}
         <button type="button" data-p="loyalty">Loyalty<small>kad cap &amp; ganjaran</small></button>
         <button type="button" data-p="combo">Loyalty + Order<small>tambah order telefon</small></button>
         <button type="button" data-p="unsure">Belum pasti<small>cadangkan untuk saya</small></button>
-      </div>
-      <div class="row2">
-        <div><label for="fHow">Cara demo</label>
-          <select id="fHow"><option>Video call WhatsApp</option><option>Google Meet</option><option>Jumpa di kedai</option><option>Hantar video demo sahaja</option></select></div>
-        <div><label for="fWhen">Masa sesuai</label>
-          <select id="fWhen"><option>Pagi (9–12)</option><option>Petang (2–5)</option><option>Malam (8–10)</option><option>Hujung minggu</option></select></div>
       </div>
     </div>
 
@@ -678,7 +677,7 @@ footer small{color:var(--on-bg-2)}
 
     <!-- 3. reka bentuk -->
     <div class="blk">
-      <div class="blk-h"><i>3</i>Reka bentuk untuk demo <span class="req">*</span></div>
+      <div class="blk-h"><i>3</i>Reka bentuk pilihan <span class="req">*</span></div>
       <div class="tpick" id="tpick" role="radiogroup" aria-label="Reka bentuk"></div>
       <label>Warna jenama kedai <span class="opt">(pilihan)</span></label>
       <div class="colors"><input type="color" id="fColor" value="#6CCB4F" aria-label="Warna jenama"><span id="colorTxt">Tiada (ikut reka bentuk)</span></div>
@@ -689,16 +688,16 @@ footer small{color:var(--on-bg-2)}
     <!-- 4. hantar -->
     <div class="blk">
       <div class="blk-h"><i>4</i>Hantar</div>
-      <p class="intro">Tekan butang di bawah untuk hantar borang ke WhatsApp kami. Kami akan balas untuk sahkan masa demo.</p>
+      <p class="intro">Tekan butang di bawah untuk hantar borang ke WhatsApp kami. Kami akan balas untuk bincang pakej dan harga.</p>
     </div>
 
     <div class="err" id="err"></div>
     <button type="submit" class="btn wa" id="waBtn">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-      Hantar &amp; minta demo di WhatsApp
+      Hantar &amp; bincang di WhatsApp
     </button>
     <a class="alt-link" id="waAlt" target="_blank" rel="noopener">atau buka chat WhatsApp PwaStudio terus</a>
-    <p class="fine">Maklumat anda hanya digunakan untuk menghubungi anda tentang demo ini.</p>
+    <p class="fine">Maklumat anda hanya digunakan untuk menghubungi anda tentang langganan ini.</p>
   </form>
 </div>
 
@@ -755,10 +754,8 @@ $("planSeg").addEventListener("click", e => { const b = e.target.closest("[data-
 function themeName(){ const t = THEMES.find(x => x[0] === S.theme); return t ? `${t[1]} (?tema=${t[0]})` : "-"; }
 function waText(){
   return [
-    "*Permintaan Demo PwaStudio*",
+    "*Saya Berminat · PwaStudio*",
     `Minat: ${INTEREST[S.plan]}`,
-    `Cara demo: ${val("fHow")}`,
-    `Masa sesuai: ${val("fWhen")}`,
     "",
     "*Detail kedai*",
     `Nama kedai: ${val("fShop")}`,
@@ -774,7 +771,7 @@ function waText(){
     `Warna jenama: ${S.color || "ikut reka bentuk"}`,
     `Catatan: ${val("fNote") || "-"}`,
     "",
-    "Saya nak minta demo. Mohon hubungi saya untuk tetapkan masa."
+    "Saya dah cuba demo dan berminat. Boleh kita bincang pakej dan harga?"
   ].join("\n");
 }
 const waLink = () => `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(waText());
