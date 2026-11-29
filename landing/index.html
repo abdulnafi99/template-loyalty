@@ -263,6 +263,45 @@ footer small{color:var(--on-bg-2)}
 .alt-link{display:block;text-align:center;margin-top:10px;font-size:14px;font-weight:700;color:var(--lime-d);text-decoration:underline}
 .fine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
 .btn[disabled]{opacity:.45;pointer-events:none}
+
+/* conversion sections */
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;font-weight:600;color:var(--on-bg-2)}
+.trust li{display:flex;align-items:center;gap:6px}
+.trust svg{width:16px;height:16px;color:var(--lime)}
+.pain{background:var(--bg-2)}
+.pain h2{color:#fff;max-width:760px}
+.pain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.pcard-pain{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:24px}
+.pcard-pain b{display:block;color:#fff;font-size:18px;margin-bottom:8px}
+.pcard-pain p{color:var(--on-bg-2);font-size:15px}
+.bridge{margin-top:28px;font-size:19px;color:var(--on-bg);max-width:760px;border-left:4px solid var(--sun);padding-left:18px}
+.bridge b{color:var(--sun)}
+@media(max-width:860px){.pain-grid{grid-template-columns:1fr}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.how-step{background:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:18px;box-shadow:0 20px 40px -30px rgba(5,30,20,.4)}
+.how-step img{width:62%;margin:0 auto;border-radius:20px;border:6px solid #0B1A14;box-shadow:0 18px 30px -16px rgba(5,30,20,.5)}
+.how-step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--lime);font-weight:800;margin-bottom:10px}
+.how-step h3{font-size:20px;margin-bottom:6px}
+.how-step p{color:var(--muted);font-size:15px}
+@media(max-width:860px){.how{grid-template-columns:1fr}.how-step{flex-direction:row;align-items:center}.how-step img{width:110px;flex:0 0 110px;margin:0}}
+.cmp-wrap{margin-top:30px;overflow-x:auto;background:#fff;border-radius:22px;box-shadow:0 20px 40px -30px rgba(5,30,20,.4)}
+.cmp{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-size:14px;color:var(--muted);font-weight:700}
+.cmp td:first-child{font-weight:700}
+.cmp .us{background:#EEF8EA}
+.cmp thead .us{background:var(--ink);color:var(--lime);border-radius:14px 14px 0 0}
+.cmp tr:last-child td{border-bottom:0}
+.cta-note{text-align:center;margin-top:20px;color:var(--on-bg-2);font-size:15px}
+.small-q{margin:18px 0 0!important;font-size:15px!important}
+.small-q a{font-weight:800;text-decoration:underline}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(11,49,37,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.1);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transition:transform .25s}
+.mbar b{display:block;color:#fff;font-size:17px}
+.mbar small{color:var(--on-bg-2);font-size:12px}
+.mbar .btn{padding:12px 20px}
+.mbar.hide{transform:translateY(110%)}
+@media(max-width:760px){.mbar{display:flex}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
@@ -279,176 +318,202 @@ footer small{color:var(--on-bg-2)}
   <div class="wrap">
     <a href="#" class="brand"><span class="logo">P</span><span>PwaStudio<small>Digital Solutions for Everyday Business</small></span></a>
     <div class="nav-links">
-      <a href="#ciri">Ciri</a><a href="#reka-bentuk">Reka bentuk</a><a href="#harga">Harga</a><a href="#soalan">Soalan</a>
+      <a href="#cara">Cara ia berfungsi</a><a href="#reka-bentuk">Reka bentuk</a><a href="#harga">Harga</a><a href="#soalan">Soalan</a>
     </div>
-    <a href="#harga" class="btn btn-sun">Langgan</a>
+    <a href="#harga" class="btn btn-sun">Tempah slot</a>
   </div>
 </nav>
 
+<!-- 1. HERO: hasil yang pemilik kedai mahu -->
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="badge-sun"><i></i>Harga Perkenalan · 5 Kedai Pertama</span>
-      <h1>Digital Loyalty<br><span>+ Order PWA</span></h1>
-      <p>Tarik pelanggan datang semula dengan ganjaran digital. Pelanggan boleh order terus dari telefon dan ambil tanpa beratur.</p>
-      <div class="chips">
-        <span class="chip"><svg><use href="#ok"/></svg>Tiada app store</span>
-        <span class="chip"><svg><use href="#ok"/></svg>Imbas QR terus guna</span>
-        <span class="chip"><svg><use href="#ok"/></svg>10 reka bentuk premium</span>
-      </div>
+      <span class="badge-sun"><i></i>Harga perkenalan untuk 5 kedai pertama sahaja</span>
+      <h1>Pelanggan datang sekali.<br><span>Jadikan mereka datang lagi.</span></h1>
+      <p>Kad cap digital dan order dari telefon untuk kafe, kedai minuman dan kedai makan. Pelanggan imbas QR, kumpul cap, dan kembali untuk ganjaran. Tak perlu app store, tak perlu kad kertas.</p>
       <div class="ctas">
-        <a href="#harga" class="btn btn-sun">Lihat pakej &amp; harga →</a>
-        <a href="../" target="_blank" rel="noopener" class="btn btn-ghost">Cuba demo app</a>
+        <a href="#harga" class="btn btn-sun">Tempah slot harga perkenalan →</a>
+        <a href="../" target="_blank" rel="noopener" class="btn btn-ghost">Cuba demo langsung</a>
       </div>
-      <div class="from">Bermula <b>RM99</b> · bayaran sekali sahaja</div>
+      <ul class="trust">
+        <li><svg><use href="#ok"/></svg>Bayar sekali dari RM99</li>
+        <li><svg><use href="#ok"/></svg>30 hari bug fix percuma</li>
+        <li><svg><use href="#ok"/></svg>Kami setup untuk anda</li>
+      </ul>
     </div>
     <div style="position:relative">
       <div class="phone">
         <video src="img/reka-bentuk.mp4" poster="img/reka-bentuk-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pratonton 10 reka bentuk app"></video>
       </div>
-      <div class="float f1"><span class="dot" style="background:#FFF4D1">⭐</span><span>Kad cap 7/10<small>3 lagi → percuma</small></span></div>
+      <div class="float f1"><span class="dot" style="background:#FFF4D1">⭐</span><span>Kad cap 7/10<small>3 lagi → minuman percuma</small></span></div>
       <div class="float f2"><span class="dot" style="background:#E3F4DC">✅</span><span>Order #128<small>Siap untuk diambil</small></span></div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="stats rv">
-      <div class="stat"><b>0</b><span>muat turun app store diperlukan</span></div>
-      <div class="stat"><b>10</b><span>reka bentuk boleh dipilih</span></div>
-      <div class="stat"><b>30 hari</b><span>bug fix percuma</span></div>
-      <div class="stat"><b>RM99</b><span>harga permulaan, sekali bayar</span></div>
     </div>
   </div>
 </header>
 
-<section id="ciri" class="light">
+<!-- 2. MASALAH -->
+<section class="pain">
   <div class="wrap">
-    <span class="eyebrow">Apa yang anda dapat</span>
-    <h2>Satu sistem, dua kuasa</h2>
-    <p class="lead">Mula dengan kad loyalti digital. Bila bersedia, tambah order melalui app supaya pelanggan boleh pesan dan ambil tanpa beratur.</p>
+    <span class="eyebrow">Kenal situasi ni?</span>
+    <h2>Pelanggan suka kedai anda.<br>Tapi mereka lupa untuk kembali.</h2>
+    <div class="pain-grid">
+      <div class="pcard-pain rv"><b>🧾 Kad cap kertas hilang</b><p>Pelanggan lupa bawa, kad terkoyak atau tercicir. Cap yang dikumpul hilang, dan sebab untuk kembali pun hilang.</p></div>
+      <div class="pcard-pain rv"><b>👋 Datang sekali, terus senyap</b><p>Anda tak ada cara untuk ingatkan mereka. Tiada nama, tiada nombor, tiada sebab untuk mereka pilih kedai anda minggu depan.</p></div>
+      <div class="pcard-pain rv"><b>⏳ Waktu puncak, barisan panjang</b><p>Ada pelanggan yang beredar bila nampak barisan. Jualan terlepas di depan mata.</p></div>
+    </div>
+    <p class="bridge rv">Pelanggan tetap ialah aset paling bernilai kedai anda. Mereka dah kenal produk anda, dan mereka bawa kawan. <b>Anda cuma perlu beri mereka sebab untuk kembali.</b></p>
+  </div>
+</section>
+
+<!-- 3. PENYELESAIAN: cara ia berfungsi -->
+<section id="cara" class="light">
+  <div class="wrap">
+    <span class="eyebrow">Penyelesaiannya</span>
+    <h2>App loyalti kedai anda sendiri, dalam 3 langkah mudah</h2>
+    <p class="lead">Pelanggan tak perlu muat turun apa-apa. Mereka imbas QR di kaunter, dan app jenama kedai anda terus dibuka di telefon.</p>
+    <div class="how">
+      <div class="how-step rv"><img src="img/promo.webp" alt="Skrin utama app dengan point dan promosi" loading="lazy" width="390" height="844"><div><span class="n">1</span><h3>Imbas &amp; jadi ahli</h3><p>Pelanggan imbas QR di kaunter atau meja. Sekali tekan, mereka jadi ahli kedai anda.</p></div></div>
+      <div class="how-step rv"><img src="img/promo-cap.webp" alt="Skrin kad cap digital dan kod QR ahli" loading="lazy" width="390" height="844"><div><span class="n">2</span><h3>Kumpul cap &amp; point</h3><p>Setiap pembelian dapat cap dan point. Kad cap sentiasa ada dalam telefon, tak boleh hilang.</p></div></div>
+      <div class="how-step rv"><img src="img/addon.webp" alt="Skrin order item dengan add-on" loading="lazy" width="390" height="844"><div><span class="n">3</span><h3>Kembali untuk ganjaran</h3><p>Kad penuh, tebus minuman percuma. Dengan add-on Order, mereka pesan dari telefon dan ambil tanpa beratur.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. MANFAAT -->
+<section id="ciri" class="light" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Apa yang kedai anda dapat</span>
+    <h2>Lebih banyak kunjungan semula. Kurang kerja di kaunter.</h2>
     <div class="feat-grid">
       <div class="fcard rv">
         <div>
-          <span class="tag tag-dark">Sistem Loyalty</span>
-          <h3>Pelanggan datang semula</h3>
+          <span class="tag tag-dark">Sistem Loyalty · RM99</span>
+          <h3>Pelanggan ada sebab untuk kembali</h3>
           <ul class="list">
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Digital Loyalty Card</li>
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Digital Stamp System</li>
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Redeem Reward</li>
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Customer &amp; Admin Dashboard</li>
-            <li><span class="check"><svg><use href="#ok"/></svg></span>QR Code akses aplikasi</li>
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Branding logo &amp; warna kedai</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Kad cap digital</b>: pelanggan nampak berapa cap lagi untuk ganjaran</span></li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Point &amp; tahap ahli</b> (Silver, Gold, Platinum) yang buat mereka rasa dihargai</span></li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Tebus ganjaran</b> dengan kod baucar, tiada penipuan cap</span></li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Logo &amp; warna kedai anda</b>, bukan jenama orang lain</span></li>
           </ul>
         </div>
-        <img src="img/promo-cap.webp" alt="Skrin kad cap dan point" loading="lazy" width="390" height="844">
+        <img src="img/promo-cap.webp" alt="Kad cap digital" loading="lazy" width="390" height="844">
       </div>
       <div class="fcard alt rv">
         <div>
-          <span class="tag tag-lime">Add-On: Order Melalui App</span>
-          <h3>Order tanpa beratur</h3>
+          <span class="tag tag-lime">+ Order Melalui App</span>
+          <h3>Jual lebih tanpa tambah staf</h3>
           <ul class="list">
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Menu digital (sehingga 30 item)</li>
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Pilihan saiz &amp; add-on</li>
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Pre-order &amp; pickup</li>
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Order masuk di admin dashboard</li>
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Status order masa nyata</li>
-            <li><span class="check"><svg><use href="#ok"/></svg></span>Sejarah order &amp; stamp automatik</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Menu digital</b> dengan saiz &amp; add-on, sehingga 30 item</span></li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Pickup &amp; pre-order</b>: pelanggan pilih masa ambil, anda sediakan awal</span></li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Status order masa nyata</b>: kurang soalan "dah siap belum?"</span></li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Cap masuk automatik</b> setiap kali order</span></li>
           </ul>
         </div>
-        <img src="img/addon.webp" alt="Skrin pilihan add-on item" loading="lazy" width="390" height="844">
+        <img src="img/checkout.webp" alt="Skrin troli dengan pilihan masa ambil" loading="lazy" width="390" height="844">
       </div>
     </div>
     <div class="admin-shot rv">
       <div>
         <span class="tag tag-sun">Dashboard Admin</span>
-        <h3>Kawal kedai dari satu skrin</h3>
-        <p>Lihat ringkasan jualan, imbas QR ahli di kaunter, urus order masuk dan semak bukti bayaran. Ubah menu, ganjaran dan promosi tanpa sentuh kod.</p>
+        <h3>Anda tahu siapa pelanggan setia anda</h3>
+        <p>Lihat jualan, ahli teratas dan order masuk dari satu skrin. Imbas QR ahli di kaunter, tukar menu, ganjaran dan promosi sendiri tanpa sentuh kod.</p>
       </div>
       <img src="img/admin.webp" alt="Dashboard admin" loading="lazy" width="1280" height="800">
     </div>
   </div>
 </section>
 
+<!-- 5. REKA BENTUK -->
 <section id="reka-bentuk" class="designs">
   <div class="wrap">
-    <span class="eyebrow">Pilih gaya kedai anda</span>
-    <h2>10 reka bentuk premium</h2>
-    <p class="lead">Setiap reka bentuk ada warna, fon dan gaya kad sendiri. Ketik mana-mana untuk cuba demo langsung.</p>
+    <span class="eyebrow">Nampak premium dari hari pertama</span>
+    <h2>10 reka bentuk. Pilih yang paling kena dengan kedai anda.</h2>
+    <p class="lead">Dari kafe minimalis hingga kedai ramen. Ketik mana-mana reka bentuk untuk cuba demo langsung di telefon anda.</p>
     <div class="rail" id="rail"></div>
     <div class="rail-ctl"><button aria-label="Sebelum" data-dir="-1">←</button><button aria-label="Seterusnya" data-dir="1">→</button></div>
   </div>
 </section>
 
-<section class="light" id="cara">
+<!-- 6. PERBANDINGAN -->
+<section class="light">
   <div class="wrap">
-    <span class="eyebrow">Cara mula</span>
-    <h2>Siap dalam 4 langkah</h2>
-    <div class="steps">
-      <div class="step rv"><h3>Pilih pakej</h3><p>Loyalty sahaja, atau combo Loyalty + Order.</p></div>
-      <div class="step rv"><h3>Isi borang peniaga</h3><p>Isi detail kedai dan pilih satu daripada 10 reka bentuk. Tiada bayaran semasa isi borang.</p></div>
-      <div class="step rv"><h3>Hantar ke WhatsApp</h3><p>Borang dihantar terus ke WhatsApp kami. Kami sahkan pesanan dan maklumkan cara bayaran.</p></div>
-      <div class="step rv"><h3>Setup backend, mula guna</h3><p>Selepas bayaran disahkan, kami sambungkan sistem backend (pangkalan data pelanggan) dan setup app kedai anda. Pelanggan imbas QR dan terus guna.</p></div>
+    <span class="eyebrow">Kenapa PwaStudio</span>
+    <h2>Lebih murah daripada bina app. Lebih berkesan daripada kad kertas.</h2>
+    <div class="cmp-wrap rv">
+      <table class="cmp">
+        <thead><tr><th></th><th>Kad cap kertas</th><th>Bina app sendiri</th><th class="us">PwaStudio</th></tr></thead>
+        <tbody>
+          <tr><td>Kos permulaan</td><td>Cetak berulang kali</td><td>Mahal &amp; ambil masa lama</td><td class="us"><b>Dari RM99, sekali bayar</b></td></tr>
+          <tr><td>Pelanggan perlu muat turun app</td><td>—</td><td>Ya, dari app store</td><td class="us"><b>Tidak, imbas QR sahaja</b></td></tr>
+          <tr><td>Kad hilang / lupa bawa</td><td>Selalu berlaku</td><td>Tidak</td><td class="us"><b>Tidak, ada dalam telefon</b></td></tr>
+          <tr><td>Order &amp; pickup dari telefon</td><td>Tidak</td><td>Kos tambahan</td><td class="us"><b>Ya, dalam pakej RM250</b></td></tr>
+          <tr><td>Jenama &amp; warna kedai sendiri</td><td>Ya</td><td>Ya</td><td class="us"><b>Ya, 10 reka bentuk</b></td></tr>
+          <tr><td>Bantuan bila ada masalah</td><td>—</td><td>Bergantung developer</td><td class="us"><b>WhatsApp terus kepada kami</b></td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
 
+<!-- 7. TAWARAN / HARGA -->
 <section id="harga">
   <div class="wrap">
     <span class="eyebrow">Harga perkenalan · 5 kedai pertama</span>
-    <h2>Bayar sekali. Guna terus.</h2>
-    <p class="lead">Tiada yuran bulanan wajib. Maintenance bulanan adalah pilihan selepas 30 hari.</p>
+    <h2>Bayar sekali. Pelanggan kembali setiap minggu.</h2>
+    <p class="lead">Satu pelanggan tetap yang datang seminggu sekali sudah lebih daripada menampung kos sistem ini. Tiada yuran bulanan wajib.</p>
     <div class="price-grid">
       <div class="pcard rv">
-        <span class="tag tag-dark" style="align-self:flex-start">Pakej Pengenalan</span>
+        <span class="tag tag-dark" style="align-self:flex-start">Mula di sini</span>
         <h3>Sistem Loyalty</h3>
         <div class="amt">RM99</div>
         <span class="once" style="align-self:flex-start">Bayaran sekali sahaja</span>
         <hr>
         <ul class="list">
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Digital Loyalty Card &amp; Stamp</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Redeem Reward</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Customer Dashboard</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Admin Dashboard asas</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>QR Code akses aplikasi</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Branding logo &amp; warna kedai</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>30 hari bug fix percuma</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Kad cap digital &amp; point</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Tebus ganjaran dengan kod baucar</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Dashboard pelanggan &amp; admin</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>QR kod untuk kaunter</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Logo &amp; warna kedai anda</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Setup oleh kami + 30 hari bug fix percuma</li>
         </ul>
-        <button class="btn btn-dark" data-plan="loyalty">Langgan Loyalty · RM99</button>
+        <button class="btn btn-dark" data-plan="loyalty">Pilih Loyalty · RM99</button>
       </div>
       <div class="pcard best rv">
-        <span class="ribbon">★ Paling berbaloi</span>
+        <span class="ribbon">★ Pilihan kebanyakan kedai</span>
         <span class="tag tag-dark" style="align-self:flex-start">Pakej Lengkap</span>
         <h3>Loyalty + Order</h3>
         <div class="amt">RM250</div>
         <span class="once" style="align-self:flex-start">Bayaran sekali sahaja</span>
         <hr>
         <ul class="list">
-          <li><span class="check"><svg><use href="#ok"/></svg></span><b>Semua dalam Sistem Loyalty</b></li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Menu digital (sehingga 30 item)</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Pilihan saiz &amp; add-on</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Pre-order &amp; pickup</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Order masuk di admin &amp; status masa nyata</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Sejarah order &amp; stamp automatik</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>30 hari bug fix percuma</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span><b>Semua dalam Sistem Loyalty, tambah:</b></li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Menu digital dengan saiz &amp; add-on (30 item)</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Pickup &amp; pre-order dari telefon</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Order masuk di dashboard, status masa nyata</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Sejarah order &amp; cap automatik</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Setup oleh kami + 30 hari bug fix percuma</li>
         </ul>
-        <button class="btn btn-dark" data-plan="combo">Langgan Combo · RM250</button>
+        <button class="btn btn-dark" data-plan="combo">Pilih Loyalty + Order · RM250</button>
       </div>
     </div>
     <div class="guarantee rv">
       <div class="shield"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-      <div><b>30 hari bug fix percuma untuk semua pakej</b><p>Kalau ada masalah pada sistem asal dalam 30 hari pertama, kami baiki tanpa caj.</p></div>
+      <div><b>Tanpa risiko: 30 hari bug fix percuma</b><p>Kalau ada masalah pada sistem dalam 30 hari pertama, kami baiki tanpa caj. Anda tak perlu risau tentang teknikal.</p></div>
     </div>
     <div class="guarantee rv" style="border-color:rgba(108,203,79,.6)">
       <div class="shield" style="background:var(--lime);color:#0B2A12"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
-      <div><b>Backend pangkalan data pelanggan disediakan selepas pembayaran</b><p>Sebaik bayaran disahkan, kami masukkan sistem backend untuk menyimpan data pelanggan kedai anda: ahli, point, cap dan order. Data disegerakkan antara telefon pelanggan dan dashboard admin.</p></div>
+      <div><b>Pangkalan data pelanggan disediakan untuk anda</b><p>Selepas pembayaran disahkan, kami masukkan sistem backend untuk simpan data ahli, point, cap dan order kedai anda, disegerakkan antara telefon pelanggan dan dashboard admin.</p></div>
     </div>
+    <p class="cta-note rv">Tiada bayaran semasa tempah. Isi borang ringkas, dan kami hubungi anda melalui WhatsApp.</p>
   </div>
 </section>
 
+<!-- 8. MAINTENANCE -->
 <section class="light" id="maintenance">
   <div class="wrap">
     <span class="eyebrow">Pilihan selepas 30 hari</span>
-    <h2>Maintenance bulanan</h2>
-    <p class="lead">Pilihan, bukan wajib. Untuk kedai yang mahu sistem sentiasa dipantau dan dibantu.</p>
+    <h2>Mahu kami jaga sistem anda? Ada maintenance bulanan.</h2>
+    <p class="lead">Pilihan, bukan wajib. Untuk kedai yang mahu sistem sentiasa dipantau dan bantuan teknikal bila-bila masa.</p>
     <div class="mgrid">
       <div class="mbox rv"><span>Loyalty sahaja</span><b>RM30</b><small>/ bulan</small></div>
       <div class="mbox hl rv"><span>Loyalty + Order</span><b>RM50</b><small>/ bulan</small></div>
@@ -491,11 +556,11 @@ footer small{color:var(--on-bg-2)}
           </dl>
         </div>
       </div>
-      <p class="note">Pilih bayaran pukal semasa maintenance bermula atau bila-bila masa selepas itu; terma penuh dimaklumkan melalui WhatsApp.</p>
+      <p class="note">Pilih bayaran pukal semasa maintenance bermula atau bila-bila masa selepas itu. Terma penuh dimaklumkan melalui WhatsApp.</p>
     </div>
     <div class="two">
       <div class="panel rv">
-        <h3>Perbezaan caj</h3>
+        <h3>Caj tambahan (jika perlu)</h3>
         <div class="fee">Bug fix sistem asal<span class="pill inc">Termasuk maintenance</span></div>
         <div class="fee">Bantuan teknikal<span class="pill inc">Termasuk maintenance</span></div>
         <div class="fee">Tukar warna / logo kecil<span class="pill">RM10 – RM20</span></div>
@@ -505,44 +570,48 @@ footer small{color:var(--on-bg-2)}
         <div class="fee">Redesign keseluruhan<span class="pill">Sebut harga</span></div>
       </div>
       <div class="panel rv">
-        <h3>Kenapa pilih PwaStudio?</h3>
+        <h3>Apa yang kami janjikan</h3>
         <ul class="list">
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Moden &amp; mudah digunakan</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Reka bentuk premium &amp; responsif</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Bantuan mesra &amp; berterusan</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Sesuai untuk kedai, kafe &amp; bisnes kecil</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Kami setup semuanya:</b> anda hanya hantar logo &amp; menu</span></li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Harga telus:</b> tiada caj tersembunyi, tiada kontrak bulanan wajib</span></li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Bantuan manusia sebenar</b> melalui WhatsApp, bukan bot</span></li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Dibina untuk kedai kecil Malaysia:</b> Bahasa Melayu, DuitNow, pickup</span></li>
         </ul>
-        <p class="quote">Bersama PwaStudio, bina pengalaman pelanggan yang lebih baik!</p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- 9. SOALAN (bantahan) -->
 <section id="soalan">
   <div class="wrap">
-    <div style="text-align:center"><span class="eyebrow">Soalan lazim</span><h2>Ada soalan?</h2></div>
+    <div style="text-align:center"><span class="eyebrow">Soalan lazim</span><h2>Masih ragu-ragu? Kami jawab.</h2></div>
     <div class="faq">
+      <details><summary>Saya tak pandai teknologi. Boleh guna ke?</summary><p>Boleh. Kami yang setup app, logo, warna dan menu untuk anda. Anda cuma imbas QR pelanggan di kaunter dan tekan butang. Kalau tersangkut, WhatsApp kami terus.</p></details>
       <details><summary>Pelanggan perlu muat turun app?</summary><p>Tidak. Ia app web (PWA). Pelanggan imbas QR dan app terus dibuka di pelayar. Mereka juga boleh "Tambah ke skrin utama" supaya ia nampak macam app biasa, di Android dan iPhone.</p></details>
-      <details><summary>Bayaran sekali sahaja, betul?</summary><p>Ya. RM99 (Loyalty) atau RM250 (Loyalty + Order) dibayar sekali. Maintenance bulanan hanyalah pilihan selepas 30 hari pertama.</p></details>
-      <details><summary>Boleh guna logo dan warna kedai sendiri?</summary><p>Boleh. Branding logo dan warna kedai termasuk dalam semua pakej. Anda juga boleh pilih satu daripada 10 reka bentuk.</p></details>
+      <details><summary>Betul ke bayar sekali sahaja?</summary><p>Betul. RM99 (Loyalty) atau RM250 (Loyalty + Order) dibayar sekali. Maintenance bulanan RM30 atau RM50 hanyalah pilihan selepas 30 hari pertama.</p></details>
+      <details><summary>Boleh guna logo dan warna kedai sendiri?</summary><p>Boleh. Branding logo dan warna kedai termasuk dalam semua pakej, dan anda boleh pilih satu daripada 10 reka bentuk.</p></details>
       <details><summary>Saya ambil Loyalty dulu. Boleh tambah Order kemudian?</summary><p>Boleh. Hubungi kami untuk naik taraf ke pakej Loyalty + Order. Kami akan beritahu baki caj berdasarkan harga semasa.</p></details>
-      <details><summary>Bagaimana cara melanggan dan bayar?</summary><p>Tekan butang langgan pada pakej pilihan anda, isi borang peniaga (detail kedai &amp; reka bentuk) dan hantar ke WhatsApp kami. Kami akan hubungi anda untuk sahkan pesanan dan maklumkan cara bayaran. Tiada bayaran semasa isi borang.</p></details>
-      <details><summary>Bila data pelanggan kedai saya mula disimpan?</summary><p>Selepas pembayaran disahkan, kami akan masukkan sistem backend (pangkalan data) untuk kedai anda. Ia menyimpan data pelanggan seperti ahli, point, cap dan order, dan menyegerakkannya antara telefon pelanggan dan dashboard admin. Pautan demo di halaman ini hanyalah contoh paparan, dan data demo disimpan dalam pelayar sahaja.</p></details>
-      <details><summary>Ada diskaun untuk maintenance?</summary><p>Ada. Bayar 6 bulan sekali gus untuk diskaun 10%, atau bayar 12 bulan dan dapat 2 bulan percuma (bayar 10 bulan sahaja). Loyalty: 6 bulan RM162 (biasa RM180), 12 bulan RM300 (biasa RM360). Loyalty + Order: 6 bulan RM270 (biasa RM300), 12 bulan RM500 (biasa RM600).</p></details>
-      <details><summary>Apa termasuk dalam 30 hari bug fix percuma?</summary><p>Pembaikan masalah pada fungsi sistem asal dalam tempoh 30 hari selepas app diserahkan. Perubahan seperti tambah item, tukar reka bentuk atau fungsi baharu dicaj mengikut jadual perbezaan caj.</p></details>
+      <details><summary>Bila data pelanggan kedai saya mula disimpan?</summary><p>Selepas pembayaran disahkan, kami masukkan sistem backend (pangkalan data) untuk kedai anda. Ia menyimpan data ahli, point, cap dan order, dan menyegerakkannya antara telefon pelanggan dan dashboard admin. Pautan demo di halaman ini hanyalah contoh paparan, dan data demo disimpan dalam pelayar sahaja.</p></details>
+      <details><summary>Bagaimana cara melanggan dan bayar?</summary><p>Tekan butang pada pakej pilihan anda, isi borang ringkas (detail kedai &amp; reka bentuk) dan hantar ke WhatsApp kami. Kami akan hubungi anda untuk sahkan pesanan dan maklumkan cara bayaran. Tiada bayaran semasa isi borang.</p></details>
+      <details><summary>Ada diskaun untuk maintenance?</summary><p>Ada. Bayar 6 bulan sekali gus untuk diskaun 10%, atau bayar 12 bulan dan dapat 2 bulan percuma. Loyalty: 6 bulan RM162, 12 bulan RM300. Loyalty + Order: 6 bulan RM270, 12 bulan RM500.</p></details>
+      <details><summary>Apa termasuk dalam 30 hari bug fix percuma?</summary><p>Pembaikan masalah pada fungsi sistem asal dalam tempoh 30 hari selepas app diserahkan. Perubahan seperti tambah item, tukar reka bentuk atau fungsi baharu dicaj mengikut jadual caj tambahan.</p></details>
     </div>
   </div>
 </section>
 
+<!-- 10. CTA AKHIR -->
 <section style="padding-top:0">
   <div class="wrap">
     <div class="cta-final rv">
-      <h2>Sedia tarik pelanggan datang semula?</h2>
-      <p>Harga perkenalan terhad kepada 5 kedai pertama. Pilih pakej dan mula hari ini.</p>
+      <span class="tag tag-dark">Harga perkenalan · 5 kedai pertama</span>
+      <h2 style="margin-top:14px">Setiap hari tanpa sistem loyalti, ada pelanggan yang tak kembali.</h2>
+      <p>Tempah slot anda sekarang. Isi borang dalam 2 minit, tiada bayaran semasa tempah, dan kami uruskan selebihnya.</p>
       <div class="row">
-        <button class="btn btn-dark" data-plan="combo">Langgan Combo · RM250</button>
+        <button class="btn btn-dark" data-plan="combo">Tempah Loyalty + Order · RM250</button>
         <button class="btn" style="background:#fff" data-plan="loyalty">Loyalty sahaja · RM99</button>
       </div>
+      <p class="small-q">Ada soalan dulu? <a href="https://wa.me/60196971080?text=Salam%20PwaStudio%2C%20saya%20ada%20soalan%20tentang%20sistem%20loyalty%20%2F%20order." target="_blank" rel="noopener">WhatsApp kami</a></p>
     </div>
   </div>
 </section>
@@ -554,6 +623,12 @@ footer small{color:var(--on-bg-2)}
     <small>© <span id="yr"></span> PwaStudio. Semua harga dalam Ringgit Malaysia.</small>
   </div>
 </footer>
+
+<!-- bar CTA melekat (telefon) -->
+<div class="mbar" id="mbar">
+  <div><b>Dari RM99</b><small>bayar sekali · 5 kedai pertama</small></div>
+  <a href="#harga" class="btn btn-sun">Tempah slot</a>
+</div>
 
 <!-- borang peniaga -->
 <div class="modal" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT">
@@ -754,6 +829,14 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.
   if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); }
 }), { threshold: .12 }) : null;
 document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+// bar CTA telefon: sorok bila bahagian harga / CTA akhir kelihatan
+(() => {
+  const bar = document.getElementById("mbar"); if (!bar || !("IntersectionObserver" in window)) return;
+  const seen = new Set();
+  const ob = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle("hide", seen.size > 0); }, { threshold: .15 });
+  [document.getElementById("harga"), document.querySelector(".cta-final"), document.querySelector(".hero .ctas")].forEach(el => el && ob.observe(el));
+})();
 </script>
 </body>
 </html>
