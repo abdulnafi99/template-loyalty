@@ -2031,5 +2031,35 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 setTimeout(endSplash, reduce ? 300 : 3300);
 $("#splash").addEventListener("click", endSplash);
 </script>
+<!-- PwaStudio: butang "Saya berminat" (hanya di domain demo PwaStudio; tidak muncul di kedai pembeli) -->
+<script>
+(function(){
+  var HOSTS = ["template-loyalty-nxfi-team.vercel.app", "template-loyalty-git-main-nxfi-team.vercel.app"];
+  var on = HOSTS.indexOf(location.hostname) >= 0;
+  try { if (/[?&]cta=1\b/.test(location.search)) sessionStorage.setItem("pws-cta", "1"); on = on || sessionStorage.getItem("pws-cta") === "1"; } catch (e) {}
+  if (!on) return;
+  var css = document.createElement("style");
+  css.textContent =
+    "#pws-cta{position:fixed;z-index:25;top:50%;right:0;transform:translateY(-50%);display:flex;align-items:center;gap:6px;" +
+    "writing-mode:vertical-rl;padding:14px 9px calc(14px + 0px);margin-right:env(safe-area-inset-right,0px);border-radius:14px 0 0 14px;" +
+    "background:#F5C242;color:#2A2206;font:800 13px/1 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.02em;" +
+    "text-decoration:none;box-shadow:-6px 8px 22px -8px rgba(0,0,0,.45);transition:padding .2s}" +
+    "#pws-cta:hover,#pws-cta:focus-visible{padding-right:13px;outline:none}" +
+    "#pws-cta svg{width:16px;height:16px;transform:rotate(90deg)}" +
+    "@media print{#pws-cta{display:none}}";
+  document.head.appendChild(css);
+  var a = document.createElement("a");
+  a.id = "pws-cta";
+  a.target = "_blank"; a.rel = "noopener";
+  a.setAttribute("aria-label", "Saya berminat dengan sistem ini");
+  a.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Saya berminat</span>';
+  function href(){ var t = document.documentElement.getAttribute("data-theme") || ""; return "/landing/?minat=1" + (t ? "&tema=" + encodeURIComponent(t) : ""); }
+  a.href = href();
+  a.addEventListener("pointerdown", function(){ a.href = href(); });
+  a.addEventListener("focus", function(){ a.href = href(); });
+  function add(){ document.body.appendChild(a); }
+  if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
+})();
+</script>
 </body>
 </html>
