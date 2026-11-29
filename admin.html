@@ -1654,8 +1654,8 @@ if(sessionStorage.getItem("kafe-admin-auth")==="1") enter(); else pins[0].focus(
 <!-- PwaStudio: butang "Saya berminat" (hanya di domain demo PwaStudio; tidak muncul di kedai pembeli) -->
 <script>
 (function(){
-  var HOSTS = ["template-loyalty-nxfi-team.vercel.app", "template-loyalty-git-main-nxfi-team.vercel.app"];
-  var on = HOSTS.indexOf(location.hostname) >= 0;
+  // Semua alamat projek demo PwaStudio: domain utama, git-main dan pautan deployment (template-loyalty-xxxx-nxfi-team.vercel.app)
+  var on = /^template-loyalty(-[a-z0-9-]+)?-nxfi-team\.vercel\.app$/i.test(location.hostname);
   try { if (/[?&]cta=1\b/.test(location.search)) sessionStorage.setItem("pws-cta", "1"); on = on || sessionStorage.getItem("pws-cta") === "1"; } catch (e) {}
   if (!on) return;
   var F = "'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
