@@ -642,10 +642,9 @@ footer small{color:var(--on-bg-2)}
     <!-- 1. minat & demo -->
     <div class="blk">
       <div class="blk-h"><i>1</i>Sistem yang anda minat</div>
-      <div class="seg seg3" id="planSeg">
+      <div class="seg" id="planSeg">
         <button type="button" data-p="loyalty">Loyalty<small>kad cap &amp; ganjaran</small></button>
         <button type="button" data-p="combo">Loyalty + Order<small>tambah order telefon</small></button>
-        <button type="button" data-p="unsure">Belum pasti<small>cadangkan untuk saya</small></button>
       </div>
     </div>
 
@@ -707,7 +706,7 @@ const CONFIG = {
   whatsapp: "60196971080", // nombor WhatsApp bisnes (tanpa + atau sengkang)
   demoUrl: "../"           // pautan demo app (domain yang sama)
 };
-const INTEREST = { loyalty:"Sistem Loyalty", combo:"Loyalty + Order", unsure:"Belum pasti, mohon cadangan" };
+const INTEREST = { loyalty:"Sistem Loyalty", combo:"Loyalty + Order" };
 const PLANS = {
   loyalty: { name:"Sistem Loyalty", amount:99 },
   combo:   { name:"Loyalty + Order", amount:250 }
@@ -733,7 +732,7 @@ document.querySelectorAll(".rail-ctl button").forEach(b => b.addEventListener("c
 
 /* ===== Borang langganan ===== */
 const modal = $("pay"), form = $("subForm");
-const S = { plan:"unsure", theme:"", color:"" };
+const S = { plan:"combo", theme:"", color:"" };
 const fmt = n => "RM" + n;
 const val = id => $(id).value.trim();
 
