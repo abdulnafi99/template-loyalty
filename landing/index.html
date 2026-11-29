@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PwaStudio — Digital Loyalty + Order PWA untuk Kedai Anda</title>
+<meta name="description" content="Sistem kad loyalti digital dan order melalui app untuk kafe & bisnes kecil. Tiada app store, imbas QR terus guna. Bermula RM99, bayaran sekali sahaja.">
+<meta name="theme-color" content="#0E3B2C">
+<meta property="og:title" content="PwaStudio — Digital Loyalty + Order PWA">
+<meta property="og:description" content="Kad loyalti digital + order dari telefon. Bermula RM99, bayaran sekali sahaja. 10 reka bentuk premium.">
+<meta property="og:image" content="img/reka-bentuk-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E3B2C; --bg-2:#0B3125; --ink:#0E2A20; --paper:#FFFFFF; --soft:#F1F6F2;
+  --lime:#6CCB4F; --lime-d:#3FA42A; --sun:#F5C242; --sun-d:#E5AE22;
+  --muted:#5B6E66; --line:#E3ECE6; --on-bg:#EAF4EE; --on-bg-2:#A9C6B7;
+  --r:22px; --shadow:0 24px 50px -24px rgba(5,30,20,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--on-bg);line-height:1.55;overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;scroll-margin-top:68px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(30px,5vw,46px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--on-bg-2);max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-sun{background:var(--sun);color:#2A2206;box-shadow:0 10px 24px -10px rgba(245,194,66,.7)}
+.btn-sun:hover{background:var(--sun-d)}
+.btn-lime{background:var(--lime);color:#0B2A12}
+.btn-lime:hover{background:#5DBB40}
+.btn-ghost{border:2px solid rgba(234,244,238,.25);color:var(--on-bg)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn-dark{background:var(--ink);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:600;font-size:14px}
+.chip svg{width:16px;height:16px;color:var(--lime)}
+.check{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--lime-d);display:grid;place-items:center;margin-top:1px}
+.check svg{width:12px;height:12px;color:#fff}
+.list{list-style:none;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,59,44,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;color:#fff}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--lime);color:#0B2A12;display:grid;place-items:center;font-weight:800;font-size:22px}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--on-bg-2);letter-spacing:0}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px;color:var(--on-bg-2)}
+.nav-links a:hover{color:#fff}
+.nav .btn{padding:11px 18px;font-size:15px}
+@media(max-width:860px){.nav-links{display:none}.nav .btn{margin-left:auto}.brand small{display:none}}
+
+/* hero */
+.hero{padding:56px 0 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:700px;height:700px;right:-220px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(108,203,79,.22),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative}
+.badge-sun{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:2px solid var(--sun);border-radius:999px;color:var(--sun);font-weight:700;font-size:14px}
+.badge-sun i{width:8px;height:8px;border-radius:50%;background:var(--sun);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(44px,7.4vw,82px);font-weight:800;color:#fff;margin:22px 0 18px}
+.hero h1 span{color:var(--lime)}
+.hero p{font-size:19px;color:var(--on-bg-2);max-width:560px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.from{margin-top:22px;font-size:15px;color:var(--on-bg-2)}
+.from b{color:#fff;font-size:20px}
+.phone{position:relative;width:min(330px,82vw);margin:0 auto;aspect-ratio:9/19.2;border-radius:46px;background:#06140F;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.08) inset}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:36px;background:#0B1440}
+.float{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);font-size:13px;font-weight:700;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.float .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px}
+.float small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.f1{left:-36px;top:18%;animation:bob 4s ease-in-out infinite}
+.f2{right:-30px;bottom:16%;animation:bob 4s ease-in-out -2s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:40px}.f1{left:-8px}.f2{right:-8px}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px}
+.stat b{display:block;font-size:30px;color:#fff;font-weight:800}
+.stat span{font-size:14px;color:var(--on-bg-2)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* light band */
+.light{background:var(--soft);color:var(--ink)}
+.light .lead{color:var(--muted)}
+.light .eyebrow{color:var(--lime-d)}
+
+/* features */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.fcard{background:#fff;border-radius:var(--r);padding:30px;box-shadow:0 1px 0 var(--line),0 20px 40px -30px rgba(5,30,20,.4);display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:start}
+.fcard.alt{outline:3px solid var(--lime)}
+.fcard h3{font-size:24px;margin:12px 0 18px}
+.tag{display:inline-block;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:800}
+.tag-dark{background:var(--ink);color:#fff}
+.tag-lime{background:var(--lime);color:#0B2A12}
+.tag-sun{background:var(--sun);color:#2A2206}
+.fcard img{border-radius:18px;box-shadow:0 18px 30px -16px rgba(5,30,20,.5);border:6px solid #0B1A14}
+@media(max-width:900px){.feat-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.fcard{grid-template-columns:1fr}.fcard img{width:160px;margin:0 auto}}
+.admin-shot{margin-top:24px;background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 20px 40px -30px rgba(5,30,20,.4);display:grid;grid-template-columns:1fr 1.6fr;gap:24px;align-items:center}
+.admin-shot img{border-radius:14px;border:1px solid var(--line)}
+.admin-shot div{padding:14px}
+.admin-shot h3{font-size:24px;margin:10px 0}
+.admin-shot p{color:var(--muted)}
+@media(max-width:860px){.admin-shot{grid-template-columns:1fr}}
+
+/* designs */
+.designs{overflow:hidden}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 20px 26px;margin:0 -20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.dz{flex:0 0 200px;scroll-snap-align:center;text-align:center}
+.dz .f{border-radius:30px;background:#06140F;padding:8px;box-shadow:0 26px 40px -20px rgba(0,0,0,.6);transition:transform .25s}
+.dz:hover .f{transform:translateY(-8px) rotate(-1deg)}
+.dz img{border-radius:23px;aspect-ratio:390/844;object-fit:cover;width:100%}
+.dz b{display:block;margin-top:14px;color:#fff;font-size:16px}
+.dz span{font-size:13px;color:var(--on-bg-2)}
+.dz em{font-style:normal;display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--sun);color:#2A2206;font-size:11px;font-weight:800}
+.rail-ctl{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
+.rail-ctl button{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.2);font-size:20px}
+.rail-ctl button:hover{border-color:var(--lime);color:var(--lime)}
+.video-band{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:40px;background:rgba(255,255,255,.05);border-radius:var(--r);padding:28px}
+.video-band .phone{width:220px}
+@media(max-width:760px){.video-band{grid-template-columns:1fr;text-align:center}.video-band .phone{margin:0 auto}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r);padding:26px;position:relative;box-shadow:0 20px 40px -30px rgba(5,30,20,.4)}
+.step::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:16px}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px;align-items:stretch}
+.pcard{background:#fff;color:var(--ink);border-radius:26px;padding:32px;display:flex;flex-direction:column;position:relative}
+.pcard.best{background:var(--sun);box-shadow:0 30px 60px -30px rgba(245,194,66,.6)}
+.pcard .ribbon{position:absolute;top:-14px;right:24px;background:var(--ink);color:var(--sun);font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px}
+.pcard h3{font-size:22px;margin:14px 0 6px}
+.pcard .amt{font-size:clamp(56px,8vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.pcard .amt small{font-size:20px;letter-spacing:0;font-weight:700}
+.pcard .once{display:inline-block;margin:12px 0 20px;padding:6px 12px;border-radius:8px;background:var(--sun);font-weight:700;font-size:14px;color:#2A2206}
+.pcard.best .once{background:var(--ink);color:var(--sun)}
+.pcard .save{font-size:14px;font-weight:700;color:#5B4708;margin-top:-10px;margin-bottom:16px}
+.pcard hr{border:0;border-top:1px solid rgba(0,0,0,.1);margin:4px 0 20px}
+.pcard .list{margin-bottom:26px;flex:1}
+.pcard.best .check{background:var(--ink)}
+.pcard .btn{width:100%}
+.guarantee{display:flex;align-items:center;gap:16px;margin-top:20px;background:rgba(255,255,255,.06);border:1px dashed rgba(245,194,66,.6);border-radius:18px;padding:18px 22px}
+.guarantee .shield{flex:0 0 56px;height:56px;border-radius:50%;background:var(--sun);color:#2A2206;display:grid;place-items:center}
+.guarantee b{color:#fff;font-size:18px}
+.guarantee p{color:var(--on-bg-2);font-size:15px}
+@media(max-width:860px){.price-grid{grid-template-columns:1fr}}
+
+/* maintenance */
+.mgrid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:16px;margin-top:30px}
+.mbox{background:#fff;border-radius:20px;padding:24px}
+.mbox.hl{background:#E3F4DC}
+.mbox span{font-weight:600;color:var(--muted);font-size:15px}
+.mbox b{display:block;font-size:40px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
+.mbox small{color:var(--muted)}
+.mlist{background:#fff;border-radius:20px;padding:24px}
+@media(max-width:900px){.mgrid{grid-template-columns:1fr 1fr}.mlist{grid-column:1/-1}}
+@media(max-width:480px){.mgrid{grid-template-columns:1fr}}
+
+/* fees */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:30px}
+.panel{background:#fff;border-radius:var(--r);padding:28px;color:var(--ink)}
+.panel h3{font-size:22px;margin-bottom:16px}
+.fee{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fee:last-child{border-bottom:0}
+.pill{flex:0 0 auto;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;background:#FCF1D3;color:#7A5A06}
+.pill.inc{background:#E3F4DC;color:#2C6E1E}
+.quote{margin-top:22px;font-style:italic;font-weight:600;color:var(--lime-d)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px;margin:30px auto 0}
+.faq details{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.faq summary{list-style:none;padding:20px 22px;font-weight:700;font-size:17px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--lime);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 22px 20px;color:var(--on-bg-2)}
+
+/* cta */
+.cta-final{background:var(--sun);color:#2A2206;border-radius:30px;padding:48px 32px;text-align:center;margin:0 auto;max-width:960px}
+.cta-final h2{color:#1F1904}
+.cta-final p{font-size:18px;max-width:560px;margin:0 auto 26px;color:#5B4708}
+.cta-final .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08);margin-top:72px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+footer .tag-line{font-style:italic;color:var(--on-bg-2);border-left:1px solid rgba(255,255,255,.2);padding-left:16px;margin-left:4px}
+footer small{color:var(--on-bg-2)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(3,15,10,.6);backdrop-filter:blur(4px)}
+.modal.open{display:flex}
+.sheet{background:#fff;color:var(--ink);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:26px 24px calc(26px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@media(min-width:620px){.modal{align-items:center}.sheet{border-radius:26px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .x{float:right;width:38px;height:38px;border-radius:50%;background:var(--soft);font-size:20px}
+.sheet h3{font-size:24px;margin:4px 0 4px}
+.sheet .sum{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:16px;padding:16px 18px;margin:18px 0}
+.sheet .sum b{font-size:30px}
+.sheet label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.sheet input{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:16px}
+.sheet input:focus{outline:0;border-color:var(--lime)}
+.ref{display:flex;gap:8px;align-items:center;background:#FCF1D3;border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:14px;word-break:break-word}
+.ref code{flex:1;font-family:ui-monospace,Menlo,monospace}
+.ref button{flex:0 0 auto;padding:8px 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:700}
+.howpay{margin:18px 0;padding:0;list-style:none;counter-reset:h;display:grid;gap:10px}
+.howpay li{display:flex;gap:12px;font-size:15px;color:#33463E}
+.howpay li::before{counter-increment:h;content:counter(h);flex:0 0 26px;height:26px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:13px}
+.tng{width:100%;background:#0B4FA8;color:#fff}
+.tng:hover{background:#08408A}
+.fine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.f1,.f2,.badge-sun i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#" class="brand"><span class="logo">P</span><span>PwaStudio<small>Digital Solutions for Everyday Business</small></span></a>
+    <div class="nav-links">
+      <a href="#ciri">Ciri</a><a href="#reka-bentuk">Reka bentuk</a><a href="#harga">Harga</a><a href="#soalan">Soalan</a>
+    </div>
+    <a href="#harga" class="btn btn-sun">Langgan</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge-sun"><i></i>Harga Perkenalan · 5 Kedai Pertama</span>
+      <h1>Digital Loyalty<br><span>+ Order PWA</span></h1>
+      <p>Tarik pelanggan datang semula dengan ganjaran digital. Pelanggan boleh order terus dari telefon dan ambil tanpa beratur.</p>
+      <div class="chips">
+        <span class="chip"><svg><use href="#ok"/></svg>Tiada app store</span>
+        <span class="chip"><svg><use href="#ok"/></svg>Imbas QR terus guna</span>
+        <span class="chip"><svg><use href="#ok"/></svg>10 reka bentuk premium</span>
+      </div>
+      <div class="ctas">
+        <a href="#harga" class="btn btn-sun">Lihat pakej &amp; harga →</a>
+        <a href="../" target="_blank" rel="noopener" class="btn btn-ghost">Cuba demo app</a>
+      </div>
+      <div class="from">Bermula <b>RM99</b> · bayaran sekali sahaja</div>
+    </div>
+    <div style="position:relative">
+      <div class="phone">
+        <video src="img/reka-bentuk.mp4" poster="img/reka-bentuk-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pratonton 10 reka bentuk app"></video>
+      </div>
+      <div class="float f1"><span class="dot" style="background:#FFF4D1">⭐</span><span>Kad cap 7/10<small>3 lagi → percuma</small></span></div>
+      <div class="float f2"><span class="dot" style="background:#E3F4DC">✅</span><span>Order #128<small>Siap untuk diambil</small></span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><b>0</b><span>muat turun app store diperlukan</span></div>
+      <div class="stat"><b>10</b><span>reka bentuk boleh dipilih</span></div>
+      <div class="stat"><b>30 hari</b><span>bug fix percuma</span></div>
+      <div class="stat"><b>RM99</b><span>harga permulaan, sekali bayar</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="ciri" class="light">
+  <div class="wrap">
+    <span class="eyebrow">Apa yang anda dapat</span>
+    <h2>Satu sistem, dua kuasa</h2>
+    <p class="lead">Mula dengan kad loyalti digital. Bila bersedia, tambah order melalui app supaya pelanggan boleh pesan dan ambil tanpa beratur.</p>
+    <div class="feat-grid">
+      <div class="fcard rv">
+        <div>
+          <span class="tag tag-dark">Sistem Loyalty</span>
+          <h3>Pelanggan datang semula</h3>
+          <ul class="list">
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Digital Loyalty Card</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Digital Stamp System</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Redeem Reward</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Customer &amp; Admin Dashboard</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span>QR Code akses aplikasi</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Branding logo &amp; warna kedai</li>
+          </ul>
+        </div>
+        <img src="img/promo-cap.webp" alt="Skrin kad cap dan point" loading="lazy" width="390" height="844">
+      </div>
+      <div class="fcard alt rv">
+        <div>
+          <span class="tag tag-lime">Add-On: Order Melalui App</span>
+          <h3>Order tanpa beratur</h3>
+          <ul class="list">
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Menu digital (sehingga 30 item)</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Pilihan saiz &amp; add-on</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Pre-order &amp; pickup</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Order masuk di admin dashboard</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Status order masa nyata</li>
+            <li><span class="check"><svg><use href="#ok"/></svg></span>Sejarah order &amp; stamp automatik</li>
+          </ul>
+        </div>
+        <img src="img/addon.webp" alt="Skrin pilihan add-on item" loading="lazy" width="390" height="844">
+      </div>
+    </div>
+    <div class="admin-shot rv">
+      <div>
+        <span class="tag tag-sun">Dashboard Admin</span>
+        <h3>Kawal kedai dari satu skrin</h3>
+        <p>Lihat ringkasan jualan, imbas QR ahli di kaunter, urus order masuk dan semak bukti bayaran. Ubah menu, ganjaran dan promosi tanpa sentuh kod.</p>
+      </div>
+      <img src="img/admin.webp" alt="Dashboard admin" loading="lazy" width="1280" height="800">
+    </div>
+  </div>
+</section>
+
+<section id="reka-bentuk" class="designs">
+  <div class="wrap">
+    <span class="eyebrow">Pilih gaya kedai anda</span>
+    <h2>10 reka bentuk premium</h2>
+    <p class="lead">Setiap reka bentuk ada warna, fon dan gaya kad sendiri. Ketik mana-mana untuk cuba demo langsung.</p>
+    <div class="rail" id="rail"></div>
+    <div class="rail-ctl"><button aria-label="Sebelum" data-dir="-1">←</button><button aria-label="Seterusnya" data-dir="1">→</button></div>
+  </div>
+</section>
+
+<section class="light" id="cara">
+  <div class="wrap">
+    <span class="eyebrow">Cara mula</span>
+    <h2>Siap dalam 4 langkah</h2>
+    <div class="steps">
+      <div class="step rv"><h3>Pilih pakej</h3><p>Loyalty sahaja, atau combo Loyalty + Order.</p></div>
+      <div class="step rv"><h3>Bayar melalui TNG</h3><p>Bayaran sekali sahaja melalui Touch 'n Go eWallet, dengan rujukan nama kedai.</p></div>
+      <div class="step rv"><h3>Hantar maklumat</h3><p>Logo, warna, nama kedai dan senarai menu. Pilih satu daripada 10 reka bentuk.</p></div>
+      <div class="step rv"><h3>Kongsi QR, mula guna</h3><p>Kami setup app kedai anda. Pelanggan imbas QR dan terus guna, tanpa app store.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="harga">
+  <div class="wrap">
+    <span class="eyebrow">Harga perkenalan · 5 kedai pertama</span>
+    <h2>Bayar sekali. Guna terus.</h2>
+    <p class="lead">Tiada yuran bulanan wajib. Maintenance bulanan adalah pilihan selepas 30 hari.</p>
+    <div class="price-grid">
+      <div class="pcard rv">
+        <span class="tag tag-dark" style="align-self:flex-start">Pakej Pengenalan</span>
+        <h3>Sistem Loyalty</h3>
+        <div class="amt">RM99</div>
+        <span class="once" style="align-self:flex-start">Bayaran sekali sahaja</span>
+        <hr>
+        <ul class="list">
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Digital Loyalty Card &amp; Stamp</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Redeem Reward</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Customer Dashboard</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Admin Dashboard asas</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>QR Code akses aplikasi</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Branding logo &amp; warna kedai</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>30 hari bug fix percuma</li>
+        </ul>
+        <button class="btn btn-dark" data-plan="loyalty">Langgan Loyalty · RM99</button>
+      </div>
+      <div class="pcard best rv">
+        <span class="ribbon">★ Paling berbaloi</span>
+        <span class="tag tag-dark" style="align-self:flex-start">Pakej Lengkap</span>
+        <h3>Loyalty + Order</h3>
+        <div class="amt">RM250</div>
+        <span class="once" style="align-self:flex-start">Bayaran sekali sahaja</span>
+        <hr>
+        <ul class="list">
+          <li><span class="check"><svg><use href="#ok"/></svg></span><b>Semua dalam Sistem Loyalty</b></li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Menu digital (sehingga 30 item)</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Pilihan saiz &amp; add-on</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Pre-order &amp; pickup</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Order masuk di admin &amp; status masa nyata</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Sejarah order &amp; stamp automatik</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>30 hari bug fix percuma</li>
+        </ul>
+        <button class="btn btn-dark" data-plan="combo">Langgan Combo · RM250</button>
+      </div>
+    </div>
+    <div class="guarantee rv">
+      <div class="shield"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+      <div><b>30 hari bug fix percuma untuk semua pakej</b><p>Kalau ada masalah pada sistem asal dalam 30 hari pertama, kami baiki tanpa caj.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="maintenance">
+  <div class="wrap">
+    <span class="eyebrow">Pilihan selepas 30 hari</span>
+    <h2>Maintenance bulanan</h2>
+    <p class="lead">Pilihan, bukan wajib. Untuk kedai yang mahu sistem sentiasa dipantau dan dibantu.</p>
+    <div class="mgrid">
+      <div class="mbox rv"><span>Loyalty sahaja</span><b>RM20–30</b><small>/ bulan</small></div>
+      <div class="mbox hl rv"><span>Loyalty + Order</span><b>RM40–50</b><small>/ bulan</small></div>
+      <div class="mlist rv">
+        <ul class="list">
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Pemantauan fungsi sistem</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Bantuan teknikal melalui WhatsApp</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Backup data &amp; pemeriksaan asas</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Bug fix berkaitan kod asal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two">
+      <div class="panel rv">
+        <h3>Perbezaan caj</h3>
+        <div class="fee">Bug fix sistem asal<span class="pill inc">Termasuk maintenance</span></div>
+        <div class="fee">Bantuan teknikal<span class="pill inc">Termasuk maintenance</span></div>
+        <div class="fee">Tukar warna / logo kecil<span class="pill">RM10 – RM20</span></div>
+        <div class="fee">Tambah / tukar item menu<span class="pill">RM5 / item</span></div>
+        <div class="fee">Menu lebih 30 item<span class="pill">Sebut harga</span></div>
+        <div class="fee">Tambah fungsi baharu<span class="pill">Sebut harga</span></div>
+        <div class="fee">Redesign keseluruhan<span class="pill">Sebut harga</span></div>
+      </div>
+      <div class="panel rv">
+        <h3>Kenapa pilih PwaStudio?</h3>
+        <ul class="list">
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Moden &amp; mudah digunakan</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Reka bentuk premium &amp; responsif</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Bantuan mesra &amp; berterusan</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Sesuai untuk kedai, kafe &amp; bisnes kecil</li>
+        </ul>
+        <p class="quote">Bersama PwaStudio, bina pengalaman pelanggan yang lebih baik!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="soalan">
+  <div class="wrap">
+    <div style="text-align:center"><span class="eyebrow">Soalan lazim</span><h2>Ada soalan?</h2></div>
+    <div class="faq">
+      <details><summary>Pelanggan perlu muat turun app?</summary><p>Tidak. Ia app web (PWA). Pelanggan imbas QR dan app terus dibuka di pelayar. Mereka juga boleh "Tambah ke skrin utama" supaya ia nampak macam app biasa, di Android dan iPhone.</p></details>
+      <details><summary>Bayaran sekali sahaja, betul?</summary><p>Ya. RM99 (Loyalty) atau RM250 (Loyalty + Order) dibayar sekali. Maintenance bulanan hanyalah pilihan selepas 30 hari pertama.</p></details>
+      <details><summary>Boleh guna logo dan warna kedai sendiri?</summary><p>Boleh. Branding logo dan warna kedai termasuk dalam semua pakej. Anda juga boleh pilih satu daripada 10 reka bentuk.</p></details>
+      <details><summary>Saya ambil Loyalty dulu. Boleh tambah Order kemudian?</summary><p>Boleh. Hubungi kami untuk naik taraf ke pakej Loyalty + Order. Kami akan beritahu baki caj berdasarkan harga semasa.</p></details>
+      <details><summary>Bagaimana cara bayar?</summary><p>Tekan butang langgan pada pakej pilihan anda, kemudian bayar melalui pautan Touch 'n Go eWallet bisnes kami. Masukkan jumlah dan rujukan (nama kedai + pakej), dan simpan resit sebagai bukti.</p></details>
+      <details><summary>Apa termasuk dalam 30 hari bug fix percuma?</summary><p>Pembaikan masalah pada fungsi sistem asal dalam tempoh 30 hari selepas app diserahkan. Perubahan seperti tambah item, tukar reka bentuk atau fungsi baharu dicaj mengikut jadual perbezaan caj.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-final rv">
+      <h2>Sedia tarik pelanggan datang semula?</h2>
+      <p>Harga perkenalan terhad kepada 5 kedai pertama. Pilih pakej dan mula hari ini.</p>
+      <div class="row">
+        <button class="btn btn-dark" data-plan="combo">Langgan Combo · RM250</button>
+        <button class="btn" style="background:#fff" data-plan="loyalty">Loyalty sahaja · RM99</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="logo">P</span>PwaStudio<span class="tag-line">Digital · Simple · Grow</span></div>
+    <small>© <span id="yr"></span> PwaStudio. Semua harga dalam Ringgit Malaysia.</small>
+  </div>
+</footer>
+
+<!-- payment modal -->
+<div class="modal" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Tutup">×</button>
+    <span class="tag tag-lime" id="payTag">Pakej</span>
+    <h3 id="payT">Langgan</h3>
+    <div class="sum"><span>Jumlah bayaran<br><small style="color:var(--muted)">sekali sahaja</small></span><b id="payAmt">RM0</b></div>
+    <label for="shop">Nama kedai anda</label>
+    <input id="shop" placeholder="cth. Kafe Mawar" autocomplete="organization">
+    <div class="ref"><code id="refTxt">—</code><button type="button" id="copyRef">Salin</button></div>
+    <ol class="howpay">
+      <li><span>Tekan butang di bawah untuk buka pautan bayaran Touch 'n Go eWallet bisnes kami.</span></li>
+      <li><span>Masukkan jumlah <b id="payAmt2">RM0</b> dan tampal rujukan di atas dalam ruangan nota.</span></li>
+      <li><span>Simpan resit, dan hantar kepada kami bersama logo &amp; menu kedai.</span></li>
+    </ol>
+    <a class="btn tng" id="tngBtn" href="https://payment.tngdigital.com.my/sc/bDLnz6V2Kp" target="_blank" rel="noopener">Bayar dengan Touch 'n Go eWallet →</a>
+    <a class="btn btn-lime" id="waBtn" style="width:100%;margin-top:10px;display:none" target="_blank" rel="noopener">Hantar resit melalui WhatsApp</a>
+    <p class="fine">Harga perkenalan untuk 5 kedai pertama.</p>
+  </div>
+</div>
+
+<script>
+/* ===== Tetapan penjual ===== */
+const CONFIG = {
+  payUrl: "https://payment.tngdigital.com.my/sc/bDLnz6V2Kp",
+  whatsapp: "",          // cth. "60123456789" (tanpa + atau sengkang). Kosong = butang WhatsApp disembunyikan.
+  demoUrl: "../"         // pautan demo app (domain yang sama)
+};
+const PLANS = {
+  loyalty: { name:"Sistem Loyalty", tag:"Pakej Pengenalan", amount:99 },
+  combo:   { name:"Loyalty + Order", tag:"Pakej Lengkap", amount:250 }
+};
+const THEMES = [
+  ["promo","Promo Carousel","Karusel promosi bergerak",1],["sage","Sage Curve","Panel melengkung · hijau",1],
+  ["frost","Bento Glass Frost","Kaca cerah · biru langit"],["grid","Bento Grid","Tegas · hitam & oren"],
+  ["noir","Bento Glass Noir","Gelap · neon oren-ungu"],["aurora","Aurora Night","Premium · ungu & cyan"],
+  ["clay","Caramel Latte","Clay timbul · karamel"],["indigo","Indigo Ramen","Corak ombak · biru tua"],
+  ["matcha","Matcha Zen","Hijau zaitun · elegan"],["ruby","Ruby Glass","Kaca · merah & putih"]
+];
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+// rail of designs
+const rail = document.getElementById("rail");
+rail.innerHTML = THEMES.map(([id,n,d,sp]) =>
+  `<a class="dz" href="${CONFIG.demoUrl}?tema=${id}" target="_blank" rel="noopener">
+     <div class="f"><img src="img/${id}.webp" alt="Reka bentuk ${n}" loading="lazy" width="390" height="844"></div>
+     <b>${n}</b><span>${d}</span>${sp ? '<br><em>★ SPESIAL</em>' : ''}</a>`).join("");
+document.querySelectorAll(".rail-ctl button").forEach(b => b.addEventListener("click", () =>
+  rail.scrollBy({ left: Number(b.dataset.dir) * 436, behavior: "smooth" })));
+
+// payment modal
+const modal = document.getElementById("pay"), shop = document.getElementById("shop");
+let plan = null;
+const fmt = n => "RM" + n;
+function refText(){
+  const s = shop.value.trim() || "NAMA KEDAI";
+  return `${s} - ${plan.name} - ${fmt(plan.amount)}`;
+}
+function updateRef(){
+  const r = refText();
+  document.getElementById("refTxt").textContent = r;
+  const wa = document.getElementById("waBtn");
+  if (CONFIG.whatsapp){
+    wa.style.display = "flex";
+    wa.href = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(`Salam PwaStudio, saya dah bayar.\nRujukan: ${r}\n(Saya lampirkan resit)`);
+  }
+}
+function openPay(key){
+  plan = PLANS[key];
+  document.getElementById("payTag").textContent = plan.tag;
+  document.getElementById("payT").textContent = "Langgan " + plan.name;
+  document.getElementById("payAmt").textContent = fmt(plan.amount);
+  document.getElementById("payAmt2").textContent = fmt(plan.amount);
+  document.getElementById("tngBtn").href = CONFIG.payUrl;
+  updateRef();
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => shop.focus(), 250);
+}
+function closePay(){ modal.classList.remove("open"); document.body.style.overflow = ""; }
+document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => openPay(b.dataset.plan)));
+modal.addEventListener("click", e => { if (e.target === modal || e.target.closest("[data-close]")) closePay(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePay(); });
+shop.addEventListener("input", updateRef);
+document.getElementById("copyRef").addEventListener("click", async e => {
+  const t = refText();
+  try { await navigator.clipboard.writeText(t); }
+  catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
+  e.target.textContent = "Disalin ✓"; setTimeout(() => e.target.textContent = "Salin", 1600);
+});
+
+// reveal on scroll
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => {
+  if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); }
+}), { threshold: .12 }) : null;
+document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+</script>
+</body>
+</html>
