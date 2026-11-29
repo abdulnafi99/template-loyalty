@@ -171,6 +171,23 @@ h2{font-size:clamp(30px,5vw,46px);font-weight:800;margin:10px 0 14px}
 .mlist{background:#fff;border-radius:20px;padding:24px}
 @media(max-width:900px){.mgrid{grid-template-columns:1fr 1fr}.mlist{grid-column:1/-1}}
 @media(max-width:480px){.mgrid{grid-template-columns:1fr}}
+.bulk{margin-top:20px;background:var(--bg);color:var(--on-bg);border-radius:24px;padding:28px}
+.bulk-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.bulk-h h3{font-size:24px;color:#fff}
+.bulk-h p{color:var(--on-bg-2);font-size:15px;max-width:520px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bopt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px;position:relative;min-width:0}
+.bopt.best{background:var(--sun);color:#2A2206;border-color:var(--sun)}
+.bopt .tag{margin-bottom:10px}
+.bopt h4{font-size:20px;margin-bottom:2px}
+.bopt .save{font-size:14px;font-weight:700;color:var(--lime)}
+.bopt.best .save{color:#5B4708}
+.bopt dl{display:grid;gap:10px;margin-top:14px}
+.bopt dt{font-size:13px;font-weight:600;opacity:.75}
+.bopt dd{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bopt dd s{font-size:13px;font-weight:600;opacity:.6;margin-left:6px;letter-spacing:0}
+.bulk .note{margin-top:14px;font-size:13px;color:var(--on-bg-2)}
+@media(max-width:860px){.bgrid{grid-template-columns:1fr}}
 
 /* fees */
 .two{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:30px}
@@ -433,8 +450,8 @@ footer small{color:var(--on-bg-2)}
     <h2>Maintenance bulanan</h2>
     <p class="lead">Pilihan, bukan wajib. Untuk kedai yang mahu sistem sentiasa dipantau dan dibantu.</p>
     <div class="mgrid">
-      <div class="mbox rv"><span>Loyalty sahaja</span><b>RM20–30</b><small>/ bulan</small></div>
-      <div class="mbox hl rv"><span>Loyalty + Order</span><b>RM40–50</b><small>/ bulan</small></div>
+      <div class="mbox rv"><span>Loyalty sahaja</span><b>RM30</b><small>/ bulan</small></div>
+      <div class="mbox hl rv"><span>Loyalty + Order</span><b>RM50</b><small>/ bulan</small></div>
       <div class="mlist rv">
         <ul class="list">
           <li><span class="check"><svg><use href="#ok"/></svg></span>Pemantauan fungsi sistem</li>
@@ -443,6 +460,38 @@ footer small{color:var(--on-bg-2)}
           <li><span class="check"><svg><use href="#ok"/></svg></span>Bug fix berkaitan kod asal</li>
         </ul>
       </div>
+    </div>
+    <div class="bulk rv" id="promo-pukal">
+      <div class="bulk-h">
+        <div><span class="tag tag-sun">Promosi bayar pukal</span><h3 style="margin-top:10px">Bayar 6 atau 12 bulan, lebih jimat</h3></div>
+        <p>Bayar maintenance sekali gus dan dapat diskaun. Kurang urusan setiap bulan, sistem kedai terus dipantau.</p>
+      </div>
+      <div class="bgrid">
+        <div class="bopt">
+          <h4>Bulanan</h4><div class="save">Harga biasa</div>
+          <dl>
+            <div><dt>Loyalty sahaja</dt><dd>RM30</dd></div>
+            <div><dt>Loyalty + Order</dt><dd>RM50</dd></div>
+          </dl>
+        </div>
+        <div class="bopt">
+          <span class="tag tag-lime">Jimat 10%</span>
+          <h4>6 bulan</h4><div class="save">Diskaun 10% untuk 6 bulan</div>
+          <dl>
+            <div><dt>Loyalty sahaja</dt><dd>RM162<s>RM180</s></dd></div>
+            <div><dt>Loyalty + Order</dt><dd>RM270<s>RM300</s></dd></div>
+          </dl>
+        </div>
+        <div class="bopt best">
+          <span class="tag tag-dark">★ Paling jimat</span>
+          <h4>12 bulan</h4><div class="save">Bayar 10 bulan, dapat 12 bulan</div>
+          <dl>
+            <div><dt>Loyalty sahaja</dt><dd>RM300<s>RM360</s></dd></div>
+            <div><dt>Loyalty + Order</dt><dd>RM500<s>RM600</s></dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="note">Pilih bayaran pukal semasa maintenance bermula atau bila-bila masa selepas itu; terma penuh dimaklumkan melalui WhatsApp.</p>
     </div>
     <div class="two">
       <div class="panel rv">
@@ -479,6 +528,7 @@ footer small{color:var(--on-bg-2)}
       <details><summary>Saya ambil Loyalty dulu. Boleh tambah Order kemudian?</summary><p>Boleh. Hubungi kami untuk naik taraf ke pakej Loyalty + Order. Kami akan beritahu baki caj berdasarkan harga semasa.</p></details>
       <details><summary>Bagaimana cara melanggan dan bayar?</summary><p>Tekan butang langgan pada pakej pilihan anda, isi borang peniaga (detail kedai &amp; reka bentuk) dan hantar ke WhatsApp kami. Kami akan hubungi anda untuk sahkan pesanan dan maklumkan cara bayaran. Tiada bayaran semasa isi borang.</p></details>
       <details><summary>Bila data pelanggan kedai saya mula disimpan?</summary><p>Selepas pembayaran disahkan, kami akan masukkan sistem backend (pangkalan data) untuk kedai anda. Ia menyimpan data pelanggan seperti ahli, point, cap dan order, dan menyegerakkannya antara telefon pelanggan dan dashboard admin. Pautan demo di halaman ini hanyalah contoh paparan, dan data demo disimpan dalam pelayar sahaja.</p></details>
+      <details><summary>Ada diskaun untuk maintenance?</summary><p>Ada. Bayar 6 bulan sekali gus untuk diskaun 10%, atau bayar 12 bulan dan dapat 2 bulan percuma (bayar 10 bulan sahaja). Loyalty: 6 bulan RM162 (biasa RM180), 12 bulan RM300 (biasa RM360). Loyalty + Order: 6 bulan RM270 (biasa RM300), 12 bulan RM500 (biasa RM600).</p></details>
       <details><summary>Apa termasuk dalam 30 hari bug fix percuma?</summary><p>Pembaikan masalah pada fungsi sistem asal dalam tempoh 30 hari selepas app diserahkan. Perubahan seperti tambah item, tukar reka bentuk atau fungsi baharu dicaj mengikut jadual perbezaan caj.</p></details>
     </div>
   </div>
