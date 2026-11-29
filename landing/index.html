@@ -392,7 +392,7 @@ footer small{color:var(--on-bg-2)}
       <div class="step rv"><h3>Pilih pakej</h3><p>Loyalty sahaja, atau combo Loyalty + Order.</p></div>
       <div class="step rv"><h3>Isi borang &amp; bayar</h3><p>Isi detail kedai dan pilih reka bentuk. Bayar melalui pautan TNG eWallet atau imbas DuitNow QR.</p></div>
       <div class="step rv"><h3>Hantar ke WhatsApp</h3><p>Borang dan resit dihantar terus ke WhatsApp kami. Kongsi logo &amp; menu dalam chat yang sama.</p></div>
-      <div class="step rv"><h3>Kongsi QR, mula guna</h3><p>Kami setup app kedai anda. Pelanggan imbas QR dan terus guna, tanpa app store.</p></div>
+      <div class="step rv"><h3>Setup backend, mula guna</h3><p>Selepas bayaran disahkan, kami sambungkan sistem backend (pangkalan data pelanggan) dan setup app kedai anda. Pelanggan imbas QR dan terus guna.</p></div>
     </div>
   </div>
 </section>
@@ -442,6 +442,10 @@ footer small{color:var(--on-bg-2)}
     <div class="guarantee rv">
       <div class="shield"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
       <div><b>30 hari bug fix percuma untuk semua pakej</b><p>Kalau ada masalah pada sistem asal dalam 30 hari pertama, kami baiki tanpa caj.</p></div>
+    </div>
+    <div class="guarantee rv" style="border-color:rgba(108,203,79,.6)">
+      <div class="shield" style="background:var(--lime);color:#0B2A12"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+      <div><b>Backend pangkalan data pelanggan disediakan selepas pembayaran</b><p>Sebaik bayaran disahkan, kami masukkan sistem backend untuk menyimpan data pelanggan kedai anda: ahli, point, cap dan order. Data disegerakkan antara telefon pelanggan dan dashboard admin.</p></div>
     </div>
   </div>
 </section>
@@ -497,6 +501,7 @@ footer small{color:var(--on-bg-2)}
       <details><summary>Boleh guna logo dan warna kedai sendiri?</summary><p>Boleh. Branding logo dan warna kedai termasuk dalam semua pakej. Anda juga boleh pilih satu daripada 10 reka bentuk.</p></details>
       <details><summary>Saya ambil Loyalty dulu. Boleh tambah Order kemudian?</summary><p>Boleh. Hubungi kami untuk naik taraf ke pakej Loyalty + Order. Kami akan beritahu baki caj berdasarkan harga semasa.</p></details>
       <details><summary>Bagaimana cara bayar?</summary><p>Tekan butang langgan pada pakej pilihan anda, isi detail kedai dan pilih reka bentuk. Bayar sama ada melalui <b>pautan Touch 'n Go eWallet</b> atau <b>imbas DuitNow QR</b> (semua app bank & e-wallet). Kemudian muat naik tangkapan skrin resit dan hantar borang ke WhatsApp kami. Resit wajib disertakan.</p></details>
+      <details><summary>Bila data pelanggan kedai saya mula disimpan?</summary><p>Selepas pembayaran disahkan, kami akan masukkan sistem backend (pangkalan data) untuk kedai anda. Ia menyimpan data pelanggan seperti ahli, point, cap dan order, dan menyegerakkannya antara telefon pelanggan dan dashboard admin. Pautan demo di halaman ini hanyalah contoh paparan, dan data demo disimpan dalam pelayar sahaja.</p></details>
       <details><summary>Apa termasuk dalam 30 hari bug fix percuma?</summary><p>Pembaikan masalah pada fungsi sistem asal dalam tempoh 30 hari selepas app diserahkan. Perubahan seperti tambah item, tukar reka bentuk atau fungsi baharu dicaj mengikut jadual perbezaan caj.</p></details>
     </div>
   </div>
@@ -611,7 +616,7 @@ footer small{color:var(--on-bg-2)}
       Hantar borang &amp; resit ke WhatsApp
     </button>
     <a class="alt-link" id="waAlt" target="_blank" rel="noopener">atau buka chat WhatsApp PwaStudio terus</a>
-    <p class="fine">Harga perkenalan untuk 5 kedai pertama. Kami akan hubungi anda untuk logo &amp; menu.</p>
+    <p class="fine">Selepas pembayaran disahkan, kami akan masukkan sistem backend (pangkalan data pelanggan) untuk kedai anda dan hubungi anda untuk logo &amp; menu. Harga perkenalan untuk 5 kedai pertama.</p>
   </form>
 </div>
 
@@ -692,7 +697,8 @@ function waText(){
     `Warna jenama: ${S.color || "ikut reka bentuk"}`,
     `Catatan: ${val("fNote") || "-"}`,
     "",
-    "Resit pembayaran dilampirkan."
+    "Resit pembayaran dilampirkan.",
+    "(Selepas pembayaran disahkan, sila setup backend pangkalan data pelanggan untuk kedai saya.)"
   ].join("\n");
 }
 const waLink = () => `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(waText());
