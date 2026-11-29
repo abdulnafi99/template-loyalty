@@ -239,29 +239,6 @@ footer small{color:var(--on-bg-2)}
 .tpick.bad{outline:2px solid #DC2626}
 .sum{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:16px;padding:14px 18px;margin:12px 0 4px}
 .sum b{font-size:28px}
-.ref{display:flex;gap:8px;align-items:center;background:#FCF1D3;border-radius:14px;padding:12px 14px;margin-top:10px;font-weight:700;font-size:14px;word-break:break-word}
-.ref code{flex:1;font-family:ui-monospace,Menlo,monospace}
-.ref button{flex:0 0 auto;padding:8px 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:700}
-.paytabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.paytabs button{border:2px solid var(--line);border-radius:16px;padding:14px 10px;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.paytabs button small{font-weight:600;font-size:12px;color:var(--muted)}
-.paytabs button.on{border-color:var(--lime-d);background:#F6FBF4}
-.paytabs svg{width:26px;height:26px}
-.paybox{margin-top:12px;border-radius:18px;background:var(--soft);padding:18px}
-.paybox ol{list-style:none;counter-reset:h;display:grid;gap:9px;margin-bottom:14px}
-.paybox li{display:flex;gap:10px;font-size:14.5px;color:#33463E}
-.paybox li::before{counter-increment:h;content:counter(h);flex:0 0 24px;height:24px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:12px}
-.qrimg{width:min(300px,100%);margin:0 auto;border-radius:16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
-.qr-actions{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.qr-actions .btn{padding:11px 18px;font-size:14px}
-.tng{width:100%;background:#0B4FA8;color:#fff}
-.tng:hover{background:#08408A}
-.up{display:block;margin-top:6px;border:2px dashed #C9D8CF;border-radius:16px;padding:18px;text-align:center;cursor:pointer;color:var(--muted);font-weight:600;font-size:15px;transition:border-color .15s,background .15s}
-.up:hover{border-color:var(--lime);background:#F6FBF4}
-.up input{display:none}
-.up.has{border-style:solid;border-color:var(--lime);background:#F6FBF4;color:var(--ink)}
-.up.bad{border-color:#DC2626;background:#FEF2F2}
-.up img{max-height:200px;margin:0 auto 10px;border-radius:10px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
 .err{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#FEF2F2;color:#991B1B;font-weight:700;font-size:14px}
 .err.show{display:block}
 .wa{width:100%;margin-top:16px;background:#25D366;color:#06301A;font-size:17px}
@@ -390,8 +367,8 @@ footer small{color:var(--on-bg-2)}
     <h2>Siap dalam 4 langkah</h2>
     <div class="steps">
       <div class="step rv"><h3>Pilih pakej</h3><p>Loyalty sahaja, atau combo Loyalty + Order.</p></div>
-      <div class="step rv"><h3>Isi borang &amp; bayar</h3><p>Isi detail kedai dan pilih reka bentuk. Bayar melalui pautan TNG eWallet atau imbas DuitNow QR.</p></div>
-      <div class="step rv"><h3>Hantar ke WhatsApp</h3><p>Borang dan resit dihantar terus ke WhatsApp kami. Kongsi logo &amp; menu dalam chat yang sama.</p></div>
+      <div class="step rv"><h3>Isi borang peniaga</h3><p>Isi detail kedai dan pilih satu daripada 10 reka bentuk. Tiada bayaran semasa isi borang.</p></div>
+      <div class="step rv"><h3>Hantar ke WhatsApp</h3><p>Borang dihantar terus ke WhatsApp kami. Kami sahkan pesanan dan maklumkan cara bayaran.</p></div>
       <div class="step rv"><h3>Setup backend, mula guna</h3><p>Selepas bayaran disahkan, kami sambungkan sistem backend (pangkalan data pelanggan) dan setup app kedai anda. Pelanggan imbas QR dan terus guna.</p></div>
     </div>
   </div>
@@ -500,7 +477,7 @@ footer small{color:var(--on-bg-2)}
       <details><summary>Bayaran sekali sahaja, betul?</summary><p>Ya. RM99 (Loyalty) atau RM250 (Loyalty + Order) dibayar sekali. Maintenance bulanan hanyalah pilihan selepas 30 hari pertama.</p></details>
       <details><summary>Boleh guna logo dan warna kedai sendiri?</summary><p>Boleh. Branding logo dan warna kedai termasuk dalam semua pakej. Anda juga boleh pilih satu daripada 10 reka bentuk.</p></details>
       <details><summary>Saya ambil Loyalty dulu. Boleh tambah Order kemudian?</summary><p>Boleh. Hubungi kami untuk naik taraf ke pakej Loyalty + Order. Kami akan beritahu baki caj berdasarkan harga semasa.</p></details>
-      <details><summary>Bagaimana cara bayar?</summary><p>Tekan butang langgan pada pakej pilihan anda, isi detail kedai dan pilih reka bentuk. Bayar sama ada melalui <b>pautan Touch 'n Go eWallet</b> atau <b>imbas DuitNow QR</b> (semua app bank & e-wallet). Kemudian muat naik tangkapan skrin resit dan hantar borang ke WhatsApp kami. Resit wajib disertakan.</p></details>
+      <details><summary>Bagaimana cara melanggan dan bayar?</summary><p>Tekan butang langgan pada pakej pilihan anda, isi borang peniaga (detail kedai &amp; reka bentuk) dan hantar ke WhatsApp kami. Kami akan hubungi anda untuk sahkan pesanan dan maklumkan cara bayaran. Tiada bayaran semasa isi borang.</p></details>
       <details><summary>Bila data pelanggan kedai saya mula disimpan?</summary><p>Selepas pembayaran disahkan, kami akan masukkan sistem backend (pangkalan data) untuk kedai anda. Ia menyimpan data pelanggan seperti ahli, point, cap dan order, dan menyegerakkannya antara telefon pelanggan dan dashboard admin. Pautan demo di halaman ini hanyalah contoh paparan, dan data demo disimpan dalam pelayar sahaja.</p></details>
       <details><summary>Apa termasuk dalam 30 hari bug fix percuma?</summary><p>Pembaikan masalah pada fungsi sistem asal dalam tempoh 30 hari selepas app diserahkan. Perubahan seperti tambah item, tukar reka bentuk atau fungsi baharu dicaj mengikut jadual perbezaan caj.</p></details>
     </div>
@@ -528,12 +505,12 @@ footer small{color:var(--on-bg-2)}
   </div>
 </footer>
 
-<!-- borang langganan & bayaran -->
+<!-- borang peniaga -->
 <div class="modal" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT">
   <form class="sheet" id="subForm" novalidate>
     <button type="button" class="x" data-close aria-label="Tutup">×</button>
     <h3 id="payT">Borang Langganan</h3>
-    <p class="intro">Isi detail kedai, buat bayaran, dan hantar semuanya kepada kami melalui WhatsApp.</p>
+    <p class="intro">Isi detail kedai anda dan hantar kepada kami melalui WhatsApp. Kami akan hubungi anda untuk tindakan selanjutnya. Tiada bayaran sekarang.</p>
 
     <!-- 1. pakej -->
     <div class="blk">
@@ -580,51 +557,26 @@ footer small{color:var(--on-bg-2)}
       <textarea id="fNote" name="note" placeholder="cth. 15 item menu, buka 8 pagi – 10 malam. Logo akan dihantar dalam WhatsApp."></textarea>
     </div>
 
-    <!-- 4. bayaran -->
+    <!-- 4. semak & hantar -->
     <div class="blk">
-      <div class="blk-h"><i>4</i>Bayaran</div>
-      <div class="sum"><span>Jumlah bayaran<br><small style="color:var(--muted)" id="sumPlan">—</small></span><b id="payAmt">RM0</b></div>
-      <div class="ref"><code id="refTxt">—</code><button type="button" id="copyRef">Salin</button></div>
-      <div class="paytabs" role="tablist">
-        <button type="button" data-m="link" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Pautan bayaran<small>Touch 'n Go eWallet</small></button>
-        <button type="button" data-m="qr" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Imbas QR<small>DuitNow QR · semua bank & e-wallet</small></button>
-      </div>
-      <div class="paybox" id="boxLink">
-        <ol>
-          <li><span>Tekan butang biru untuk buka pautan bayaran Touch 'n Go eWallet bisnes kami.</span></li>
-          <li><span>Masukkan jumlah <b class="amt2">RM0</b> dan tampal rujukan di atas dalam ruangan nota.</span></li>
-          <li><span>Tangkap skrin resit dan muat naik di bawah.</span></li>
-        </ol>
-        <a class="btn tng" id="tngBtn" href="https://payment.tngdigital.com.my/sc/bDLnz6V2Kp" target="_blank" rel="noopener">Bayar dengan Touch 'n Go eWallet →</a>
-      </div>
-      <div class="paybox" id="boxQr" hidden>
-        <ol>
-          <li><span>Imbas QR ini dengan app bank atau e-wallet anda. Di telefon, tekan <b>Simpan QR</b> dan imbas dari galeri.</span></li>
-          <li><span>Masukkan jumlah <b class="amt2">RM0</b> dan rujukan di atas dalam ruangan nota.</span></li>
-          <li><span>Tangkap skrin resit dan muat naik di bawah.</span></li>
-        </ol>
-        <img class="qrimg" src="img/duitnow-qr.jpg" alt="DuitNow QR PwaStudio" width="760" height="1080" loading="lazy">
-        <div class="qr-actions"><a class="btn btn-dark" href="img/duitnow-qr.jpg" download="PwaStudio-DuitNow-QR.jpg">⬇ Simpan QR</a></div>
-      </div>
-      <label>Bukti pembayaran (resit) <span class="req">*</span></label>
-      <label class="up" id="upBox"><input type="file" id="proof" accept="image/*,application/pdf"><span id="upTxt">📎 Ketik untuk muat naik tangkapan skrin resit</span></label>
+      <div class="blk-h"><i>4</i>Semak &amp; hantar</div>
+      <div class="sum"><span>Pakej dipilih<br><small style="color:var(--muted)" id="sumPlan">—</small></span><b id="payAmt">RM0</b></div>
+      <p class="intro">Tekan butang di bawah untuk hantar borang ke WhatsApp kami. Kami akan sahkan pesanan anda dan maklumkan langkah seterusnya, termasuk cara bayaran.</p>
     </div>
 
     <div class="err" id="err"></div>
     <button type="submit" class="btn wa" id="waBtn">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-      Hantar borang &amp; resit ke WhatsApp
+      Hantar borang ke WhatsApp
     </button>
     <a class="alt-link" id="waAlt" target="_blank" rel="noopener">atau buka chat WhatsApp PwaStudio terus</a>
-    <p class="fine">Selepas pembayaran disahkan, kami akan masukkan sistem backend (pangkalan data pelanggan) untuk kedai anda dan hubungi anda untuk logo &amp; menu. Harga perkenalan untuk 5 kedai pertama.</p>
+    <p class="fine">Selepas pembayaran disahkan, kami akan masukkan sistem backend (pangkalan data pelanggan) untuk kedai anda. Harga perkenalan untuk 5 kedai pertama.</p>
   </form>
 </div>
 
 <script>
 /* ===== Tetapan penjual ===== */
 const CONFIG = {
-  payUrl: "https://payment.tngdigital.com.my/sc/bDLnz6V2Kp",
-  qrImg: "img/duitnow-qr.jpg",
   whatsapp: "60196971080", // nombor WhatsApp bisnes (tanpa + atau sengkang)
   demoUrl: "../"           // pautan demo app (domain yang sama)
 };
@@ -653,7 +605,7 @@ document.querySelectorAll(".rail-ctl button").forEach(b => b.addEventListener("c
 
 /* ===== Borang langganan ===== */
 const modal = $("pay"), form = $("subForm");
-const S = { plan:"combo", method:"link", theme:"", color:"", file:null };
+const S = { plan:"combo", theme:"", color:"" };
 const fmt = n => "RM" + n;
 const val = id => $(id).value.trim();
 
@@ -670,18 +622,13 @@ $("fColor").addEventListener("input", e => { S.color = e.target.value.toUpperCas
 
 // pakej
 $("planSeg").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { S.plan = b.dataset.p; refresh(); } });
-// kaedah bayaran
-document.querySelector(".paytabs").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) { S.method = b.dataset.m; refresh(); } });
 
-function refText(){ return `${val("fShop") || "NAMA KEDAI"} - ${PLANS[S.plan].name} - ${fmt(PLANS[S.plan].amount)}`; }
 function themeName(){ const t = THEMES.find(x => x[0] === S.theme); return t ? `${t[1]} (?tema=${t[0]})` : "-"; }
 function waText(){
   const p = PLANS[S.plan];
   return [
-    "*Borang Langganan PwaStudio*",
+    "*Borang Peniaga PwaStudio*",
     `Pakej: ${p.name} (${fmt(p.amount)})`,
-    `Kaedah bayaran: ${S.method === "qr" ? "DuitNow QR" : "Pautan TNG eWallet"}`,
-    `Rujukan: ${refText()}`,
     "",
     "*Detail kedai*",
     `Nama kedai: ${val("fShop")}`,
@@ -697,8 +644,7 @@ function waText(){
     `Warna jenama: ${S.color || "ikut reka bentuk"}`,
     `Catatan: ${val("fNote") || "-"}`,
     "",
-    "Resit pembayaran dilampirkan.",
-    "(Selepas pembayaran disahkan, sila setup backend pangkalan data pelanggan untuk kedai saya.)"
+    "Saya berminat untuk melanggan. Mohon maklumkan langkah seterusnya."
   ].join("\n");
 }
 const waLink = () => `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(waText());
@@ -706,33 +652,12 @@ const waLink = () => `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURICompone
 function refresh(){
   const p = PLANS[S.plan];
   $("planSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.p === S.plan));
-  document.querySelectorAll(".paytabs button").forEach(b => { const on = b.dataset.m === S.method; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-  $("boxLink").hidden = S.method !== "link";
-  $("boxQr").hidden = S.method !== "qr";
   $("payAmt").textContent = fmt(p.amount);
-  $("sumPlan").textContent = p.name + " · sekali sahaja";
-  document.querySelectorAll(".amt2").forEach(x => x.textContent = fmt(p.amount));
-  $("refTxt").textContent = refText();
+  $("sumPlan").textContent = p.name + " · bayaran sekali";
   $("waAlt").href = waLink();
 }
 form.addEventListener("input", e => { e.target.classList?.remove("bad"); if (e.target.id === "fShop") refresh(); });
 form.addEventListener("change", e => e.target.classList?.remove("bad"));
-
-// resit
-$("proof").addEventListener("change", e => {
-  S.file = e.target.files[0] || null;
-  const box = $("upBox"), txt = $("upTxt");
-  box.querySelector("img")?.remove();
-  box.classList.remove("bad");
-  if (S.file){
-    box.classList.add("has");
-    txt.textContent = "✓ " + S.file.name + " (ketik untuk tukar)";
-    if (S.file.type.startsWith("image/")){
-      const img = document.createElement("img"); img.alt = "Pratonton resit";
-      img.src = URL.createObjectURL(S.file); box.insertBefore(img, txt);
-    }
-  } else { box.classList.remove("has"); txt.textContent = "📎 Ketik untuk muat naik tangkapan skrin resit"; }
-});
 
 function validate(){
   const missing = [];
@@ -742,7 +667,6 @@ function validate(){
   if (val("fPhone") && !/^[+0-9\s-]{9,15}$/.test(val("fPhone"))) { $("fPhone").classList.add("bad"); missing.push({ el:$("fPhone"), label:"no. telefon yang sah" }); }
   if (val("fEmail") && !/^\S+@\S+\.\S+$/.test(val("fEmail"))) { $("fEmail").classList.add("bad"); missing.push({ el:$("fEmail"), label:"emel yang sah" }); }
   if (!S.theme) { $("tpick").classList.add("bad"); missing.push({ el:$("tpick"), label:"pilihan reka bentuk" }); }
-  if (!S.file) { $("upBox").classList.add("bad"); missing.push({ el:$("upBox"), label:"resit pembayaran" }); }
   return missing;
 }
 
@@ -757,17 +681,7 @@ form.addEventListener("submit", async e => {
     return;
   }
   err.classList.remove("show");
-  // Telefon: kongsi resit + detail borang terus ke WhatsApp (pilih chat PwaStudio)
-  if (navigator.canShare && navigator.canShare({ files:[S.file] })){
-    try {
-      await navigator.share({ files:[S.file], title:"Borang langganan PwaStudio",
-        text: waText() + `\n\n(Hantar kepada PwaStudio: +${CONFIG.whatsapp})` });
-      return;
-    } catch (ex) { if (ex && ex.name === "AbortError") return; }
-  }
-  // Komputer: buka chat dengan detail borang, kemudian lampirkan resit
   window.open(waLink(), "_blank", "noopener");
-  alert("Chat WhatsApp PwaStudio dibuka dengan detail borang anda. Sila lampirkan gambar resit (ikon 📎 dalam WhatsApp) sebelum hantar.");
 });
 
 function openPay(key){
@@ -783,12 +697,6 @@ function closePay(){ modal.classList.remove("open"); document.body.style.overflo
 document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => openPay(b.dataset.plan)));
 modal.addEventListener("click", e => { if (e.target === modal || e.target.closest("[data-close]")) closePay(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closePay(); });
-$("copyRef").addEventListener("click", async e => {
-  const t = refText();
-  try { await navigator.clipboard.writeText(t); }
-  catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
-  e.target.textContent = "Disalin ✓"; setTimeout(() => e.target.textContent = "Salin", 1600);
-});
 refresh();
 
 // animasi muncul ketika skrol
