@@ -222,6 +222,14 @@ footer small{color:var(--on-bg-2)}
 .howpay li{display:flex;gap:12px;font-size:15px;color:#33463E}
 .howpay li::before{counter-increment:h;content:counter(h);flex:0 0 26px;height:26px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:13px}
 .tng{width:100%;background:#0B4FA8;color:#fff}
+.up{display:block;margin-top:6px;border:2px dashed #C9D8CF;border-radius:16px;padding:18px;text-align:center;cursor:pointer;color:var(--muted);font-weight:600;font-size:15px;transition:border-color .15s,background .15s}
+.up:hover{border-color:var(--lime);background:#F6FBF4}
+.up input{display:none}
+.up.has{border-style:solid;border-color:var(--lime);background:#F6FBF4;color:var(--ink)}
+.up img{max-height:220px;margin:0 auto 10px;border-radius:10px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.req{color:#B91C1C;font-weight:800}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.alt-link{display:block;text-align:center;margin-top:10px;font-size:14px;font-weight:700;color:var(--lime-d);text-decoration:underline}
 .tng:hover{background:#08408A}
 .fine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
 
@@ -452,7 +460,7 @@ footer small{color:var(--on-bg-2)}
       <details><summary>Bayaran sekali sahaja, betul?</summary><p>Ya. RM99 (Loyalty) atau RM250 (Loyalty + Order) dibayar sekali. Maintenance bulanan hanyalah pilihan selepas 30 hari pertama.</p></details>
       <details><summary>Boleh guna logo dan warna kedai sendiri?</summary><p>Boleh. Branding logo dan warna kedai termasuk dalam semua pakej. Anda juga boleh pilih satu daripada 10 reka bentuk.</p></details>
       <details><summary>Saya ambil Loyalty dulu. Boleh tambah Order kemudian?</summary><p>Boleh. Hubungi kami untuk naik taraf ke pakej Loyalty + Order. Kami akan beritahu baki caj berdasarkan harga semasa.</p></details>
-      <details><summary>Bagaimana cara bayar?</summary><p>Tekan butang langgan pada pakej pilihan anda, kemudian bayar melalui pautan Touch 'n Go eWallet bisnes kami. Masukkan jumlah dan rujukan (nama kedai + pakej), dan simpan resit sebagai bukti.</p></details>
+      <details><summary>Bagaimana cara bayar?</summary><p>Tekan butang langgan pada pakej pilihan anda, kemudian bayar melalui pautan Touch 'n Go eWallet bisnes kami. Masukkan jumlah dan rujukan (nama kedai + pakej). Selepas bayar, muat naik tangkapan skrin resit dalam borang yang sama dan hantar kepada kami melalui WhatsApp. Resit wajib disertakan.</p></details>
       <details><summary>Apa termasuk dalam 30 hari bug fix percuma?</summary><p>Pembaikan masalah pada fungsi sistem asal dalam tempoh 30 hari selepas app diserahkan. Perubahan seperti tambah item, tukar reka bentuk atau fungsi baharu dicaj mengikut jadual perbezaan caj.</p></details>
     </div>
   </div>
@@ -474,6 +482,7 @@ footer small{color:var(--on-bg-2)}
 <footer>
   <div class="wrap">
     <div class="brand"><span class="logo">P</span>PwaStudio<span class="tag-line">Digital · Simple · Grow</span></div>
+    <a class="btn btn-sun" href="https://wa.me/60196971080?text=Salam%20PwaStudio%2C%20saya%20berminat%20dengan%20sistem%20loyalty%20%2F%20order." target="_blank" rel="noopener">💬 Hubungi Kami Sekarang</a>
     <small>© <span id="yr"></span> PwaStudio. Semua harga dalam Ringgit Malaysia.</small>
   </div>
 </footer>
@@ -489,12 +498,15 @@ footer small{color:var(--on-bg-2)}
     <input id="shop" placeholder="cth. Kafe Mawar" autocomplete="organization">
     <div class="ref"><code id="refTxt">—</code><button type="button" id="copyRef">Salin</button></div>
     <ol class="howpay">
-      <li><span>Tekan butang di bawah untuk buka pautan bayaran Touch 'n Go eWallet bisnes kami.</span></li>
+      <li><span>Tekan butang biru di bawah untuk buka pautan bayaran Touch 'n Go eWallet bisnes kami.</span></li>
       <li><span>Masukkan jumlah <b id="payAmt2">RM0</b> dan tampal rujukan di atas dalam ruangan nota.</span></li>
-      <li><span>Simpan resit, dan hantar kepada kami bersama logo &amp; menu kedai.</span></li>
+      <li><span>Tangkap skrin resit, <b>muat naik di bawah</b>, kemudian hantar kepada kami melalui WhatsApp.</span></li>
     </ol>
     <a class="btn tng" id="tngBtn" href="https://payment.tngdigital.com.my/sc/bDLnz6V2Kp" target="_blank" rel="noopener">Bayar dengan Touch 'n Go eWallet →</a>
-    <a class="btn btn-lime" id="waBtn" style="width:100%;margin-top:10px;display:none" target="_blank" rel="noopener">Hantar resit melalui WhatsApp</a>
+    <label>Bukti pembayaran (resit) <span class="req">*wajib</span></label>
+    <label class="up" id="upBox"><input type="file" id="proof" accept="image/*,application/pdf"><span id="upTxt">📎 Ketik untuk muat naik tangkapan skrin resit</span></label>
+    <button class="btn btn-lime" id="waBtn" style="width:100%;margin-top:14px" disabled>Hantar resit melalui WhatsApp</button>
+    <a class="alt-link" id="waAlt" target="_blank" rel="noopener">atau buka chat WhatsApp PwaStudio terus</a>
     <p class="fine">Harga perkenalan untuk 5 kedai pertama.</p>
   </div>
 </div>
@@ -503,7 +515,7 @@ footer small{color:var(--on-bg-2)}
 /* ===== Tetapan penjual ===== */
 const CONFIG = {
   payUrl: "https://payment.tngdigital.com.my/sc/bDLnz6V2Kp",
-  whatsapp: "",          // cth. "60123456789" (tanpa + atau sengkang). Kosong = butang WhatsApp disembunyikan.
+  whatsapp: "60196971080", // nombor WhatsApp bisnes (tanpa + atau sengkang)
   demoUrl: "../"         // pautan demo app (domain yang sama)
 };
 const PLANS = {
@@ -540,12 +552,43 @@ function refText(){
 function updateRef(){
   const r = refText();
   document.getElementById("refTxt").textContent = r;
-  const wa = document.getElementById("waBtn");
-  if (CONFIG.whatsapp){
-    wa.style.display = "flex";
-    wa.href = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(`Salam PwaStudio, saya dah bayar.\nRujukan: ${r}\n(Saya lampirkan resit)`);
-  }
+  document.getElementById("waAlt").href = waLink();
+  checkReady();
 }
+let proofFile = null;
+const waText = () => `Salam PwaStudio, saya dah bayar melalui TNG eWallet.\nRujukan: ${refText()}\nResit pembayaran dilampirkan.`;
+const waLink = () => `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(waText());
+function checkReady(){
+  document.getElementById("waBtn").disabled = !(proofFile && shop.value.trim());
+}
+document.getElementById("proof").addEventListener("change", e => {
+  proofFile = e.target.files[0] || null;
+  const box = document.getElementById("upBox"), txt = document.getElementById("upTxt");
+  box.querySelector("img")?.remove();
+  if (proofFile){
+    box.classList.add("has");
+    txt.textContent = "✓ " + proofFile.name + " (ketik untuk tukar)";
+    if (proofFile.type.startsWith("image/")){
+      const img = document.createElement("img"); img.alt = "Pratonton resit";
+      img.src = URL.createObjectURL(proofFile); box.insertBefore(img, txt);
+    }
+  } else { box.classList.remove("has"); txt.textContent = "📎 Ketik untuk muat naik tangkapan skrin resit"; }
+  checkReady();
+});
+document.getElementById("waBtn").addEventListener("click", async () => {
+  if (!proofFile) return;
+  // Telefon: kongsi gambar resit + teks terus ke WhatsApp (pilih chat PwaStudio)
+  if (navigator.canShare && navigator.canShare({ files:[proofFile] })){
+    try {
+      await navigator.share({ files:[proofFile], title:"Resit pembayaran PwaStudio",
+        text: waText() + `\n\n(Hantar kepada PwaStudio: +${CONFIG.whatsapp})` });
+      return;
+    } catch (err) { if (err && err.name === "AbortError") return; }
+  }
+  // Komputer / pelayar tanpa kongsi fail: buka chat, kemudian lampirkan resit
+  window.open(waLink(), "_blank", "noopener");
+  alert("Chat WhatsApp PwaStudio dibuka. Sila lampirkan gambar resit yang anda muat naik (ikon 📎 dalam WhatsApp) sebelum hantar.");
+});
 function openPay(key){
   plan = PLANS[key];
   document.getElementById("payTag").textContent = plan.tag;
@@ -553,6 +596,7 @@ function openPay(key){
   document.getElementById("payAmt").textContent = fmt(plan.amount);
   document.getElementById("payAmt2").textContent = fmt(plan.amount);
   document.getElementById("tngBtn").href = CONFIG.payUrl;
+  proofFile = null; document.getElementById("proof").value = ""; document.getElementById("proof").dispatchEvent(new Event("change"));
   updateRef();
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
