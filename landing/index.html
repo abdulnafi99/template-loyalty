@@ -202,37 +202,73 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-con
 footer .tag-line{font-style:italic;color:var(--on-bg-2);border-left:1px solid rgba(255,255,255,.2);padding-left:16px;margin-left:4px}
 footer small{color:var(--on-bg-2)}
 
-/* modal */
+/* modal / borang langganan */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(3,15,10,.6);backdrop-filter:blur(4px)}
 .modal.open{display:flex}
-.sheet{background:#fff;color:var(--ink);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:26px 24px calc(26px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .3s cubic-bezier(.2,.9,.3,1)}
-@media(min-width:620px){.modal{align-items:center}.sheet{border-radius:26px}}
+.sheet{background:#fff;color:var(--ink);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:24px 22px calc(26px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto;overscroll-behavior:contain;animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@media(min-width:620px){.modal{align-items:center}.sheet{border-radius:26px;padding:28px 30px}}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet .x{float:right;width:38px;height:38px;border-radius:50%;background:var(--soft);font-size:20px}
-.sheet h3{font-size:24px;margin:4px 0 4px}
-.sheet .sum{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:16px;padding:16px 18px;margin:18px 0}
-.sheet .sum b{font-size:30px}
+.sheet h3{font-size:24px;margin:4px 0 2px}
+.sheet .intro{color:var(--muted);font-size:14px}
+.blk{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.blk-h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-bottom:6px}
+.blk-h i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--soft);padding:6px;border-radius:16px;margin-top:10px}
+.seg button{padding:12px 10px;border-radius:12px;font-weight:700;font-size:14px;color:var(--muted);line-height:1.25}
+.seg button b{display:block;font-size:18px;color:var(--ink)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 4px 14px -6px rgba(5,30,20,.35);outline:2px solid var(--lime)}
 .sheet label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
-.sheet input{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:16px}
-.sheet input:focus{outline:0;border-color:var(--lime)}
-.ref{display:flex;gap:8px;align-items:center;background:#FCF1D3;border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:14px;word-break:break-word}
+.sheet label .req,.req{color:#B91C1C;font-weight:800}
+.sheet label .opt{color:var(--muted);font-weight:500}
+.sheet input,.sheet select,.sheet textarea{width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.sheet textarea{min-height:84px;resize:vertical}
+.sheet input:focus,.sheet select:focus,.sheet textarea:focus{outline:0;border-color:var(--lime)}
+.sheet .bad{border-color:#DC2626!important;background:#FEF2F2}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.colors{display:flex;align-items:center;gap:10px}
+.colors input[type=color]{width:56px;height:48px;padding:4px;border-radius:12px;cursor:pointer}
+.colors span{font-size:14px;color:var(--muted)}
+.tpick{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px;padding:4px;border-radius:16px}
+@media(max-width:460px){.tpick{grid-template-columns:repeat(3,1fr)}}
+.tpick button{text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.2}
+.tpick img{width:100%;aspect-ratio:390/600;object-fit:cover;object-position:top;border-radius:12px;border:3px solid transparent;margin-bottom:6px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);transition:transform .15s}
+.tpick button.on img{border-color:var(--lime-d);transform:translateY(-3px)}
+.tpick button.on{color:var(--ink)}
+.tpick.bad{outline:2px solid #DC2626}
+.sum{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:16px;padding:14px 18px;margin:12px 0 4px}
+.sum b{font-size:28px}
+.ref{display:flex;gap:8px;align-items:center;background:#FCF1D3;border-radius:14px;padding:12px 14px;margin-top:10px;font-weight:700;font-size:14px;word-break:break-word}
 .ref code{flex:1;font-family:ui-monospace,Menlo,monospace}
 .ref button{flex:0 0 auto;padding:8px 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:700}
-.howpay{margin:18px 0;padding:0;list-style:none;counter-reset:h;display:grid;gap:10px}
-.howpay li{display:flex;gap:12px;font-size:15px;color:#33463E}
-.howpay li::before{counter-increment:h;content:counter(h);flex:0 0 26px;height:26px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:13px}
+.paytabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.paytabs button{border:2px solid var(--line);border-radius:16px;padding:14px 10px;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.paytabs button small{font-weight:600;font-size:12px;color:var(--muted)}
+.paytabs button.on{border-color:var(--lime-d);background:#F6FBF4}
+.paytabs svg{width:26px;height:26px}
+.paybox{margin-top:12px;border-radius:18px;background:var(--soft);padding:18px}
+.paybox ol{list-style:none;counter-reset:h;display:grid;gap:9px;margin-bottom:14px}
+.paybox li{display:flex;gap:10px;font-size:14.5px;color:#33463E}
+.paybox li::before{counter-increment:h;content:counter(h);flex:0 0 24px;height:24px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:12px}
+.qrimg{width:min(300px,100%);margin:0 auto;border-radius:16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+.qr-actions{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.qr-actions .btn{padding:11px 18px;font-size:14px}
 .tng{width:100%;background:#0B4FA8;color:#fff}
+.tng:hover{background:#08408A}
 .up{display:block;margin-top:6px;border:2px dashed #C9D8CF;border-radius:16px;padding:18px;text-align:center;cursor:pointer;color:var(--muted);font-weight:600;font-size:15px;transition:border-color .15s,background .15s}
 .up:hover{border-color:var(--lime);background:#F6FBF4}
 .up input{display:none}
 .up.has{border-style:solid;border-color:var(--lime);background:#F6FBF4;color:var(--ink)}
-.up img{max-height:220px;margin:0 auto 10px;border-radius:10px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
-.req{color:#B91C1C;font-weight:800}
-.btn[disabled]{opacity:.45;pointer-events:none}
+.up.bad{border-color:#DC2626;background:#FEF2F2}
+.up img{max-height:200px;margin:0 auto 10px;border-radius:10px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.err{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#FEF2F2;color:#991B1B;font-weight:700;font-size:14px}
+.err.show{display:block}
+.wa{width:100%;margin-top:16px;background:#25D366;color:#06301A;font-size:17px}
+.wa:hover{background:#1FBF5B}
 .alt-link{display:block;text-align:center;margin-top:10px;font-size:14px;font-weight:700;color:var(--lime-d);text-decoration:underline}
-.tng:hover{background:#08408A}
 .fine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
-
+.btn[disabled]{opacity:.45;pointer-events:none}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
@@ -354,8 +390,8 @@ footer small{color:var(--on-bg-2)}
     <h2>Siap dalam 4 langkah</h2>
     <div class="steps">
       <div class="step rv"><h3>Pilih pakej</h3><p>Loyalty sahaja, atau combo Loyalty + Order.</p></div>
-      <div class="step rv"><h3>Bayar melalui TNG</h3><p>Bayaran sekali sahaja melalui Touch 'n Go eWallet, dengan rujukan nama kedai.</p></div>
-      <div class="step rv"><h3>Hantar maklumat</h3><p>Logo, warna, nama kedai dan senarai menu. Pilih satu daripada 10 reka bentuk.</p></div>
+      <div class="step rv"><h3>Isi borang &amp; bayar</h3><p>Isi detail kedai dan pilih reka bentuk. Bayar melalui pautan TNG eWallet atau imbas DuitNow QR.</p></div>
+      <div class="step rv"><h3>Hantar ke WhatsApp</h3><p>Borang dan resit dihantar terus ke WhatsApp kami. Kongsi logo &amp; menu dalam chat yang sama.</p></div>
       <div class="step rv"><h3>Kongsi QR, mula guna</h3><p>Kami setup app kedai anda. Pelanggan imbas QR dan terus guna, tanpa app store.</p></div>
     </div>
   </div>
@@ -460,7 +496,7 @@ footer small{color:var(--on-bg-2)}
       <details><summary>Bayaran sekali sahaja, betul?</summary><p>Ya. RM99 (Loyalty) atau RM250 (Loyalty + Order) dibayar sekali. Maintenance bulanan hanyalah pilihan selepas 30 hari pertama.</p></details>
       <details><summary>Boleh guna logo dan warna kedai sendiri?</summary><p>Boleh. Branding logo dan warna kedai termasuk dalam semua pakej. Anda juga boleh pilih satu daripada 10 reka bentuk.</p></details>
       <details><summary>Saya ambil Loyalty dulu. Boleh tambah Order kemudian?</summary><p>Boleh. Hubungi kami untuk naik taraf ke pakej Loyalty + Order. Kami akan beritahu baki caj berdasarkan harga semasa.</p></details>
-      <details><summary>Bagaimana cara bayar?</summary><p>Tekan butang langgan pada pakej pilihan anda, kemudian bayar melalui pautan Touch 'n Go eWallet bisnes kami. Masukkan jumlah dan rujukan (nama kedai + pakej). Selepas bayar, muat naik tangkapan skrin resit dalam borang yang sama dan hantar kepada kami melalui WhatsApp. Resit wajib disertakan.</p></details>
+      <details><summary>Bagaimana cara bayar?</summary><p>Tekan butang langgan pada pakej pilihan anda, isi detail kedai dan pilih reka bentuk. Bayar sama ada melalui <b>pautan Touch 'n Go eWallet</b> atau <b>imbas DuitNow QR</b> (semua app bank & e-wallet). Kemudian muat naik tangkapan skrin resit dan hantar borang ke WhatsApp kami. Resit wajib disertakan.</p></details>
       <details><summary>Apa termasuk dalam 30 hari bug fix percuma?</summary><p>Pembaikan masalah pada fungsi sistem asal dalam tempoh 30 hari selepas app diserahkan. Perubahan seperti tambah item, tukar reka bentuk atau fungsi baharu dicaj mengikut jadual perbezaan caj.</p></details>
     </div>
   </div>
@@ -487,40 +523,109 @@ footer small{color:var(--on-bg-2)}
   </div>
 </footer>
 
-<!-- payment modal -->
+<!-- borang langganan & bayaran -->
 <div class="modal" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT">
-  <div class="sheet">
-    <button class="x" data-close aria-label="Tutup">×</button>
-    <span class="tag tag-lime" id="payTag">Pakej</span>
-    <h3 id="payT">Langgan</h3>
-    <div class="sum"><span>Jumlah bayaran<br><small style="color:var(--muted)">sekali sahaja</small></span><b id="payAmt">RM0</b></div>
-    <label for="shop">Nama kedai anda</label>
-    <input id="shop" placeholder="cth. Kafe Mawar" autocomplete="organization">
-    <div class="ref"><code id="refTxt">—</code><button type="button" id="copyRef">Salin</button></div>
-    <ol class="howpay">
-      <li><span>Tekan butang biru di bawah untuk buka pautan bayaran Touch 'n Go eWallet bisnes kami.</span></li>
-      <li><span>Masukkan jumlah <b id="payAmt2">RM0</b> dan tampal rujukan di atas dalam ruangan nota.</span></li>
-      <li><span>Tangkap skrin resit, <b>muat naik di bawah</b>, kemudian hantar kepada kami melalui WhatsApp.</span></li>
-    </ol>
-    <a class="btn tng" id="tngBtn" href="https://payment.tngdigital.com.my/sc/bDLnz6V2Kp" target="_blank" rel="noopener">Bayar dengan Touch 'n Go eWallet →</a>
-    <label>Bukti pembayaran (resit) <span class="req">*wajib</span></label>
-    <label class="up" id="upBox"><input type="file" id="proof" accept="image/*,application/pdf"><span id="upTxt">📎 Ketik untuk muat naik tangkapan skrin resit</span></label>
-    <button class="btn btn-lime" id="waBtn" style="width:100%;margin-top:14px" disabled>Hantar resit melalui WhatsApp</button>
+  <form class="sheet" id="subForm" novalidate>
+    <button type="button" class="x" data-close aria-label="Tutup">×</button>
+    <h3 id="payT">Borang Langganan</h3>
+    <p class="intro">Isi detail kedai, buat bayaran, dan hantar semuanya kepada kami melalui WhatsApp.</p>
+
+    <!-- 1. pakej -->
+    <div class="blk">
+      <div class="blk-h"><i>1</i>Pilih pakej</div>
+      <div class="seg" id="planSeg">
+        <button type="button" data-p="loyalty">Sistem Loyalty<b>RM99</b></button>
+        <button type="button" data-p="combo">Loyalty + Order<b>RM250</b></button>
+      </div>
+    </div>
+
+    <!-- 2. detail kedai -->
+    <div class="blk">
+      <div class="blk-h"><i>2</i>Detail kedai</div>
+      <label for="fShop">Nama kedai <span class="req">*</span></label>
+      <input id="fShop" name="shop" placeholder="cth. Kafe Mawar" autocomplete="organization" required>
+      <div class="row2">
+        <div><label for="fOwner">Nama pemilik <span class="req">*</span></label>
+          <input id="fOwner" name="owner" placeholder="Nama penuh" autocomplete="name" required></div>
+        <div><label for="fPhone">No. telefon <span class="req">*</span></label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" placeholder="01X-XXX XXXX" autocomplete="tel" required></div>
+      </div>
+      <div class="row2">
+        <div><label for="fType">Jenis bisnes <span class="req">*</span></label>
+          <select id="fType" name="type" required>
+            <option value="">Pilih…</option><option>Kafe</option><option>Kedai minuman</option><option>Restoran</option>
+            <option>Bakeri / pastri</option><option>Food truck / gerai</option><option>Lain-lain</option>
+          </select></div>
+        <div><label for="fCity">Lokasi (bandar, negeri) <span class="req">*</span></label>
+          <input id="fCity" name="city" placeholder="cth. Shah Alam, Selangor" required></div>
+      </div>
+      <label for="fEmail">Emel <span class="opt">(pilihan)</span></label>
+      <input id="fEmail" name="email" type="email" inputmode="email" placeholder="nama@contoh.com" autocomplete="email">
+      <label for="fSocial">Instagram / TikTok / Facebook kedai <span class="opt">(pilihan)</span></label>
+      <input id="fSocial" name="social" placeholder="@kafemawar">
+    </div>
+
+    <!-- 3. reka bentuk -->
+    <div class="blk">
+      <div class="blk-h"><i>3</i>Pilihan reka bentuk <span class="req">*</span></div>
+      <div class="tpick" id="tpick" role="radiogroup" aria-label="Reka bentuk"></div>
+      <label>Warna jenama kedai <span class="opt">(pilihan)</span></label>
+      <div class="colors"><input type="color" id="fColor" value="#6CCB4F" aria-label="Warna jenama"><span id="colorTxt">Tiada (ikut reka bentuk)</span></div>
+      <label for="fNote">Catatan <span class="opt">(pilihan: menu, waktu buka, permintaan khas)</span></label>
+      <textarea id="fNote" name="note" placeholder="cth. 15 item menu, buka 8 pagi – 10 malam. Logo akan dihantar dalam WhatsApp."></textarea>
+    </div>
+
+    <!-- 4. bayaran -->
+    <div class="blk">
+      <div class="blk-h"><i>4</i>Bayaran</div>
+      <div class="sum"><span>Jumlah bayaran<br><small style="color:var(--muted)" id="sumPlan">—</small></span><b id="payAmt">RM0</b></div>
+      <div class="ref"><code id="refTxt">—</code><button type="button" id="copyRef">Salin</button></div>
+      <div class="paytabs" role="tablist">
+        <button type="button" data-m="link" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Pautan bayaran<small>Touch 'n Go eWallet</small></button>
+        <button type="button" data-m="qr" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Imbas QR<small>DuitNow QR · semua bank & e-wallet</small></button>
+      </div>
+      <div class="paybox" id="boxLink">
+        <ol>
+          <li><span>Tekan butang biru untuk buka pautan bayaran Touch 'n Go eWallet bisnes kami.</span></li>
+          <li><span>Masukkan jumlah <b class="amt2">RM0</b> dan tampal rujukan di atas dalam ruangan nota.</span></li>
+          <li><span>Tangkap skrin resit dan muat naik di bawah.</span></li>
+        </ol>
+        <a class="btn tng" id="tngBtn" href="https://payment.tngdigital.com.my/sc/bDLnz6V2Kp" target="_blank" rel="noopener">Bayar dengan Touch 'n Go eWallet →</a>
+      </div>
+      <div class="paybox" id="boxQr" hidden>
+        <ol>
+          <li><span>Imbas QR ini dengan app bank atau e-wallet anda. Di telefon, tekan <b>Simpan QR</b> dan imbas dari galeri.</span></li>
+          <li><span>Masukkan jumlah <b class="amt2">RM0</b> dan rujukan di atas dalam ruangan nota.</span></li>
+          <li><span>Tangkap skrin resit dan muat naik di bawah.</span></li>
+        </ol>
+        <img class="qrimg" src="img/duitnow-qr.jpg" alt="DuitNow QR PwaStudio" width="760" height="1080" loading="lazy">
+        <div class="qr-actions"><a class="btn btn-dark" href="img/duitnow-qr.jpg" download="PwaStudio-DuitNow-QR.jpg">⬇ Simpan QR</a></div>
+      </div>
+      <label>Bukti pembayaran (resit) <span class="req">*</span></label>
+      <label class="up" id="upBox"><input type="file" id="proof" accept="image/*,application/pdf"><span id="upTxt">📎 Ketik untuk muat naik tangkapan skrin resit</span></label>
+    </div>
+
+    <div class="err" id="err"></div>
+    <button type="submit" class="btn wa" id="waBtn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+      Hantar borang &amp; resit ke WhatsApp
+    </button>
     <a class="alt-link" id="waAlt" target="_blank" rel="noopener">atau buka chat WhatsApp PwaStudio terus</a>
-    <p class="fine">Harga perkenalan untuk 5 kedai pertama.</p>
-  </div>
+    <p class="fine">Harga perkenalan untuk 5 kedai pertama. Kami akan hubungi anda untuk logo &amp; menu.</p>
+  </form>
 </div>
 
 <script>
 /* ===== Tetapan penjual ===== */
 const CONFIG = {
   payUrl: "https://payment.tngdigital.com.my/sc/bDLnz6V2Kp",
+  qrImg: "img/duitnow-qr.jpg",
   whatsapp: "60196971080", // nombor WhatsApp bisnes (tanpa + atau sengkang)
-  demoUrl: "../"         // pautan demo app (domain yang sama)
+  demoUrl: "../"           // pautan demo app (domain yang sama)
 };
 const PLANS = {
-  loyalty: { name:"Sistem Loyalty", tag:"Pakej Pengenalan", amount:99 },
-  combo:   { name:"Loyalty + Order", tag:"Pakej Lengkap", amount:250 }
+  loyalty: { name:"Sistem Loyalty", amount:99 },
+  combo:   { name:"Loyalty + Order", amount:250 }
 };
 const THEMES = [
   ["promo","Promo Carousel","Karusel promosi bergerak",1],["sage","Sage Curve","Panel melengkung · hijau",1],
@@ -529,11 +634,11 @@ const THEMES = [
   ["clay","Caramel Latte","Clay timbul · karamel"],["indigo","Indigo Ramen","Corak ombak · biru tua"],
   ["matcha","Matcha Zen","Hijau zaitun · elegan"],["ruby","Ruby Glass","Kaca · merah & putih"]
 ];
+const $ = id => document.getElementById(id);
+$("yr").textContent = new Date().getFullYear();
 
-document.getElementById("yr").textContent = new Date().getFullYear();
-
-// rail of designs
-const rail = document.getElementById("rail");
+// rail reka bentuk (seksyen halaman)
+const rail = $("rail");
 rail.innerHTML = THEMES.map(([id,n,d,sp]) =>
   `<a class="dz" href="${CONFIG.demoUrl}?tema=${id}" target="_blank" rel="noopener">
      <div class="f"><img src="img/${id}.webp" alt="Reka bentuk ${n}" loading="lazy" width="390" height="844"></div>
@@ -541,80 +646,146 @@ rail.innerHTML = THEMES.map(([id,n,d,sp]) =>
 document.querySelectorAll(".rail-ctl button").forEach(b => b.addEventListener("click", () =>
   rail.scrollBy({ left: Number(b.dataset.dir) * 436, behavior: "smooth" })));
 
-// payment modal
-const modal = document.getElementById("pay"), shop = document.getElementById("shop");
-let plan = null;
+/* ===== Borang langganan ===== */
+const modal = $("pay"), form = $("subForm");
+const S = { plan:"combo", method:"link", theme:"", color:"", file:null };
 const fmt = n => "RM" + n;
-function refText(){
-  const s = shop.value.trim() || "NAMA KEDAI";
-  return `${s} - ${plan.name} - ${fmt(plan.amount)}`;
+const val = id => $(id).value.trim();
+
+// pemilih reka bentuk
+$("tpick").innerHTML = THEMES.map(([id,n,,sp]) =>
+  `<button type="button" role="radio" aria-checked="false" data-t="${id}"><img src="img/${id}.webp" alt="" loading="lazy">${sp ? "★ " : ""}${n}</button>`).join("");
+$("tpick").addEventListener("click", e => {
+  const b = e.target.closest("[data-t]"); if (!b) return;
+  S.theme = b.dataset.t;
+  $("tpick").querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); });
+  $("tpick").classList.remove("bad"); refresh();
+});
+$("fColor").addEventListener("input", e => { S.color = e.target.value.toUpperCase(); $("colorTxt").textContent = S.color; });
+
+// pakej
+$("planSeg").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { S.plan = b.dataset.p; refresh(); } });
+// kaedah bayaran
+document.querySelector(".paytabs").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) { S.method = b.dataset.m; refresh(); } });
+
+function refText(){ return `${val("fShop") || "NAMA KEDAI"} - ${PLANS[S.plan].name} - ${fmt(PLANS[S.plan].amount)}`; }
+function themeName(){ const t = THEMES.find(x => x[0] === S.theme); return t ? `${t[1]} (?tema=${t[0]})` : "-"; }
+function waText(){
+  const p = PLANS[S.plan];
+  return [
+    "*Borang Langganan PwaStudio*",
+    `Pakej: ${p.name} (${fmt(p.amount)})`,
+    `Kaedah bayaran: ${S.method === "qr" ? "DuitNow QR" : "Pautan TNG eWallet"}`,
+    `Rujukan: ${refText()}`,
+    "",
+    "*Detail kedai*",
+    `Nama kedai: ${val("fShop")}`,
+    `Pemilik: ${val("fOwner")}`,
+    `Telefon: ${val("fPhone")}`,
+    `Jenis bisnes: ${val("fType")}`,
+    `Lokasi: ${val("fCity")}`,
+    `Emel: ${val("fEmail") || "-"}`,
+    `Media sosial: ${val("fSocial") || "-"}`,
+    "",
+    "*Reka bentuk*",
+    `Pilihan: ${themeName()}`,
+    `Warna jenama: ${S.color || "ikut reka bentuk"}`,
+    `Catatan: ${val("fNote") || "-"}`,
+    "",
+    "Resit pembayaran dilampirkan."
+  ].join("\n");
 }
-function updateRef(){
-  const r = refText();
-  document.getElementById("refTxt").textContent = r;
-  document.getElementById("waAlt").href = waLink();
-  checkReady();
-}
-let proofFile = null;
-const waText = () => `Salam PwaStudio, saya dah bayar melalui TNG eWallet.\nRujukan: ${refText()}\nResit pembayaran dilampirkan.`;
 const waLink = () => `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(waText());
-function checkReady(){
-  document.getElementById("waBtn").disabled = !(proofFile && shop.value.trim());
+
+function refresh(){
+  const p = PLANS[S.plan];
+  $("planSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.p === S.plan));
+  document.querySelectorAll(".paytabs button").forEach(b => { const on = b.dataset.m === S.method; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  $("boxLink").hidden = S.method !== "link";
+  $("boxQr").hidden = S.method !== "qr";
+  $("payAmt").textContent = fmt(p.amount);
+  $("sumPlan").textContent = p.name + " · sekali sahaja";
+  document.querySelectorAll(".amt2").forEach(x => x.textContent = fmt(p.amount));
+  $("refTxt").textContent = refText();
+  $("waAlt").href = waLink();
 }
-document.getElementById("proof").addEventListener("change", e => {
-  proofFile = e.target.files[0] || null;
-  const box = document.getElementById("upBox"), txt = document.getElementById("upTxt");
+form.addEventListener("input", e => { e.target.classList?.remove("bad"); if (e.target.id === "fShop") refresh(); });
+form.addEventListener("change", e => e.target.classList?.remove("bad"));
+
+// resit
+$("proof").addEventListener("change", e => {
+  S.file = e.target.files[0] || null;
+  const box = $("upBox"), txt = $("upTxt");
   box.querySelector("img")?.remove();
-  if (proofFile){
+  box.classList.remove("bad");
+  if (S.file){
     box.classList.add("has");
-    txt.textContent = "✓ " + proofFile.name + " (ketik untuk tukar)";
-    if (proofFile.type.startsWith("image/")){
+    txt.textContent = "✓ " + S.file.name + " (ketik untuk tukar)";
+    if (S.file.type.startsWith("image/")){
       const img = document.createElement("img"); img.alt = "Pratonton resit";
-      img.src = URL.createObjectURL(proofFile); box.insertBefore(img, txt);
+      img.src = URL.createObjectURL(S.file); box.insertBefore(img, txt);
     }
   } else { box.classList.remove("has"); txt.textContent = "📎 Ketik untuk muat naik tangkapan skrin resit"; }
-  checkReady();
 });
-document.getElementById("waBtn").addEventListener("click", async () => {
-  if (!proofFile) return;
-  // Telefon: kongsi gambar resit + teks terus ke WhatsApp (pilih chat PwaStudio)
-  if (navigator.canShare && navigator.canShare({ files:[proofFile] })){
+
+function validate(){
+  const missing = [];
+  [["fShop","nama kedai"],["fOwner","nama pemilik"],["fPhone","no. telefon"],["fType","jenis bisnes"],["fCity","lokasi"]].forEach(([id,label]) => {
+    if (!val(id)) { $(id).classList.add("bad"); missing.push({ el:$(id), label }); }
+  });
+  if (val("fPhone") && !/^[+0-9\s-]{9,15}$/.test(val("fPhone"))) { $("fPhone").classList.add("bad"); missing.push({ el:$("fPhone"), label:"no. telefon yang sah" }); }
+  if (val("fEmail") && !/^\S+@\S+\.\S+$/.test(val("fEmail"))) { $("fEmail").classList.add("bad"); missing.push({ el:$("fEmail"), label:"emel yang sah" }); }
+  if (!S.theme) { $("tpick").classList.add("bad"); missing.push({ el:$("tpick"), label:"pilihan reka bentuk" }); }
+  if (!S.file) { $("upBox").classList.add("bad"); missing.push({ el:$("upBox"), label:"resit pembayaran" }); }
+  return missing;
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const missing = validate(), err = $("err");
+  if (missing.length){
+    err.textContent = "Sila lengkapkan: " + missing.map(m => m.label).join(", ") + ".";
+    err.classList.add("show");
+    missing[0].el.scrollIntoView({ behavior:"smooth", block:"center" });
+    if (missing[0].el.focus) setTimeout(() => missing[0].el.focus({ preventScroll:true }), 350);
+    return;
+  }
+  err.classList.remove("show");
+  // Telefon: kongsi resit + detail borang terus ke WhatsApp (pilih chat PwaStudio)
+  if (navigator.canShare && navigator.canShare({ files:[S.file] })){
     try {
-      await navigator.share({ files:[proofFile], title:"Resit pembayaran PwaStudio",
+      await navigator.share({ files:[S.file], title:"Borang langganan PwaStudio",
         text: waText() + `\n\n(Hantar kepada PwaStudio: +${CONFIG.whatsapp})` });
       return;
-    } catch (err) { if (err && err.name === "AbortError") return; }
+    } catch (ex) { if (ex && ex.name === "AbortError") return; }
   }
-  // Komputer / pelayar tanpa kongsi fail: buka chat, kemudian lampirkan resit
+  // Komputer: buka chat dengan detail borang, kemudian lampirkan resit
   window.open(waLink(), "_blank", "noopener");
-  alert("Chat WhatsApp PwaStudio dibuka. Sila lampirkan gambar resit yang anda muat naik (ikon 📎 dalam WhatsApp) sebelum hantar.");
+  alert("Chat WhatsApp PwaStudio dibuka dengan detail borang anda. Sila lampirkan gambar resit (ikon 📎 dalam WhatsApp) sebelum hantar.");
 });
+
 function openPay(key){
-  plan = PLANS[key];
-  document.getElementById("payTag").textContent = plan.tag;
-  document.getElementById("payT").textContent = "Langgan " + plan.name;
-  document.getElementById("payAmt").textContent = fmt(plan.amount);
-  document.getElementById("payAmt2").textContent = fmt(plan.amount);
-  document.getElementById("tngBtn").href = CONFIG.payUrl;
-  proofFile = null; document.getElementById("proof").value = ""; document.getElementById("proof").dispatchEvent(new Event("change"));
-  updateRef();
+  S.plan = PLANS[key] ? key : "combo";
+  $("err").classList.remove("show");
+  refresh();
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
-  setTimeout(() => shop.focus(), 250);
+  form.scrollTop = 0;
+  setTimeout(() => $("fShop").focus({ preventScroll:true }), 250);
 }
 function closePay(){ modal.classList.remove("open"); document.body.style.overflow = ""; }
 document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => openPay(b.dataset.plan)));
 modal.addEventListener("click", e => { if (e.target === modal || e.target.closest("[data-close]")) closePay(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closePay(); });
-shop.addEventListener("input", updateRef);
-document.getElementById("copyRef").addEventListener("click", async e => {
+document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closePay(); });
+$("copyRef").addEventListener("click", async e => {
   const t = refText();
   try { await navigator.clipboard.writeText(t); }
   catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
   e.target.textContent = "Disalin ✓"; setTimeout(() => e.target.textContent = "Salin", 1600);
 });
+refresh();
 
-// reveal on scroll
+// animasi muncul ketika skrol
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => {
   if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); }
 }), { threshold: .12 }) : null;
