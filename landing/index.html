@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PwaStudio — Digital Loyalty + Order PWA untuk Kedai Anda</title>
-<meta name="description" content="Sistem kad loyalti digital dan order melalui app untuk kafe & bisnes kecil. Tiada app store, imbas QR terus guna. Bermula RM99, bayaran sekali sahaja.">
+<meta name="description" content="Sistem kad loyalti digital dan order melalui app untuk kafe & bisnes kecil. Tiada app store, imbas QR terus guna. Minta demo percuma.">
 <meta name="theme-color" content="#0E3B2C">
 <meta property="og:title" content="PwaStudio — Digital Loyalty + Order PWA">
-<meta property="og:description" content="Kad loyalti digital + order dari telefon. Bermula RM99, bayaran sekali sahaja. 10 reka bentuk premium.">
+<meta property="og:description" content="Kad loyalti digital + order dari telefon untuk kafe & kedai makan. Minta demo percuma dengan jenama kedai anda.">
 <meta property="og:image" content="img/reka-bentuk-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,6 +234,9 @@ footer small{color:var(--on-bg-2)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--soft);padding:6px;border-radius:16px;margin-top:10px}
 .seg button{padding:12px 10px;border-radius:12px;font-weight:700;font-size:14px;color:var(--muted);line-height:1.25}
 .seg button b{display:block;font-size:18px;color:var(--ink)}
+.seg3{grid-template-columns:repeat(3,1fr)}
+.seg button small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
+@media(max-width:440px){.seg3{grid-template-columns:1fr}}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 4px 14px -6px rgba(5,30,20,.35);outline:2px solid var(--lime)}
 .sheet label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 .sheet label .req,.req{color:#B91C1C;font-weight:800}
@@ -302,6 +305,17 @@ footer small{color:var(--on-bg-2)}
 .mbar.hide{transform:translateY(110%)}
 @media(max-width:760px){.mbar{display:flex}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 
+.dsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.dstep{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:24px}
+.dstep .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--sun);color:#2A2206;font-weight:800;margin-bottom:12px}
+.dstep h3{color:#fff;font-size:19px;margin-bottom:6px}
+.dstep p{color:var(--on-bg-2);font-size:15px}
+.demo-box{margin-top:20px;background:#fff;color:var(--ink);border-radius:24px;padding:30px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.demo-box h3{font-size:22px;margin-bottom:16px}
+.demo-cta{background:var(--soft);border-radius:18px;padding:24px;text-align:center}
+.demo-cta .btn{width:100%}
+.demo-cta p{margin-top:12px;color:var(--muted);font-size:14px}
+@media(max-width:860px){.dsteps{grid-template-columns:1fr}.demo-box{grid-template-columns:1fr;padding:22px}}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
@@ -318,9 +332,9 @@ footer small{color:var(--on-bg-2)}
   <div class="wrap">
     <a href="#" class="brand"><span class="logo">P</span><span>PwaStudio<small>Digital Solutions for Everyday Business</small></span></a>
     <div class="nav-links">
-      <a href="#cara">Cara ia berfungsi</a><a href="#reka-bentuk">Reka bentuk</a><a href="#harga">Harga</a><a href="#soalan">Soalan</a>
+      <a href="#cara">Cara ia berfungsi</a><a href="#reka-bentuk">Reka bentuk</a><a href="#demo">Demo</a><a href="#soalan">Soalan</a>
     </div>
-    <a href="#harga" class="btn btn-sun">Tempah slot</a>
+    <button class="btn btn-sun" data-plan="demo">Minta demo</button>
   </div>
 </nav>
 
@@ -328,17 +342,17 @@ footer small{color:var(--on-bg-2)}
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="badge-sun"><i></i>Harga perkenalan untuk 5 kedai pertama sahaja</span>
+      <span class="badge-sun"><i></i>Demo percuma · tanpa komitmen</span>
       <h1>Pelanggan datang sekali.<br><span>Jadikan mereka datang lagi.</span></h1>
       <p>Kad cap digital dan order dari telefon untuk kafe, kedai minuman dan kedai makan. Pelanggan imbas QR, kumpul cap, dan kembali untuk ganjaran. Tak perlu app store, tak perlu kad kertas.</p>
       <div class="ctas">
-        <a href="#harga" class="btn btn-sun">Tempah slot harga perkenalan →</a>
+        <button class="btn btn-sun" data-plan="demo">Minta demo percuma →</button>
         <a href="../" target="_blank" rel="noopener" class="btn btn-ghost">Cuba demo langsung</a>
       </div>
       <ul class="trust">
-        <li><svg><use href="#ok"/></svg>Bayar sekali dari RM99</li>
-        <li><svg><use href="#ok"/></svg>30 hari bug fix percuma</li>
+        <li><svg><use href="#ok"/></svg>Demo dengan jenama kedai anda</li>
         <li><svg><use href="#ok"/></svg>Kami setup untuk anda</li>
+        <li><svg><use href="#ok"/></svg>Bayar sekali, tiada kontrak</li>
       </ul>
     </div>
     <div style="position:relative">
@@ -387,7 +401,7 @@ footer small{color:var(--on-bg-2)}
     <div class="feat-grid">
       <div class="fcard rv">
         <div>
-          <span class="tag tag-dark">Sistem Loyalty · RM99</span>
+          <span class="tag tag-dark">Sistem Loyalty</span>
           <h3>Pelanggan ada sebab untuk kembali</h3>
           <ul class="list">
             <li><span class="check"><svg><use href="#ok"/></svg></span><span><b>Kad cap digital</b>: pelanggan nampak berapa cap lagi untuk ganjaran</span></li>
@@ -443,10 +457,10 @@ footer small{color:var(--on-bg-2)}
       <table class="cmp">
         <thead><tr><th></th><th>Kad cap kertas</th><th>Bina app sendiri</th><th class="us">PwaStudio</th></tr></thead>
         <tbody>
-          <tr><td>Kos permulaan</td><td>Cetak berulang kali</td><td>Mahal &amp; ambil masa lama</td><td class="us"><b>Dari RM99, sekali bayar</b></td></tr>
+          <tr><td>Kos</td><td>Cetak berulang kali</td><td>Mahal &amp; ambil masa lama</td><td class="us"><b>Sekali bayar, mampu milik</b></td></tr>
           <tr><td>Pelanggan perlu muat turun app</td><td>—</td><td>Ya, dari app store</td><td class="us"><b>Tidak, imbas QR sahaja</b></td></tr>
           <tr><td>Kad hilang / lupa bawa</td><td>Selalu berlaku</td><td>Tidak</td><td class="us"><b>Tidak, ada dalam telefon</b></td></tr>
-          <tr><td>Order &amp; pickup dari telefon</td><td>Tidak</td><td>Kos tambahan</td><td class="us"><b>Ya, dalam pakej RM250</b></td></tr>
+          <tr><td>Order &amp; pickup dari telefon</td><td>Tidak</td><td>Kos tambahan</td><td class="us"><b>Ya, pakej Loyalty + Order</b></td></tr>
           <tr><td>Jenama &amp; warna kedai sendiri</td><td>Ya</td><td>Ya</td><td class="us"><b>Ya, 10 reka bentuk</b></td></tr>
           <tr><td>Bantuan bila ada masalah</td><td>—</td><td>Bergantung developer</td><td class="us"><b>WhatsApp terus kepada kami</b></td></tr>
         </tbody>
@@ -455,56 +469,40 @@ footer small{color:var(--on-bg-2)}
   </div>
 </section>
 
-<!-- 7. TAWARAN / HARGA -->
-<section id="harga">
+<!-- 7. DEMO -->
+<section id="demo">
   <div class="wrap">
-    <span class="eyebrow">Harga perkenalan · 5 kedai pertama</span>
-    <h2>Bayar sekali. Pelanggan kembali setiap minggu.</h2>
-    <p class="lead">Satu pelanggan tetap yang datang seminggu sekali sudah lebih daripada menampung kos sistem ini. Tiada yuran bulanan wajib.</p>
-    <div class="price-grid">
-      <div class="pcard rv">
-        <span class="tag tag-dark" style="align-self:flex-start">Mula di sini</span>
-        <h3>Sistem Loyalty</h3>
-        <div class="amt">RM99</div>
-        <span class="once" style="align-self:flex-start">Bayaran sekali sahaja</span>
-        <hr>
+    <span class="eyebrow">Demo percuma · tanpa komitmen</span>
+    <h2>Tengok app kedai anda sendiri sebelum buat keputusan</h2>
+    <p class="lead">Isi detail perniagaan anda, dan kami tunjukkan demo dengan nama kedai dan reka bentuk pilihan anda. Kami juga cadangkan pakej yang sesuai dengan cara kedai anda berniaga.</p>
+    <div class="dsteps">
+      <div class="dstep rv"><span class="n">1</span><h3>Isi detail perniagaan</h3><p>Nama kedai, jenis bisnes, lokasi dan reka bentuk pilihan. Ambil masa kira-kira 2 minit.</p></div>
+      <div class="dstep rv"><span class="n">2</span><h3>Hantar ke WhatsApp</h3><p>Borang dihantar terus kepada kami. Kami balas untuk tetapkan masa demo yang sesuai dengan anda.</p></div>
+      <div class="dstep rv"><span class="n">3</span><h3>Demo &amp; cadangan sistem</h3><p>Kami tunjuk app dengan jenama kedai anda, terangkan pakej dan harga, dan susun sistem ikut keperluan kedai.</p></div>
+    </div>
+    <div class="demo-box rv">
+      <div>
+        <h3>Dalam sesi demo, anda akan:</h3>
         <ul class="list">
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Kad cap digital &amp; point</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Tebus ganjaran dengan kod baucar</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Dashboard pelanggan &amp; admin</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>QR kod untuk kaunter</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Logo &amp; warna kedai anda</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Setup oleh kami + 30 hari bug fix percuma</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Lihat app loyalti dengan nama dan reka bentuk pilihan kedai anda</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Cuba sendiri kad cap, ganjaran dan order dari telefon</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Lihat dashboard admin: imbas QR ahli, order masuk, laporan</li>
+          <li><span class="check"><svg><use href="#ok"/></svg></span>Dapat cadangan pakej dan harga ikut saiz kedai anda</li>
         </ul>
-        <button class="btn btn-dark" data-plan="loyalty">Pilih Loyalty · RM99</button>
       </div>
-      <div class="pcard best rv">
-        <span class="ribbon">★ Pilihan kebanyakan kedai</span>
-        <span class="tag tag-dark" style="align-self:flex-start">Pakej Lengkap</span>
-        <h3>Loyalty + Order</h3>
-        <div class="amt">RM250</div>
-        <span class="once" style="align-self:flex-start">Bayaran sekali sahaja</span>
-        <hr>
-        <ul class="list">
-          <li><span class="check"><svg><use href="#ok"/></svg></span><b>Semua dalam Sistem Loyalty, tambah:</b></li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Menu digital dengan saiz &amp; add-on (30 item)</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Pickup &amp; pre-order dari telefon</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Order masuk di dashboard, status masa nyata</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Sejarah order &amp; cap automatik</li>
-          <li><span class="check"><svg><use href="#ok"/></svg></span>Setup oleh kami + 30 hari bug fix percuma</li>
-        </ul>
-        <button class="btn btn-dark" data-plan="combo">Pilih Loyalty + Order · RM250</button>
+      <div class="demo-cta">
+        <button class="btn btn-sun" data-plan="demo">Minta demo percuma →</button>
+        <p>Tiada bayaran, tiada komitmen.<br>Kami hubungi anda melalui WhatsApp.</p>
       </div>
     </div>
     <div class="guarantee rv">
       <div class="shield"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-      <div><b>Tanpa risiko: 30 hari bug fix percuma</b><p>Kalau ada masalah pada sistem dalam 30 hari pertama, kami baiki tanpa caj. Anda tak perlu risau tentang teknikal.</p></div>
+      <div><b>Bila anda teruskan: 30 hari bug fix percuma</b><p>Kalau ada masalah pada sistem dalam 30 hari pertama, kami baiki tanpa caj. Bayaran sekali sahaja, tiada kontrak bulanan wajib.</p></div>
     </div>
     <div class="guarantee rv" style="border-color:rgba(108,203,79,.6)">
       <div class="shield" style="background:var(--lime);color:#0B2A12"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
       <div><b>Pangkalan data pelanggan disediakan untuk anda</b><p>Selepas pembayaran disahkan, kami masukkan sistem backend untuk simpan data ahli, point, cap dan order kedai anda, disegerakkan antara telefon pelanggan dan dashboard admin.</p></div>
     </div>
-    <p class="cta-note rv">Tiada bayaran semasa tempah. Isi borang ringkas, dan kami hubungi anda melalui WhatsApp.</p>
   </div>
 </section>
 
@@ -589,11 +587,11 @@ footer small{color:var(--on-bg-2)}
     <div class="faq">
       <details><summary>Saya tak pandai teknologi. Boleh guna ke?</summary><p>Boleh. Kami yang setup app, logo, warna dan menu untuk anda. Anda cuma imbas QR pelanggan di kaunter dan tekan butang. Kalau tersangkut, WhatsApp kami terus.</p></details>
       <details><summary>Pelanggan perlu muat turun app?</summary><p>Tidak. Ia app web (PWA). Pelanggan imbas QR dan app terus dibuka di pelayar. Mereka juga boleh "Tambah ke skrin utama" supaya ia nampak macam app biasa, di Android dan iPhone.</p></details>
-      <details><summary>Betul ke bayar sekali sahaja?</summary><p>Betul. RM99 (Loyalty) atau RM250 (Loyalty + Order) dibayar sekali. Maintenance bulanan RM30 atau RM50 hanyalah pilihan selepas 30 hari pertama.</p></details>
+      <details><summary>Berapa harganya?</summary><p>Bayaran sekali sahaja, dan harga bergantung pada pakej: Sistem Loyalty, atau Loyalty + Order. Kami terangkan pakej dan harga semasa demo, tanpa komitmen. Maintenance bulanan RM30 atau RM50 hanyalah pilihan selepas 30 hari pertama.</p></details>
       <details><summary>Boleh guna logo dan warna kedai sendiri?</summary><p>Boleh. Branding logo dan warna kedai termasuk dalam semua pakej, dan anda boleh pilih satu daripada 10 reka bentuk.</p></details>
-      <details><summary>Saya ambil Loyalty dulu. Boleh tambah Order kemudian?</summary><p>Boleh. Hubungi kami untuk naik taraf ke pakej Loyalty + Order. Kami akan beritahu baki caj berdasarkan harga semasa.</p></details>
+      <details><summary>Saya ambil Loyalty dulu. Boleh tambah Order kemudian?</summary><p>Boleh. Hubungi kami untuk naik taraf ke pakej Loyalty + Order. Kami akan beritahu caj naik taraf.</p></details>
       <details><summary>Bila data pelanggan kedai saya mula disimpan?</summary><p>Selepas pembayaran disahkan, kami masukkan sistem backend (pangkalan data) untuk kedai anda. Ia menyimpan data ahli, point, cap dan order, dan menyegerakkannya antara telefon pelanggan dan dashboard admin. Pautan demo di halaman ini hanyalah contoh paparan, dan data demo disimpan dalam pelayar sahaja.</p></details>
-      <details><summary>Bagaimana cara melanggan dan bayar?</summary><p>Tekan butang pada pakej pilihan anda, isi borang ringkas (detail kedai &amp; reka bentuk) dan hantar ke WhatsApp kami. Kami akan hubungi anda untuk sahkan pesanan dan maklumkan cara bayaran. Tiada bayaran semasa isi borang.</p></details>
+      <details><summary>Bagaimana nak mula?</summary><p>Tekan "Minta demo percuma", isi detail perniagaan anda dan hantar ke WhatsApp kami. Kami balas untuk tetapkan masa demo. Selepas demo, kalau anda setuju, kami maklumkan cara bayaran dan mula setup. Tiada bayaran semasa minta demo.</p></details>
       <details><summary>Ada diskaun untuk maintenance?</summary><p>Ada. Bayar 6 bulan sekali gus untuk diskaun 10%, atau bayar 12 bulan dan dapat 2 bulan percuma. Loyalty: 6 bulan RM162, 12 bulan RM300. Loyalty + Order: 6 bulan RM270, 12 bulan RM500.</p></details>
       <details><summary>Apa termasuk dalam 30 hari bug fix percuma?</summary><p>Pembaikan masalah pada fungsi sistem asal dalam tempoh 30 hari selepas app diserahkan. Perubahan seperti tambah item, tukar reka bentuk atau fungsi baharu dicaj mengikut jadual caj tambahan.</p></details>
     </div>
@@ -604,12 +602,11 @@ footer small{color:var(--on-bg-2)}
 <section style="padding-top:0">
   <div class="wrap">
     <div class="cta-final rv">
-      <span class="tag tag-dark">Harga perkenalan · 5 kedai pertama</span>
+      <span class="tag tag-dark">Demo percuma · tanpa komitmen</span>
       <h2 style="margin-top:14px">Setiap hari tanpa sistem loyalti, ada pelanggan yang tak kembali.</h2>
-      <p>Tempah slot anda sekarang. Isi borang dalam 2 minit, tiada bayaran semasa tempah, dan kami uruskan selebihnya.</p>
+      <p>Minta demo sekarang. Isi detail perniagaan dalam 2 minit, dan kami tunjukkan app kedai anda sendiri.</p>
       <div class="row">
-        <button class="btn btn-dark" data-plan="combo">Tempah Loyalty + Order · RM250</button>
-        <button class="btn" style="background:#fff" data-plan="loyalty">Loyalty sahaja · RM99</button>
+        <button class="btn btn-dark" data-plan="demo">Minta demo percuma →</button>
       </div>
       <p class="small-q">Ada soalan dulu? <a href="https://wa.me/60196971080?text=Salam%20PwaStudio%2C%20saya%20ada%20soalan%20tentang%20sistem%20loyalty%20%2F%20order." target="_blank" rel="noopener">WhatsApp kami</a></p>
     </div>
@@ -626,23 +623,30 @@ footer small{color:var(--on-bg-2)}
 
 <!-- bar CTA melekat (telefon) -->
 <div class="mbar" id="mbar">
-  <div><b>Dari RM99</b><small>bayar sekali · 5 kedai pertama</small></div>
-  <a href="#harga" class="btn btn-sun">Tempah slot</a>
+  <div><b>Demo percuma</b><small>tanpa komitmen · balas melalui WhatsApp</small></div>
+  <button class="btn btn-sun" data-plan="demo">Minta demo</button>
 </div>
 
 <!-- borang peniaga -->
 <div class="modal" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT">
   <form class="sheet" id="subForm" novalidate>
     <button type="button" class="x" data-close aria-label="Tutup">×</button>
-    <h3 id="payT">Borang Langganan</h3>
-    <p class="intro">Isi detail kedai anda dan hantar kepada kami melalui WhatsApp. Kami akan hubungi anda untuk tindakan selanjutnya. Tiada bayaran sekarang.</p>
+    <h3 id="payT">Minta Demo Percuma</h3>
+    <p class="intro">Isi detail perniagaan anda dan hantar ke WhatsApp kami. Kami akan balas untuk tetapkan masa demo dan susun sistem ikut keperluan kedai anda. Tiada bayaran, tiada komitmen.</p>
 
-    <!-- 1. pakej -->
+    <!-- 1. minat & demo -->
     <div class="blk">
-      <div class="blk-h"><i>1</i>Pilih pakej</div>
-      <div class="seg" id="planSeg">
-        <button type="button" data-p="loyalty">Sistem Loyalty<b>RM99</b></button>
-        <button type="button" data-p="combo">Loyalty + Order<b>RM250</b></button>
+      <div class="blk-h"><i>1</i>Sistem yang anda minat</div>
+      <div class="seg seg3" id="planSeg">
+        <button type="button" data-p="loyalty">Loyalty<small>kad cap &amp; ganjaran</small></button>
+        <button type="button" data-p="combo">Loyalty + Order<small>tambah order telefon</small></button>
+        <button type="button" data-p="unsure">Belum pasti<small>cadangkan untuk saya</small></button>
+      </div>
+      <div class="row2">
+        <div><label for="fHow">Cara demo</label>
+          <select id="fHow"><option>Video call WhatsApp</option><option>Google Meet</option><option>Jumpa di kedai</option><option>Hantar video demo sahaja</option></select></div>
+        <div><label for="fWhen">Masa sesuai</label>
+          <select id="fWhen"><option>Pagi (9–12)</option><option>Petang (2–5)</option><option>Malam (8–10)</option><option>Hujung minggu</option></select></div>
       </div>
     </div>
 
@@ -674,7 +678,7 @@ footer small{color:var(--on-bg-2)}
 
     <!-- 3. reka bentuk -->
     <div class="blk">
-      <div class="blk-h"><i>3</i>Pilihan reka bentuk <span class="req">*</span></div>
+      <div class="blk-h"><i>3</i>Reka bentuk untuk demo <span class="req">*</span></div>
       <div class="tpick" id="tpick" role="radiogroup" aria-label="Reka bentuk"></div>
       <label>Warna jenama kedai <span class="opt">(pilihan)</span></label>
       <div class="colors"><input type="color" id="fColor" value="#6CCB4F" aria-label="Warna jenama"><span id="colorTxt">Tiada (ikut reka bentuk)</span></div>
@@ -682,20 +686,19 @@ footer small{color:var(--on-bg-2)}
       <textarea id="fNote" name="note" placeholder="cth. 15 item menu, buka 8 pagi – 10 malam. Logo akan dihantar dalam WhatsApp."></textarea>
     </div>
 
-    <!-- 4. semak & hantar -->
+    <!-- 4. hantar -->
     <div class="blk">
-      <div class="blk-h"><i>4</i>Semak &amp; hantar</div>
-      <div class="sum"><span>Pakej dipilih<br><small style="color:var(--muted)" id="sumPlan">—</small></span><b id="payAmt">RM0</b></div>
-      <p class="intro">Tekan butang di bawah untuk hantar borang ke WhatsApp kami. Kami akan sahkan pesanan anda dan maklumkan langkah seterusnya, termasuk cara bayaran.</p>
+      <div class="blk-h"><i>4</i>Hantar</div>
+      <p class="intro">Tekan butang di bawah untuk hantar borang ke WhatsApp kami. Kami akan balas untuk sahkan masa demo.</p>
     </div>
 
     <div class="err" id="err"></div>
     <button type="submit" class="btn wa" id="waBtn">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-      Hantar borang ke WhatsApp
+      Hantar &amp; minta demo di WhatsApp
     </button>
     <a class="alt-link" id="waAlt" target="_blank" rel="noopener">atau buka chat WhatsApp PwaStudio terus</a>
-    <p class="fine">Selepas pembayaran disahkan, kami akan masukkan sistem backend (pangkalan data pelanggan) untuk kedai anda. Harga perkenalan untuk 5 kedai pertama.</p>
+    <p class="fine">Maklumat anda hanya digunakan untuk menghubungi anda tentang demo ini.</p>
   </form>
 </div>
 
@@ -705,6 +708,7 @@ const CONFIG = {
   whatsapp: "60196971080", // nombor WhatsApp bisnes (tanpa + atau sengkang)
   demoUrl: "../"           // pautan demo app (domain yang sama)
 };
+const INTEREST = { loyalty:"Sistem Loyalty", combo:"Loyalty + Order", unsure:"Belum pasti, mohon cadangan" };
 const PLANS = {
   loyalty: { name:"Sistem Loyalty", amount:99 },
   combo:   { name:"Loyalty + Order", amount:250 }
@@ -730,7 +734,7 @@ document.querySelectorAll(".rail-ctl button").forEach(b => b.addEventListener("c
 
 /* ===== Borang langganan ===== */
 const modal = $("pay"), form = $("subForm");
-const S = { plan:"combo", theme:"", color:"" };
+const S = { plan:"unsure", theme:"", color:"" };
 const fmt = n => "RM" + n;
 const val = id => $(id).value.trim();
 
@@ -750,10 +754,11 @@ $("planSeg").addEventListener("click", e => { const b = e.target.closest("[data-
 
 function themeName(){ const t = THEMES.find(x => x[0] === S.theme); return t ? `${t[1]} (?tema=${t[0]})` : "-"; }
 function waText(){
-  const p = PLANS[S.plan];
   return [
-    "*Borang Peniaga PwaStudio*",
-    `Pakej: ${p.name} (${fmt(p.amount)})`,
+    "*Permintaan Demo PwaStudio*",
+    `Minat: ${INTEREST[S.plan]}`,
+    `Cara demo: ${val("fHow")}`,
+    `Masa sesuai: ${val("fWhen")}`,
     "",
     "*Detail kedai*",
     `Nama kedai: ${val("fShop")}`,
@@ -769,20 +774,17 @@ function waText(){
     `Warna jenama: ${S.color || "ikut reka bentuk"}`,
     `Catatan: ${val("fNote") || "-"}`,
     "",
-    "Saya berminat untuk melanggan. Mohon maklumkan langkah seterusnya."
+    "Saya nak minta demo. Mohon hubungi saya untuk tetapkan masa."
   ].join("\n");
 }
 const waLink = () => `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(waText());
 
 function refresh(){
-  const p = PLANS[S.plan];
   $("planSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.p === S.plan));
-  $("payAmt").textContent = fmt(p.amount);
-  $("sumPlan").textContent = p.name + " · bayaran sekali";
   $("waAlt").href = waLink();
 }
 form.addEventListener("input", e => { e.target.classList?.remove("bad"); if (e.target.id === "fShop") refresh(); });
-form.addEventListener("change", e => e.target.classList?.remove("bad"));
+form.addEventListener("change", e => { e.target.classList?.remove("bad"); refresh(); });
 
 function validate(){
   const missing = [];
@@ -810,7 +812,7 @@ form.addEventListener("submit", async e => {
 });
 
 function openPay(key){
-  S.plan = PLANS[key] ? key : "combo";
+  if (INTEREST[key]) S.plan = key;
   $("err").classList.remove("show");
   refresh();
   modal.classList.add("open");
@@ -835,7 +837,7 @@ document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classLis
   const bar = document.getElementById("mbar"); if (!bar || !("IntersectionObserver" in window)) return;
   const seen = new Set();
   const ob = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle("hide", seen.size > 0); }, { threshold: .15 });
-  [document.getElementById("harga"), document.querySelector(".cta-final"), document.querySelector(".hero .ctas")].forEach(el => el && ob.observe(el));
+  [document.getElementById("demo"), document.querySelector(".cta-final"), document.querySelector(".hero .ctas")].forEach(el => el && ob.observe(el));
 })();
 </script>
 </body>
