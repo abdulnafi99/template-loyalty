@@ -767,10 +767,13 @@ a.row{color:inherit;text-decoration:none}
 :root[data-theme="arc"] .sheet{border-radius:32px 32px 0 0}
 /* butiran item: bulatan hijau di belakang minuman, add-on jadi cip */
 :root[data-theme="arc"] .ps-hero{flex-direction:column;align-items:center;text-align:center;gap:2px;margin:6px 0 4px}
-:root[data-theme="arc"] .ps-hero .pic{width:178px;height:178px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#5DB784 0 58%,#49A56F 58.5%);margin:34px auto 12px;overflow:visible;animation:arcPop .6s cubic-bezier(.22,1,.36,1) both}
-:root[data-theme="arc"] .ps-hero .pic svg.art{width:106px;height:auto;margin-top:-58px;filter:drop-shadow(0 16px 14px rgba(0,0,0,.22));animation:arcFloat .7s .1s cubic-bezier(.22,1,.36,1) both}
+:root[data-theme="arc"] .ps-hero .pic{width:178px;height:178px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#5DB784 0 58%,#49A56F 58.5%);margin:34px auto 12px;overflow:visible}
+:root[data-theme="arc"] .ps-hero.intro .pic{animation:arcPop .6s cubic-bezier(.22,1,.36,1) both}
+:root[data-theme="arc"] .opt+.opt,:root[data-theme="arc"] .radio+.radio{border-top:0}
+:root[data-theme="arc"] .ps-hero .pic svg.art{width:106px;height:auto;margin-top:-58px;filter:drop-shadow(0 16px 14px rgba(0,0,0,.22))}
+:root[data-theme="arc"] .ps-hero.intro .pic svg.art,:root[data-theme="arc"] .ps-hero.intro .pic img.pimg{animation:arcFloat .7s .1s cubic-bezier(.22,1,.36,1) both}
 :root[data-theme="arc"] .ps-hero .pic > svg.i{width:64px;height:64px;color:#fff}
-:root[data-theme="arc"] .ps-hero .pic img.pimg{width:150%;max-width:none;height:auto;margin-top:-40%;filter:drop-shadow(0 16px 14px rgba(0,0,0,.22));animation:arcFloat .7s .1s cubic-bezier(.22,1,.36,1) both}
+:root[data-theme="arc"] .ps-hero .pic img.pimg{width:150%;max-width:none;height:auto;margin-top:-40%;filter:drop-shadow(0 16px 14px rgba(0,0,0,.22))}
 :root[data-theme="arc"] .ps-hero h2{font-size:24px}
 :root[data-theme="arc"] .ps-hero .mono{color:#49A56F;font-size:20px}
 @keyframes arcPop{from{transform:scale(.4);opacity:0}}
@@ -1726,9 +1729,9 @@ function amLayout(drag=0, rimDrag=0){
 function amNameSwap(){ const n=$("#amNm"); if(reduceMotion){ amLayout(); return; } n.classList.add("out"); setTimeout(()=>{ amLayout(); n.classList.remove("out"); },180); amLayout(0); }
 function amGoItem(i){ const list=amCats()[amCat].items; i=Math.max(0,Math.min(list.length-1,i)); if(i===amIdx){ amLayout(); return; } amIdx=i; amNameSwap(); if(navigator.vibrate) navigator.vibrate(8); }
 function amGoCat(i){ const cats=amCats(); i=Math.max(0,Math.min(cats.length-1,i)); if(i===amCat){ amLayout(); return; }
-  amCat=i; amIdx=0; const car=$("#amCar"); amLayout();
+  amCat=i; amIdx=0; const car=$("#amCar");
   if(reduceMotion){ amBuildCar(); amLayout(); return; }
-  car.classList.add("swap"); $("#amNm").classList.add("out");
+  car.classList.add("swap"); $("#amNm").classList.add("out"); amLayout(1e-6);
   setTimeout(()=>{ amBuildCar(); amLayout(); requestAnimationFrame(()=>{ car.classList.remove("swap"); $("#amNm").classList.remove("out"); }); },260); }
 (function(){
   const st=$("#amStage"); let d=null, block=0;
@@ -1819,15 +1822,16 @@ function renderProduct(){
         </div>`;}).join("")}</div>
       ${full?`<p class="grp-full">Had ${g.max} pilihan dicapai untuk item ini.</p>`:""}</div>`;
   }).join("");
-  const total=pickPrice(p), addon=total-p.price;
+  const total=pickPrice(p), addon=total-p.price, intro=!box.dataset.r, sy=$("#sheet").scrollTop; box.dataset.r="1";
   box.innerHTML=`
     ${sheetTop(p.name)}
-    <div class="ps-hero"><div class="pic">${picHTML(p)}</div><div><h2>${esc(p.name)}</h2><p>${esc(p.desc||"")}</p><div class="mono" style="font-weight:700;margin-top:4px">${rm2(p.price)}</div></div></div>
+    <div class="ps-hero${intro?" intro":""}"><div class="pic">${picHTML(p)}</div><div><h2>${esc(p.name)}</h2><p>${esc(p.desc||"")}</p><div class="mono" style="font-weight:700;margin-top:4px">${rm2(p.price)}</div></div></div>
     ${groups}
     <div class="ps-foot">
       <div class="bd"><span>Harga item <b>${rm2(p.price)}</b></span><span>Add-on <b>${addon>0?"+"+rm2(addon):"RM 0.00"}</b></span></div>
       <button class="btn red block" data-action="addLine">Tambah ke troli · ${rm2(total)}</button>
     </div>`;
+  if(!intro) $("#sheet").scrollTop=sy;
 }
 function sheetTop(title){
   return `<div class="sheet-top"><button class="back" data-action="close" aria-label="Kembali">${icon("back")}Kembali</button><b>${esc(title)}</b></div>`;
