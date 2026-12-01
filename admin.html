@@ -287,6 +287,12 @@ body.tabs-hidden .main{padding-top:calc(28px + var(--safe-t))}
 .ibtn{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--ink-3)}
 .ibtn:hover{background:rgba(var(--brand-rgb),.07);color:var(--brand)}
 .icon-pick{display:flex;flex-wrap:wrap;gap:8px}
+.img-pick{display:flex;align-items:flex-start;gap:14px}
+.img-pick .pv{width:84px;height:84px;flex:none;border-radius:20px;background:#F3F4F2;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:var(--ink-2)}
+.img-pick .pv img{width:100%;height:100%;object-fit:contain}
+.img-pick .acts{display:flex;flex-wrap:wrap;gap:8px}
+.icon-sq.has-img{background:#F3F4F2;overflow:hidden}
+.icon-sq.has-img img{width:100%;height:100%;object-fit:contain}
 .icon-pick button{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--ink)}
 .icon-pick button.on{background:var(--brand);color:#fff;border-color:transparent}
 .ed-foot .grow{flex:1}
@@ -616,6 +622,8 @@ body.tabs-hidden .main{padding-top:calc(28px + var(--safe-t))}
 
         <div class="tile">
           <h3>Waktu pickup &amp; pre-order</h3>
+          <label class="field"><span>Alamat kedai (dipapar di Home, reka bentuk Café Arc)</span><input class="input" id="setAddr" maxlength="90" placeholder="cth. No. 12, Jalan Kafe 3, Petaling Jaya"></label>
+          <label class="field"><span>No. telefon kedai (kosong = tidak dipapar)</span><input class="input mono" id="setPhone" maxlength="20" inputmode="tel" placeholder="03-5555 0123"></label>
           <div class="set-row"><div class="t"><b>Waktu buka</b><span>Slot pickup pertama</span></div><input class="input mono" type="time" id="setOpen"></div>
           <div class="set-row"><div class="t"><b>Waktu tutup</b><span>Slot pickup terakhir</span></div><input class="input mono" type="time" id="setClose"></div>
           <div class="set-row"><div class="t"><b>Masa penyediaan</b><span>Minit sebelum boleh diambil</span></div><input class="input mono" type="number" min="0" max="180" id="setPrep"></div>
@@ -861,7 +869,8 @@ function seedOrders(){
       {name:"Oden Set",base:8.00,adds:[{name:"Fish ball",qty:3,price:1},{name:"Fucuk",qty:1,price:1.5},{name:"Sosej",qty:1,price:1.2},{name:"Kuah tom yam",qty:1,price:1}],price:14.70}]},
   ];
 }
-const saveMenu=()=>write(ADMIN.keys.menu,MENU);
+const saveMenu=()=>{try{localStorage.setItem(ADMIN.keys.menu,JSON.stringify(MENU));return true;}catch(e){return false;}};
+const okImg=u=>typeof u==="string"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u);
 const saveDB=()=>write(ADMIN.keys.db,DB);
 const saveCust=()=>write(ADMIN.keys.customer,CUST);
 const saveRewards=()=>write(ADMIN.keys.rewards,REWARDS);
@@ -1194,7 +1203,7 @@ function renderSettings(){
   SETDRAFT=structuredClone(SETTINGS);
   $("#setStamp").value=SETTINGS.stampTarget; $("#setPtsWalk").value=SETTINGS.pointsWalkin; $("#setPtsOnline").value=SETTINGS.pointsOnline;
   $("#setOpen").value=SETTINGS.open||"08:00"; $("#setClose").value=SETTINGS.close||"22:00"; $("#setPrep").value=SETTINGS.prep??15;
-  $("#setSlot").value=String(SETTINGS.slot||15); $("#setPreDays").value=SETTINGS.preorderDays||3; $("#setDnName").value=SETTINGS.duitnowName||"";
+  $("#setSlot").value=String(SETTINGS.slot||15); $("#setPreDays").value=SETTINGS.preorderDays||3; $("#setDnName").value=SETTINGS.duitnowName||""; $("#setAddr").value=SETTINGS.address||""; $("#setPhone").value=SETTINGS.phone||"";
   renderSetSwitches(); renderQRPrev(); renderThemeGrid();
 }
 const THEMES = window.SHOP_THEMES || [];
@@ -1209,7 +1218,7 @@ function renderThemeGrid(){
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-th]"); if(!b||!SETDRAFT) return; SETDRAFT.theme=b.dataset.th; renderThemeGrid(); applyAdminTheme(SETDRAFT.theme); });
 /* Warna aksen admin ikut tema app (latar admin kekal cerah supaya mudah dibaca) */
 const ADMIN_ACCENT={frost:["#0EA5E9","#38BDF8","#0F172A"],grid:["#FF6A1A","#FF8A3D","#111111"],noir:["#FF7A2F","#FF9A5C","#1B1924"],aurora:["#6D5BFF","#22D3EE","#0E1226"],
-  clay:["#C98A55","#D39A66","#7A4B2E"],promo:["#1D4ED8","#3B82F6","#0F1B4C"],sage:["#5A8158","#A2B08A","#3B5B3E"],indigo:["#2B4A7E","#3D63A3","#1E355E"],matcha:["#4B5A3A","#6B7B57","#343F28"],ruby:["#BF0311","#E3192B","#5A0710"]};
+  clay:["#C98A55","#D39A66","#7A4B2E"],promo:["#1D4ED8","#3B82F6","#0F1B4C"],arc:["#49A56F","#5DB784","#1E2A24"],sage:["#5A8158","#A2B08A","#3B5B3E"],indigo:["#2B4A7E","#3D63A3","#1E355E"],matcha:["#4B5A3A","#6B7B57","#343F28"],ruby:["#BF0311","#E3192B","#5A0710"]};
 function applyAdminTheme(id){
   const c=ADMIN_ACCENT[id]||ADMIN_ACCENT.ruby, r=document.documentElement.style;
   const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(",");
@@ -1222,7 +1231,7 @@ function renderQRPrev(){ $("#qrPrev").innerHTML=SETDRAFT.duitnowQR?`<img src="${
 function saveSettings(){
   const num=id=>parseInt($(id).value,10);
   const s={...SETDRAFT, stampTarget:num("#setStamp"), pointsWalkin:num("#setPtsWalk"), pointsOnline:num("#setPtsOnline"),
-    open:$("#setOpen").value, close:$("#setClose").value, prep:num("#setPrep"), slot:num("#setSlot"), preorderDays:num("#setPreDays"), duitnowName:$("#setDnName").value.trim()};
+    open:$("#setOpen").value, close:$("#setClose").value, prep:num("#setPrep"), slot:num("#setSlot"), preorderDays:num("#setPreDays"), duitnowName:$("#setDnName").value.trim(), address:$("#setAddr").value.trim(), phone:$("#setPhone").value.trim()};
   if(!(s.stampTarget>=4&&s.stampTarget<=20)) return toast("Cap mesti antara 4 dan 20");
   if(!(s.pointsWalkin>=0)||!(s.pointsOnline>=0)) return toast("Point tidak sah");
   if(!s.open||!s.close||s.open>=s.close) return toast("Waktu tutup mesti selepas waktu buka");
@@ -1255,7 +1264,7 @@ function renderMenuAdmin(){
   $("#menuGrid").innerHTML=MENU.map(p=>{
     const g=p.groups||[], nOpt=g.reduce((a,x)=>a+(x.options||[]).length,0), lim=g.filter(x=>x.type==="multi").length;
     return `<div class="tile prod-card ${p.active===false?"off":""}">
-      <div class="top"><div class="icon-sq">${icon(p.icon||"cup")}</div><span class="badge">${esc(p.cat||"Lain-lain")}</span></div>
+      <div class="top"><div class="icon-sq${okImg(p.img)?" has-img":""}">${okImg(p.img)?`<img src="${p.img}" alt="">`:icon(p.icon||"cup")}</div><span class="badge">${esc(p.cat||"Lain-lain")}</span></div>
       <h4>${esc(p.name)}</h4><p>${g.length} kumpulan add-on · ${nOpt} pilihan${lim?` · ${lim} dengan had kuantiti`:""}</p>
       <div class="foot"><span class="price">${rmf(p.price)}</span>
         <div class="row"><button class="switch ${p.active!==false?"on":""}" data-action="toggleProduct" data-p="${p.id}" aria-label="Aktif"></button>
@@ -1286,6 +1295,9 @@ function renderDraft(){
       <label class="field"><span>Penerangan</span><input class="input" data-pf="desc" value="${esc(draft.desc||"")}" maxlength="60"></label>
     </div>
     <div class="field"><span>Ikon</span><div class="icon-pick">${MENU_ICONS.map(n=>`<button type="button" class="${n===draft.icon?"on":""}" data-ed="icon" data-v="${n}" aria-label="${n}">${icon(n)}</button>`).join("")}</div></div>
+    <div class="field"><span>Gambar item (pilihan)</span><div class="img-pick"><div class="pv">${okImg(draft.img)?`<img src="${draft.img}" alt="Gambar ${esc(draft.name)}">`:icon(draft.icon||"cup","width:30px;height:30px")}</div>
+      <div><div class="acts"><label class="btn ghost sm" style="cursor:pointer">${icon("download","width:16px;height:16px;transform:rotate(180deg)")}${draft.img?"Tukar gambar":"Muat naik gambar"}<input type="file" accept="image/png,image/jpeg,image/webp" id="prodImg" hidden></label>${draft.img?`<button type="button" class="btn ghost sm" data-ed="delImg">${icon("trash","width:15px;height:15px")}Buang</button>`:""}</div>
+      <p class="note" style="margin:6px 0 0">PNG berlatar lutsinar paling cantik, terutama untuk reka bentuk Café Arc. Tanpa gambar, ikon atau lukisan minuman digunakan.</p></div></div></div>
 
     <h3 style="margin:22px 0 4px;font-size:15px">Kumpulan add-on</h3>
     <p class="note" style="margin:0 0 12px">"Pilih banyak" membolehkan pelanggan pilih kuantiti. Tetapkan <b>Maks / item</b> untuk setiap pilihan. Pelanggan yang nak lebih perlu tambah item ke troli sekali lagi.</p>
@@ -1332,6 +1344,7 @@ $("#sheetBody").addEventListener("click",e=>{
   const d=b.dataset, g=d.g!==undefined?draft.groups[+d.g]:null, o=g&&d.o!==undefined?g.options[+d.o]:null, step=+(d.d||0);
   switch(d.ed){
     case "icon": draft.icon=d.v; break;
+    case "delImg": delete draft.img; break;
     case "type": g.type=d.v; if(d.v==="multi"){ g.max=g.max||0; g.options.forEach(x=>x.max=x.max||1); delete g.required; } else { g.required=true; } break;
     case "req": g.required=!g.required; break;
     case "gmax": g.max=Math.max(0,Math.min(30,(g.max||0)+step)); break;
@@ -1347,6 +1360,18 @@ $("#sheetBody").addEventListener("click",e=>{
   const y=$("#sheet").scrollTop; renderDraft(); $("#sheet").scrollTop=y;
   if(d.ed==="addOpt"||d.ed==="addGroup"){ const ins=$$("#ed input.nm, #ed .ged-h input"); const target=d.ed==="addOpt"?[...$$(`#ed input.nm[data-g="${d.g}"]`)].pop():[...$$("#ed .ged-h input")].pop(); target?.focus(); void ins; }
 });
+function compressItemImage(file,maxW=520){
+  return new Promise((ok,no)=>{ if(!/^image\/(png|jpeg|webp)$/.test(file.type)) return no(new Error("type"));
+    const fr=new FileReader(); fr.onerror=no; fr.onload=()=>{ const img=new Image(); img.onerror=no; img.onload=()=>{
+      const sc=Math.min(1,maxW/Math.max(img.width,img.height)), c=document.createElement("canvas"); c.width=Math.max(1,Math.round(img.width*sc)); c.height=Math.max(1,Math.round(img.height*sc));
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      let u=c.toDataURL("image/webp",.82); if(!u.startsWith("data:image/webp")) u=file.type==="image/jpeg"?c.toDataURL("image/jpeg",.82):c.toDataURL("image/png");
+      ok(u); }; img.src=fr.result; }; fr.readAsDataURL(file); });
+}
+document.addEventListener("change",async e=>{ if(e.target.id!=="prodImg"||!draft) return; const f=e.target.files&&e.target.files[0]; if(!f) return;
+  if(f.size>8e6) return toast("Gambar terlalu besar (maks 8 MB)");
+  try{ draft.img=await compressItemImage(f); const y=$("#sheet").scrollTop; renderDraft(); $("#sheet").scrollTop=y; toast("Gambar dimuat naik. Tekan Simpan produk."); }
+  catch(_){ toast("Fail ini tidak dapat dibaca. Guna PNG, JPG atau WebP."); } });
 function saveProduct(){
   if(!draft.name.trim()){ toast("Isi nama produk"); return; }
   for(const g of draft.groups){
@@ -1356,7 +1381,8 @@ function saveProduct(){
   draft.name=draft.name.trim(); draft.price=+Number(draft.price).toFixed(2);
   const i=MENU.findIndex(x=>x.id===draft.id);
   if(i>=0) MENU[i]=draft; else MENU.push(draft);
-  saveMenu(); draft=null; closeSheet(); renderMenuAdmin(); toast("Produk disimpan");
+  if(!saveMenu()){ toast("Storan peranti penuh. Cuba gambar yang lebih kecil."); return; }
+  draft=null; closeSheet(); renderMenuAdmin(); toast("Produk disimpan");
 }
 function deleteProduct(){
   if(!draft) return;

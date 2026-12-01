@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Nunito:wght@500;700;800;900&family=Marcellus&family=Zen+Maru+Gothic:wght@500;700&family=Montserrat:wght@500;600;700;800&family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Nunito:wght@500;700;800;900&family=Marcellus&family=Zen+Maru+Gothic:wght@500;700&family=Montserrat:wght@500;600;700;800&family=Archivo+Black&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 /* =========================================================
@@ -739,6 +739,149 @@ a.row{color:inherit;text-decoration:none}
 .pm-item .pr{font-size:14px;color:var(--ink);font-weight:600}
 .pm-empty{padding:40px 10px;text-align:center;color:var(--ink-3);font-size:13px}
 @media (prefers-reduced-motion:reduce){.pm-cat::before,.pm-cat .ico{transition:none}}
+/* ---- 11. Café Arc (★ spesial): arka hijau, kategori di bibir arka, karusel minuman ---- */
+:root[data-theme="arc"]{
+  --brand:#49A56F; --brand-2:#5DB784; --brand-deep:#1E2A24; --brand-rgb:73,165,111;
+  --ink:#1E2A24; --ink-2:#6E7A72; --ink-3:#A5AEA8; --bg:#FFFFFF; --shadow-rgb:30,42,36; --ink2-rgb:110,122,114;
+  --glass:#FFFFFF; --glass-line:rgba(30,42,36,.07); --blur:0px; --surface:#F3F6F2; --sheet:#FFFFFF; --radius:26px;
+  --shadow:0 14px 28px -20px rgba(30,42,36,.5);
+  --tile-dark:radial-gradient(circle at 50% 140%,#5DB784 0 48%,transparent 48.3%),#49A56F;
+  --tile-accent:radial-gradient(circle at 100% 100%,rgba(255,255,255,.16) 0 70px,transparent 71px),#49A56F;
+  --tile-warm:#FBF3E8; --tile-rose:#EAF5EE;
+  --on-accent:#FFFFFF; --dot-on:#FFFFFF; --dot-off:rgba(255,255,255,.35);
+  --stamp-on:#FFFFFF; --stamp-ink:#49A56F; --stamp-off:rgba(255,255,255,.18); --stamp-line:transparent; --stamp-off-ink:rgba(255,255,255,.6); --stamp-radius:50%;
+  --nav-bg:#FFFFFF; --nav-active:#49A56F; --nav-active-ink:#FFFFFF; --cat-on:#49A56F;
+  --delta:#DDF0E3; --dark-bar:linear-gradient(90deg,#C98A45,#FFFFFF); --soft-icon:#EAF5EE;
+  --font:"Outfit",system-ui,sans-serif; --font-head:"Outfit",system-ui,sans-serif; --head-w:800; --head-ls:-.02em;
+  --splash-bg:radial-gradient(circle at 50% 120%,#5DB784 0 50vmax,transparent 50.2vmax),#49A56F;
+}
+:root[data-theme="arc"] .sky{display:none}
+:root[data-theme="arc"] body{background:#FFFFFF}
+:root[data-theme="arc"] .tile{backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-theme="arc"] .tile.warm,:root[data-theme="arc"] .tile.rose{border:0;box-shadow:none}
+:root[data-theme="arc"] .icon-sq{background:#49A56F;color:#fff}
+:root[data-theme="arc"] .nav{backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:0 16px 32px -14px rgba(30,42,36,.45)}
+:root[data-theme="arc"] .nav button.active{box-shadow:0 8px 16px -8px rgba(73,165,111,.9)}
+:root[data-theme="arc"] .cartbar{background:#1E2A24;border-radius:22px}
+:root[data-theme="arc"] .btn.red{border-radius:999px}
+:root[data-theme="arc"] .sheet{border-radius:32px 32px 0 0}
+/* butiran item: bulatan hijau di belakang minuman, add-on jadi cip */
+:root[data-theme="arc"] .ps-hero{flex-direction:column;align-items:center;text-align:center;gap:2px;margin:6px 0 4px}
+:root[data-theme="arc"] .ps-hero .pic{width:178px;height:178px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#5DB784 0 58%,#49A56F 58.5%);margin:34px auto 12px;overflow:visible;animation:arcPop .6s cubic-bezier(.22,1,.36,1) both}
+:root[data-theme="arc"] .ps-hero .pic svg.art{width:106px;height:auto;margin-top:-58px;filter:drop-shadow(0 16px 14px rgba(0,0,0,.22));animation:arcFloat .7s .1s cubic-bezier(.22,1,.36,1) both}
+:root[data-theme="arc"] .ps-hero .pic > svg.i{width:64px;height:64px;color:#fff}
+:root[data-theme="arc"] .ps-hero .pic img.pimg{width:150%;max-width:none;height:auto;margin-top:-40%;filter:drop-shadow(0 16px 14px rgba(0,0,0,.22));animation:arcFloat .7s .1s cubic-bezier(.22,1,.36,1) both}
+:root[data-theme="arc"] .ps-hero h2{font-size:24px}
+:root[data-theme="arc"] .ps-hero .mono{color:#49A56F;font-size:20px}
+@keyframes arcPop{from{transform:scale(.4);opacity:0}}
+@keyframes arcFloat{from{transform:translateY(40px) scale(.8);opacity:0}}
+:root[data-theme="arc"] .opts{background:none;border:0;display:flex;flex-wrap:wrap;gap:8px}
+:root[data-theme="arc"] .radio{position:relative;padding:0;gap:0}
+:root[data-theme="arc"] .radio input{position:absolute;opacity:0;pointer-events:none}
+:root[data-theme="arc"] .radio span{flex:none;padding:9px 14px;border-radius:999px;border:1.5px solid #E3E9E5;background:#fff;font-size:13.5px;transition:background .25s,border-color .25s,color .25s}
+:root[data-theme="arc"] .radio em{display:none}
+:root[data-theme="arc"] .radio input:checked+span{background:#49A56F;border-color:#49A56F;color:#fff}
+:root[data-theme="arc"] .radio input:focus-visible+span{outline:2px solid #1E2A24;outline-offset:2px}
+:root[data-theme="arc"] .radio span::after{content:attr(data-p);margin-left:4px;font-weight:600;color:#3C915F}
+:root[data-theme="arc"] .radio input:checked+span::after{color:#DDF0E3}
+:root[data-theme="arc"] .opt{width:100%;background:var(--surface);border-radius:16px}
+/* ---- Home gaya Café Arc ---- */
+:root:not([data-theme="arc"]) .ah{display:none!important}
+:root[data-theme="arc"] .ph-home{display:block}
+:root[data-theme="arc"] .ph-chips,:root[data-theme="arc"] .ph-tiles{display:none}
+:root[data-theme="arc"] #s-home .bento > :not(#installTile){display:none!important}
+:root[data-theme="arc"] #s-home .bento{margin-top:16px}
+:root[data-theme="arc"] #s-home::before{content:"";position:absolute;left:-30%;right:-30%;top:0;height:calc(330px + var(--safe-t));background:radial-gradient(ellipse 60% 80% at 50% 0%,#5DB784 0 60%,transparent 60.5%),#49A56F;border-radius:0 0 50% 50%;pointer-events:none}
+:root[data-theme="arc"] #s-home > *{position:relative}
+:root[data-theme="arc"] #s-home .head{margin-bottom:6px}
+:root[data-theme="arc"] #s-home .head small,:root[data-theme="arc"] #s-home .head h1{color:#fff}
+:root[data-theme="arc"] #s-home .theme-btn{background:rgba(255,255,255,.2);color:#fff}
+.ah-hero{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:end;color:#fff;min-height:186px}
+.ah-pts small,.ah-st small{display:block;font-size:12px;font-weight:600;opacity:.85;letter-spacing:.04em;text-transform:uppercase}
+.ah-pts b{display:block;font-family:var(--font-head);font-size:46px;line-height:1;font-weight:800;letter-spacing:-.02em;margin:4px 0 8px}
+.ah-pts span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);border-radius:99px;padding:5px 10px}
+.ah-st{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ah-st > div:first-child{display:flex;align-items:baseline;gap:8px}
+.ah-st b{font-family:var(--font-head);font-size:17px}
+.ah-dots{display:flex;flex-wrap:wrap;gap:5px;max-width:170px}
+.ah-dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}
+.ah-dots i.on{background:#fff}
+.ah-cup{position:relative;height:186px;display:grid;place-items:end center}
+.ah-cup::before{content:"";position:absolute;left:50%;bottom:6px;width:112px;height:112px;margin-left:-56px;border-radius:50%;background:rgba(255,255,255,.16)}
+.ah-cup svg.art{position:relative;width:92px;height:auto;filter:drop-shadow(0 16px 14px rgba(0,0,0,.25));animation:arcBob 4s ease-in-out infinite alternate}
+.ah-cup img.pimg{position:relative;width:120px;height:auto;filter:drop-shadow(0 16px 14px rgba(0,0,0,.25))}
+@keyframes arcBob{to{transform:translateY(-6px) rotate(2deg)}}
+.ah-short{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff;border-radius:24px;padding:14px 8px;margin:22px 0 22px;box-shadow:0 18px 34px -20px rgba(30,42,36,.45)}
+.ah-short button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink);padding:2px 0}
+.ah-short i{width:48px;height:48px;border-radius:16px;background:#EAF5EE;color:#3C915F;display:grid;place-items:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.ah-short i svg{width:23px;height:23px}
+.ah-short button:active i{transform:scale(.9)}
+.ah-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 10px}
+.ah-h b{font-size:17px;font-weight:800}
+.ah-h button{font-size:13px;font-weight:700;color:#3C915F}
+:root[data-theme="arc"] .ph-bars i{background:rgba(30,42,36,.1)}
+:root[data-theme="arc"] .ph-bars i b{background:#49A56F}
+:root[data-theme="arc"] .ph-slide{box-shadow:0 18px 30px -18px rgba(30,42,36,.55)}
+.ah-info{background:var(--surface);border-radius:24px;padding:6px 16px;margin-top:6px}
+.ah-row{display:flex;align-items:center;gap:12px;padding:12px 0}
+.ah-row+.ah-row{border-top:1px solid rgba(30,42,36,.07)}
+.ah-row > i{width:40px;height:40px;border-radius:13px;background:#fff;color:#3C915F;display:grid;place-items:center;flex:none}
+.ah-row > i svg{width:20px;height:20px}
+.ah-row > div{flex:1;min-width:0}
+.ah-row b{display:block;font-size:14.5px}
+.ah-row span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.ah-open::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#C0392B;margin-right:6px;vertical-align:1px}
+.ah-open.on::before{background:#2FA35F;box-shadow:0 0 0 3px rgba(47,163,95,.2)}
+.ah-row .mini{flex:none;height:34px;padding:0 14px;border-radius:99px;background:#49A56F;color:#fff;font-size:12.5px;font-weight:700}
+/* ---- Menu gaya Café Arc ---- */
+.am{display:none}
+:root[data-theme="arc"] #s-menu > .cats,:root[data-theme="arc"] #s-menu > .prod-grid{display:none}
+:root[data-theme="arc"] #s-menu{padding-bottom:0}
+:root[data-theme="arc"] #s-menu > .head{margin-bottom:0}
+:root[data-theme="arc"] .am{display:block}
+.am-stage{--am-d:680px;--am-top:62px;position:relative;margin:0 calc(-1 * max(18px,env(safe-area-inset-left,0px)));height:max(640px,calc(100dvh - 78px - var(--safe-t)));overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.am-stage::before{content:"";position:absolute;left:0;right:0;bottom:0;top:calc(var(--am-top) + var(--am-d) / 2);background:#49A56F}
+.am-arch{position:absolute;left:50%;top:var(--am-top);width:var(--am-d);height:var(--am-d);margin-left:calc(var(--am-d) / -2);border-radius:50%;background:#49A56F}
+.am-arch::after{content:"";position:absolute;left:14%;top:14%;width:72%;height:72%;border-radius:50%;background:#5DB784;opacity:.55}
+.am-rim{position:absolute;left:50%;top:calc(var(--am-top) + var(--am-d) / 2);width:0;height:0;z-index:3}
+.am-cat{position:absolute;left:-42px;top:-36px;width:84px;text-align:center;color:#fff;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .4s}
+.am-cat i{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 5px;border-radius:50%;background:#fff;color:#3C915F;box-shadow:0 10px 18px -10px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.am-cat i svg{width:26px;height:26px}
+.am-cat em{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.85;line-height:1.2}
+.am-cat.on i{transform:scale(1.14);box-shadow:0 0 0 4px rgba(255,255,255,.35),0 14px 24px -10px rgba(0,0,0,.4)}
+.am-cat.on em{opacity:1}
+.am-rim.live .am-cat{transition:none}
+.am-car{position:absolute;left:0;right:0;top:calc(var(--am-top) + 112px);height:230px;z-index:2}
+.am-it{position:absolute;left:50%;top:0;width:170px;height:230px;margin-left:-85px;display:grid;place-items:center;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .4s;-webkit-tap-highlight-color:transparent}
+.am-it .disc{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-62px 0 0 -80px;border-radius:50%;background:rgba(255,255,255,.16);transition:opacity .4s}
+.am-it:not(.on) .disc{opacity:0}
+.am-it svg.art{position:relative;width:112px;height:auto;filter:drop-shadow(0 18px 16px rgba(0,0,0,.22))}
+.am-it > svg.i{position:relative;width:84px;height:84px;padding:20px;border-radius:50%;background:#fff;color:#3C915F;box-shadow:0 14px 24px -12px rgba(0,0,0,.35)}
+.am-it img.pimg{position:relative;width:170px;height:200px;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(0,0,0,.22))}
+.am-car.drag .am-it{transition:none}
+.am-car.swap .am-it{opacity:0!important;transform:translateY(60px) scale(.8)!important}
+.am-arrow{position:absolute;top:calc(var(--am-top) + 200px);z-index:4;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center}
+.am-arrow svg{width:18px;height:18px}
+.am-arrow.l{left:max(10px,env(safe-area-inset-left,0px))}.am-arrow.r{right:max(10px,env(safe-area-inset-right,0px))}
+.am-arrow.r svg{transform:rotate(180deg)}
+.am-arrow:disabled{opacity:0;pointer-events:none}
+.am-nm{position:absolute;left:24px;right:24px;top:calc(var(--am-top) + 350px);text-align:center;color:#fff;z-index:3;transition:opacity .25s,transform .35s}
+.am-nm small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;opacity:.8;text-transform:uppercase}
+.am-nm b{display:block;font-size:20px;font-weight:700;line-height:1.2;margin:2px 0}
+.am-nm span{font-size:16px;font-weight:600;letter-spacing:.06em;opacity:.95}
+.am-nm.out{opacity:0;transform:translateY(8px)}
+.am-dots{position:absolute;left:0;right:0;top:calc(var(--am-top) + 438px);display:flex;justify-content:center;align-items:center;gap:12px;z-index:3}
+.am-dots button{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:all .35s}
+.am-dots button.on{width:16px;height:16px;background:transparent;box-shadow:0 0 0 2px #fff inset}
+.am-go{position:absolute;left:50%;top:calc(var(--am-top) + 468px);transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:#fff;color:#1E2A24;font-weight:700;font-size:15px;box-shadow:0 14px 26px -14px rgba(0,0,0,.45);white-space:nowrap}
+.am-go svg{width:18px;height:18px;color:#49A56F}
+.am-go:active{transform:translateX(-50%) scale(.96)}
+.am-empty{position:absolute;left:24px;right:24px;top:calc(var(--am-top) + 200px);text-align:center;color:#fff;z-index:3}
+@media (prefers-reduced-motion:reduce){.am-cat,.am-it,.am-nm{transition:none}.ah-cup svg.art{animation:none}}
+/* gambar item yang dimuat naik admin */
+img.pimg{display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.prod .pic img.pimg,.pm-pic img.pimg{width:100%;height:100%;object-fit:contain;padding:6%}
+.ps-hero .pic img.pimg{width:100%;height:100%;object-fit:contain}
 /* ---- prestasi: tema pejal tidak perlukan kesan kaca ---- */
 :root[data-theme="sage"] .tile,:root[data-theme="grid"] .tile,:root[data-theme="clay"] .tile,:root[data-theme="indigo"] .tile,:root[data-theme="matcha"] .tile,
 :root[data-theme="sage"] .nav,:root[data-theme="grid"] .nav,:root[data-theme="indigo"] .nav,:root[data-theme="matcha"] .nav{backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -864,6 +1007,19 @@ a.row{color:inherit;text-decoration:none}
           <button class="ph-chip" data-go="cap"><span>Kad cap</span><b class="mono" id="phSt">0/10</b><i data-ic="cup"></i></button>
           <button class="ph-chip" data-go="profile"><span>Tahap</span><b id="phTier">Gold</b><i data-ic="crown"></i></button>
         </div>
+        <!-- Home gaya Café Arc (hanya dalam reka bentuk "arc") -->
+        <div class="ah ah-hero">
+          <div><div class="ah-pts"><small>Point anda</small><b class="mono" id="ahPts">0</b><span><svg class="i" data-ic="crown" style="width:14px;height:14px"></svg><em id="ahTier" style="font-style:normal">Gold</em></span></div>
+            <div class="ah-st"><div><small>Kad cap</small><b class="mono" id="ahSt">0/10</b></div><div class="ah-dots" id="ahDots"></div></div></div>
+          <div class="ah-cup" id="ahCup"></div>
+        </div>
+        <div class="ah ah-short">
+          <button type="button" data-action="qr"><i data-ic="qr"></i><span>Kod QR</span></button>
+          <button type="button" data-go="menu"><i data-ic="bag"></i><span>Order</span></button>
+          <button type="button" data-go="rewards"><i data-ic="gift"></i><span>Ganjaran</span></button>
+          <button type="button" data-go="cap"><i data-ic="cup"></i><span>Kad cap</span></button>
+        </div>
+        <div class="ah ah-h"><b>Promosi</b><button type="button" data-go="rewards">Lihat ganjaran</button></div>
         <div class="ph-car" id="phCar" aria-roledescription="karusel" aria-label="Promosi">
           <div class="ph-bars" id="phBars"></div>
           <div class="ph-track" id="phTrack"></div>
@@ -873,6 +1029,12 @@ a.row{color:inherit;text-decoration:none}
             <svg class="ill" viewBox="0 0 100 100" aria-hidden="true"><circle cx="58" cy="58" r="40" fill="var(--brand)" opacity=".14"/><path d="M34 40h40l-5 46a5 5 0 0 1-5 4H44a5 5 0 0 1-5-4z" fill="var(--brand)"/><rect x="30" y="34" width="48" height="8" rx="4" fill="var(--brand-deep)"/><path d="M56 34 60 14" stroke="var(--brand-deep)" stroke-width="4" stroke-linecap="round"/><circle cx="54" cy="64" r="9" fill="#fff"/></svg></button>
           <button class="ph-tile" data-action="preorder"><b>PRE-ORDER</b><span>Pilih waktu ambil</span>
             <svg class="ill" viewBox="0 0 100 100" aria-hidden="true"><circle cx="58" cy="58" r="40" fill="var(--brand)" opacity=".14"/><circle cx="58" cy="60" r="28" fill="var(--brand)"/><circle cx="58" cy="60" r="21" fill="#fff"/><path d="M58 47v13l9 6" stroke="var(--brand-deep)" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect x="50" y="24" width="16" height="7" rx="3" fill="var(--brand-deep)"/></svg></button>
+        </div>
+        <div class="ah ah-h" style="margin-top:8px"><b>Maklumat kedai</b></div>
+        <div class="ah ah-info">
+          <div class="ah-row"><i data-ic="clock"></i><div><b class="ah-open" id="ahOpen">Dibuka</b><span id="ahHours">08:00 – 22:00</span></div><button type="button" class="mini" data-go="menu">Pesan</button></div>
+          <div class="ah-row"><i data-ic="store"></i><div><b id="ahShop">Kafe Demo</b><span id="ahAddr">Ambil di kaunter</span></div></div>
+          <div class="ah-row" id="ahPhoneRow" hidden><i data-ic="bell"></i><div><b>Hubungi kedai</b><span id="ahPhone"></span></div></div>
         </div>
       </div>
       <div class="bento">
@@ -924,6 +1086,19 @@ a.row{color:inherit;text-decoration:none}
       <header class="head"><div><small>Pesan &amp; ambil di kaunter</small><h1>Menu</h1></div><button class="pill-dark" data-action="openCart" id="m-cartpill">0 item</button></header>
       <div class="cats" id="m-cats"></div>
       <div class="prod-grid" id="m-grid"></div>
+      <!-- Menu gaya Café Arc: kategori di bibir arka, karusel minuman -->
+      <div class="am" id="am">
+        <div class="am-stage" id="amStage">
+          <div class="am-arch" aria-hidden="true"></div>
+          <div class="am-rim" id="amRim" role="tablist" aria-label="Kategori menu"></div>
+          <div class="am-car" id="amCar" aria-roledescription="karusel" aria-label="Item menu"></div>
+          <button type="button" class="am-arrow l" data-am="prev" aria-label="Item sebelum"><svg class="i" data-ic="back"></svg></button>
+          <button type="button" class="am-arrow r" data-am="next" aria-label="Item seterusnya"><svg class="i" data-ic="back"></svg></button>
+          <div class="am-nm" id="amNm" aria-live="polite"><small id="amTag"></small><b id="amName"></b><span id="amPrice"></span></div>
+          <div class="am-dots" id="amDots"></div>
+          <button type="button" class="am-go" data-am="open" id="amGo"><svg class="i" data-ic="plus"></svg>Pilih &amp; tambah</button>
+        </div>
+      </div>
       <!-- Menu gaya Promo Carousel: rel kategori kiri + seksyen 2 lajur -->
       <div class="pm" id="pm">
         <div class="pm-top">
@@ -1467,7 +1642,9 @@ function drinkArt(c){
   <path d="M28 34c6 3 10-3 16 0s10-3 16 0" stroke="${drz}" stroke-width="3" fill="none" stroke-linecap="round"/>
   <circle cx="46" cy="112" r="16" fill="#3B5B3E"/><text x="46" y="118" text-anchor="middle" font-family="Fredoka,Plus Jakarta Sans,sans-serif" font-weight="700" font-size="17" fill="#fff">${esc((CONFIG.brand||"K")[0].toLowerCase())}</text></svg>`;
 }
+function imgHTML(p){ return p&&typeof p.img==="string"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(p.img) ? `<img class="pimg" src="${p.img}" alt="">` : ""; }
 function picHTML(p,i=0){
+  if(p.img) { const h=imgHTML(p); if(h) return h; }
   const isDrink = p.art || (p.cat||"")==="Minuman";
   if(THEME.art==="drink" && isDrink) return drinkArt(Array.isArray(p.art)?p.art:ART_DEFAULT[i%ART_DEFAULT.length]);
   return icon(p.icon||"cup");
@@ -1509,7 +1686,72 @@ function renderMenuPromo(){
       <span class="pm-pic">${picHTMLAny(p,k++)}</span><small>${esc(p.tag||p.cat||"")}</small><b>${esc(p.name)}</b><span class="pr">${rm2(p.price)}</span></button>`).join("")}</div>`
       :`<div class="pm-empty">Tiada item sepadan.</div>`}</section>`).join("");
 }
-function picHTMLAny(p,i){ const isDrink=p.art||(p.cat||"")!=="Snek"; return isDrink && p.icon!=="bread" && p.icon!=="bowl" ? drinkArt(Array.isArray(p.art)?p.art:ART_DEFAULT[i%ART_DEFAULT.length]) : icon(p.icon||"cup"); }
+function picHTMLAny(p,i){ if(p.img){ const h=imgHTML(p); if(h) return h; } const isDrink=p.art||(p.cat||"")!=="Snek"; return isDrink && p.icon!=="bread" && p.icon!=="bowl" ? drinkArt(Array.isArray(p.art)?p.art:ART_DEFAULT[i%ART_DEFAULT.length]) : icon(p.icon||"cup"); }
+/* =========================================================
+   MENU GAYA CAFÉ ARC — kategori menunggang bibir arka hijau,
+   minuman di atas karusel. Leret arka / karusel atau ketik.
+   ========================================================= */
+let amCat=0, amIdx=0, amBuilt="";
+function amCats(){ const items=activeMenu(); return [...new Set(items.map(p=>p.cat||"Lain-lain"))].map(c=>({name:c,items:items.filter(p=>(p.cat||"Lain-lain")===c)})); }
+function amSize(){ const st=$("#amStage"); if(!st) return 390; const W=st.clientWidth||390; st.style.setProperty("--am-d",Math.round(Math.min(W*1.72,780))+"px"); return W; }
+function renderMenuArc(){
+  const cats=amCats(), key=JSON.stringify(cats.map(c=>[c.name,c.items.map(p=>[p.id,p.name,p.price,(p.img||"").length])]));
+  if(!cats.length){ $("#amRim").innerHTML=""; $("#amCar").innerHTML=`<div class="am-empty">Belum ada item dalam menu.</div>`; $("#amNm").hidden=true; $("#amGo").hidden=true; return; }
+  $("#amNm").hidden=false; $("#amGo").hidden=false;
+  amCat=Math.min(amCat,cats.length-1);
+  if(key!==amBuilt){ amBuilt=key;
+    $("#amRim").innerHTML=cats.map((c,i)=>`<button type="button" class="am-cat" role="tab" data-amcat="${i}"><i>${icon(CAT_ICON[c.name]||"cup")}</i><em>${esc(c.name)}</em></button>`).join("");
+    amBuildCar(); }
+  amSize(); amLayout();
+}
+function amBuildCar(){
+  const list=amCats()[amCat].items; amIdx=Math.min(amIdx,Math.max(0,list.length-1));
+  $("#amCar").innerHTML=list.map((p,i)=>`<button type="button" class="am-it" data-ami="${i}" aria-label="${esc(p.name)}, ${rm2(p.price)}"><span class="disc"></span>${picHTMLAny(p,i)}</button>`).join("");
+  $("#amDots").innerHTML=list.length>1?list.map((p,i)=>`<button type="button" data-amdot="${i}" aria-label="${esc(p.name)}"></button>`).join(""):"";
+}
+function amLayout(drag=0, rimDrag=0){
+  const W=amSize(), cats=amCats(); if(!cats.length) return;
+  $$("#amRim .am-cat").forEach((b,i)=>{ const o=i-amCat+rimDrag, a=Math.abs(o);
+    b.style.transform=`rotate(${o*27}deg) translateY(calc(var(--am-d) / -2 + 46px)) rotate(${-o*27}deg)`;
+    b.style.opacity=a>2.4?0:a>1.4?.45:1; b.tabIndex=a>1.4?-1:0; b.classList.toggle("on",i===amCat); b.setAttribute("aria-selected",i===amCat); });
+  const list=cats[amCat].items, step=Math.min(W*.36,170);
+  $$("#amCar .am-it").forEach((el,i)=>{ const o=i-amIdx+drag, a=Math.abs(o);
+    el.style.transform=`translateX(${o*step}px) translateY(${Math.min(a,1.6)*34}px) scale(${Math.max(.5,1-a*.42)})`;
+    el.style.opacity=a>2.3?0:a>1.3?.45:1; el.style.zIndex=20-Math.round(a*2); el.classList.toggle("on",i===amIdx); el.tabIndex=i===amIdx?0:-1; });
+  $$("#amDots button").forEach((d,i)=>d.classList.toggle("on",i===amIdx));
+  const p=list[amIdx];
+  if(p && !drag){ $("#amTag").textContent=p.tag||cats[amCat].name; $("#amName").textContent=p.name; $("#amPrice").textContent=rm2(p.price); }
+  $(".am-arrow.l").disabled=amIdx<=0; $(".am-arrow.r").disabled=amIdx>=list.length-1;
+}
+function amNameSwap(){ const n=$("#amNm"); if(reduceMotion){ amLayout(); return; } n.classList.add("out"); setTimeout(()=>{ amLayout(); n.classList.remove("out"); },180); amLayout(0); }
+function amGoItem(i){ const list=amCats()[amCat].items; i=Math.max(0,Math.min(list.length-1,i)); if(i===amIdx){ amLayout(); return; } amIdx=i; amNameSwap(); if(navigator.vibrate) navigator.vibrate(8); }
+function amGoCat(i){ const cats=amCats(); i=Math.max(0,Math.min(cats.length-1,i)); if(i===amCat){ amLayout(); return; }
+  amCat=i; amIdx=0; const car=$("#amCar"); amLayout();
+  if(reduceMotion){ amBuildCar(); amLayout(); return; }
+  car.classList.add("swap"); $("#amNm").classList.add("out");
+  setTimeout(()=>{ amBuildCar(); amLayout(); requestAnimationFrame(()=>{ car.classList.remove("swap"); $("#amNm").classList.remove("out"); }); },260); }
+(function(){
+  const st=$("#amStage"); let d=null, block=0;
+  st.addEventListener("pointerdown",e=>{ if(THEME.id!=="arc"||e.button>0) return; const onRim=e.target.closest("#amRim")||e.clientY<$("#amCar").getBoundingClientRect().top;
+    if(!e.target.closest("#amCar")&&!onRim) return; d={x:e.clientX,y:e.clientY,dx:0,rim:!!onRim&&!e.target.closest("#amCar"),on:false,id:e.pointerId}; });
+  st.addEventListener("pointermove",e=>{ if(!d||e.pointerId!==d.id) return; d.dx=e.clientX-d.x; const dy=e.clientY-d.y;
+    if(!d.on){ if(Math.abs(d.dx)>8&&Math.abs(d.dx)>Math.abs(dy)){ d.on=true; try{st.setPointerCapture(d.id);}catch(_){} if(d.rim) $("#amRim").classList.add("live"); else $("#amCar").classList.add("drag"); } else if(Math.abs(dy)>10){ d=null; } return; }
+    const W=st.clientWidth; if(d.rim) amLayout(0,d.dx/(W*.45)); else amLayout(-d.dx/Math.min(W*.36,170)); });
+  const end=e=>{ if(!d||(e&&e.pointerId!==d.id)) return; const k=d; d=null; $("#amCar").classList.remove("drag"); $("#amRim").classList.remove("live"); if(!k.on) return; block=Date.now()+250;
+    const W=st.clientWidth;
+    if(k.rim){ const n=Math.round(-k.dx/(W*.45))||(Math.abs(k.dx)>30?-Math.sign(k.dx):0); amGoCat(amCat+n); }
+    else { const n=Math.round(-k.dx/Math.min(W*.36,170))||(Math.abs(k.dx)>30?-Math.sign(k.dx):0); amGoItem(amIdx+n); } };
+  st.addEventListener("pointerup",end); st.addEventListener("pointercancel",end);
+  st.addEventListener("click",e=>{ if(Date.now()<block){ e.preventDefault(); e.stopPropagation(); return; }
+    const c=e.target.closest("[data-amcat]"); if(c){ amGoCat(+c.dataset.amcat); return; }
+    const it=e.target.closest("[data-ami]"); if(it){ const i=+it.dataset.ami; if(i===amIdx){ const p=amCats()[amCat].items[i]; if(p) openProduct(p.id); } else amGoItem(i); return; }
+    const dt=e.target.closest("[data-amdot]"); if(dt){ amGoItem(+dt.dataset.amdot); return; }
+    const b=e.target.closest("[data-am]"); if(!b) return;
+    if(b.dataset.am==="prev") amGoItem(amIdx-1); if(b.dataset.am==="next") amGoItem(amIdx+1);
+    if(b.dataset.am==="open"){ const p=amCats()[amCat].items[amIdx]; if(p) openProduct(p.id); } },true);
+  st.addEventListener("keydown",e=>{ if(THEME.id!=="arc") return; if(e.key==="ArrowRight"){ e.preventDefault(); e.target.closest("#amRim")?amGoCat(amCat+1):amGoItem(amIdx+1); } if(e.key==="ArrowLeft"){ e.preventDefault(); e.target.closest("#amRim")?amGoCat(amCat-1):amGoItem(amIdx-1); } });
+  addEventListener("resize",()=>{ if(THEME.id==="arc"&&curScreen==="menu") amLayout(); });
+})();
 function pmSetCat(id){ $$("#pmCats .pm-cat").forEach(b=>b.classList.toggle("on",b.dataset.pmcat===id)); const on=$(`#pmCats .pm-cat[data-pmcat="${id}"]`); on?.scrollIntoView({block:"nearest"}); }
 $("#s-menu").addEventListener("scroll",()=>{
   if(THEME.id!=="promo"||Date.now()<pmSpyLock) return;
@@ -1534,6 +1776,7 @@ $("#pmQ").addEventListener("input",e=>{ pmQuery=e.target.value.trim(); renderMen
 
 function renderMenu(){
   if(THEME.id==="promo"){ renderMenuPromo(); return; }
+  if(THEME.id==="arc"){ renderMenuArc(); return; }
   const items=activeMenu(), cats=["Semua",...new Set(items.map(p=>p.cat||"Lain-lain"))];
   if(!cats.includes(menuCat)) menuCat="Semua";
   $("#m-cats").innerHTML=cats.map(c=>`<button class="cat ${c===menuCat?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
@@ -1565,7 +1808,7 @@ function renderProduct(){
   const groups=(p.groups||[]).map(g=>{
     const opts=actOpts(g); if(!opts.length) return "";
     if(g.type==="single") return `<div class="grp"><div class="grp-h"><b>${esc(g.name)}</b><small class="${g.required?"req":""}">${g.required?"Pilih 1 · wajib":"Pilih 1 · pilihan"}</small></div>
-      <div class="opts">${opts.map(o=>`<label class="radio"><input type="radio" name="g-${g.id}" value="${o.id}" data-g="${g.id}" ${pick.sel[g.id]===o.id?"checked":""}><span>${esc(o.name)}</span><em>+${rm2(o.price)}</em></label>`).join("")}</div></div>`;
+      <div class="opts">${opts.map(o=>`<label class="radio"><input type="radio" name="g-${g.id}" value="${o.id}" data-g="${g.id}" ${pick.sel[g.id]===o.id?"checked":""}><span data-p="${o.price>0?"+"+rm2(o.price):""}">${esc(o.name)}</span><em>+${rm2(o.price)}</em></label>`).join("")}</div></div>`;
     const tot=groupCount(g), full=g.max>0&&tot>=g.max;
     return `<div class="grp"><div class="grp-h"><b>${esc(g.name)}</b><small>${g.max>0?`Pilih sehingga ${g.max} · ${tot}/${g.max}`:`Pilihan · ${tot} dipilih`}</small></div>
       <div class="opts">${opts.map(o=>{const q=pick.sel[g.id][o.id]||0, hit=q>=(o.max||99);
@@ -1861,11 +2104,12 @@ function visiblePromos(){
   return PROMOS.filter(p=>window.PromoBanner&&PromoBanner.status(p)==="live" && (p.tiers==="all"||!p.tiers||(p.tiers==="gold"&&r>=1)||(p.tiers==="platinum"&&r>=2)));
 }
 function pStat(id,k){ try{ const st=JSON.parse(localStorage.getItem(PSTAT_KEY)||"{}"); st[id]=st[id]||{v:0,t:0}; st[id][k]++; localStorage.setItem(PSTAT_KEY,JSON.stringify(st)); }catch(e){} }
-const promoOn=()=>THEME.id==="promo";
+const promoOn=()=>THEME.id==="promo"||THEME.id==="arc";
 function renderPromoHome(){
   if(!promoOn()||!window.PromoBanner) return;
   PromoBanner.ensureCSS();
   const tr=$("#phTrack"); if(!tr) return;
+  if(THEME.id==="arc") renderArcHome();
   $("#phPts").textContent=fmt(S.points); $("#phSt").textContent=`${S.stamps}/${CONFIG.stampTarget}`; $("#phTier").textContent=tierInfo().name;
   const list=visiblePromos(), key=JSON.stringify(list.map(p=>[p.id,p.h1,p.h2,p.style,p.kind,(p.img||"").length,p.tag,p.badge,p.cta]));
   if(key===pBuilt) return; pBuilt=key;
@@ -1874,6 +2118,17 @@ function renderPromoHome(){
     :`<div class="ph-empty">Tiada promosi aktif buat masa ini.</div>`;
   pIdx=Math.min(pIdx,Math.max(0,list.length-1)); pT0=performance.now(); pProg=0;
   requestAnimationFrame(()=>{ promoGo(pIdx,false); promoScroll(); });
+}
+function renderArcHome(){
+  const T=CONFIG.stampTarget;
+  $("#ahPts").textContent=fmt(S.points); $("#ahTier").textContent=tierInfo().name; $("#ahSt").textContent=`${S.stamps}/${T}`;
+  $("#ahDots").innerHTML=Array.from({length:T},(_,i)=>`<i class="${i<S.stamps?"on":""}"></i>`).join("");
+  const pop=activeMenu().find(p=>p.popular&&p.icon!=="bowl"&&p.icon!=="bread")||activeMenu()[0];
+  const ck=pop?pop.id+(pop.img||"").length:""; const cup=$("#ahCup"); if(cup.dataset.k!==ck){ cup.dataset.k=ck; cup.innerHTML=pop?picHTMLAny(pop,0):""; }
+  const open=asapOpen(); $("#ahOpen").textContent=open?"Dibuka sekarang":"Tutup sekarang"; $("#ahOpen").classList.toggle("on",open);
+  $("#ahHours").textContent=`Waktu pickup ${SHOP.open||"08:00"} – ${SHOP.close||"22:00"}${SHOP.preorder?" · Pre-order dibuka":""}`;
+  $("#ahShop").textContent=CONFIG.brand; $("#ahAddr").textContent=SHOP.address||"Pesan dalam app, ambil di kaunter";
+  $("#ahPhoneRow").hidden=!SHOP.phone; $("#ahPhone").textContent=SHOP.phone||"";
 }
 function promoSlides(){ return [...$$("#phTrack .ph-slide")]; }
 function promoGo(i,smooth=true){

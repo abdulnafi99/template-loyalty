@@ -1,5 +1,14 @@
 # Nota Versi
 
+## v1.7.0 — Reka bentuk ke-11: ★ Café Arc
+- Reka bentuk spesial baharu **Café Arc** (`?tema=arc`): hijau kafe, fon Outfit.
+  - **Home**: panel arka hijau dengan point, tahap dan kad cap; pintasan Kod QR, Order, Ganjaran dan Kad cap; karusel promosi; kad maklumat kedai (status buka/tutup, waktu pickup, alamat, telefon).
+  - **Menu**: kategori di bibir arka hijau (leret atau ketik), minuman di atas karusel (leret, anak panah atau titik). Ketik minuman di tengah atau "Pilih & tambah" untuk buka butiran.
+  - **Butiran item**: bulatan hijau di belakang minuman, add-on "pilih satu" dipapar sebagai cip.
+- **Gambar item menu**: admin boleh muat naik gambar di Menu → Edit produk (PNG/JPG/WebP, dikecilkan sendiri). Gambar dipapar di semua reka bentuk; tanpa gambar, ikon atau lukisan minuman digunakan.
+- Tetapan admin baharu: **Alamat kedai** dan **No. telefon kedai** (dipapar di Home Café Arc).
+- Landing page: 11 reka bentuk, dengan kad Café Arc.
+
 ## v1.2.1 — Menu gaya Promo Carousel
 - Rel kategori lebih kecil dan sempit (ikon 20px, kotak 34px), jadi grid item dapat lebih ruang.
 - Skrin Menu dalam reka bentuk Promo Carousel direka semula:
