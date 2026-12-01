@@ -8,7 +8,8 @@
      type:"multi"  → pilih banyak dengan kuantiti.
                      Setiap pilihan ada `max` = had kuantiti untuk SATU item.
                      Kumpulan ada `max` = had jumlah semua pilihan (0 = tiada had).
-   art:[atas, bawah, hiasan] (pilihan) = warna lukisan minuman untuk tema "Sage Curve" & "Promo Carousel".
+   art:[atas, bawah, hiasan] (pilihan) = warna lukisan minuman untuk tema "Sage Curve", "Promo Carousel" & "Café Arc".
+   img (pilihan)         = gambar item (data URL). Admin boleh muat naik di Menu → Edit produk.
    tag (pilihan)         = label kecil di atas nama item (Menu gaya Promo Carousel).
    popular:true          = dipapar dalam kategori "Popular" (Menu gaya Promo Carousel).
      Nak lebih dari had? Pelanggan tambah item yang sama ke troli sekali lagi.
@@ -74,7 +75,9 @@ window.SHOP_SETTINGS = {
   duitnowQR: "",          // gambar QR DuitNow kedai (admin muat naik); kosong = QR contoh
   theme: "frost",         // reka bentuk app pelanggan (lihat SHOP_THEMES di bawah)
   themePicker: true,      // tunjuk butang "Reka bentuk" dalam app (mod demo untuk client pilih)
-  promoInterval: 4,       // saat setiap banner dalam karusel promosi (reka bentuk Promo Carousel)
+  promoInterval: 4,       // saat setiap banner dalam karusel promosi (reka bentuk Promo Carousel & Café Arc)
+  address: "No. 12, Jalan Kafe 3, 47300 Petaling Jaya", // alamat kedai (dipapar di Home reka bentuk Café Arc)
+  phone: "03-5555 0123",  // no. telefon kedai (kosong = tidak dipapar)
 };
 
 /* =========================================================
@@ -84,6 +87,7 @@ window.SHOP_SETTINGS = {
 window.SHOP_THEMES = [
   { id:"promo",  name:"Promo Carousel",    desc:"Karusel promosi bergerak · biru diraja", sw:["#FFFFFF","#0F1B4C","#1D4ED8","#F2F4FA"], meta:"#FFFFFF", stamp:"check", special:true },
   { id:"sage",   name:"Sage Curve",        desc:"Panel melengkung · hijau sage",   sw:["#FFFFFF","#5A8158","#3B5B3E","#A2B08A"], meta:"#FFFFFF", stamp:"cup", art:"drink", special:true },
+  { id:"arc",    name:"Café Arc",          desc:"Arka hijau · karusel minuman",    sw:["#FFFFFF","#49A56F","#1E2A24","#C98A45"], meta:"#49A56F", stamp:"cup", art:"drink", special:true },
   { id:"frost",  name:"Bento Glass Frost", desc:"Kaca cerah · biru langit",        sw:["#EEF2F6","#0F172A","#38BDF8","#FDBA74"], meta:"#EEF2F6", stamp:"check" },
   { id:"grid",   name:"Bento Grid",        desc:"Kelabu hangat · hitam · oren",    sw:["#F1F1EE","#111111","#FF6A1A","#FFFFFF"], meta:"#F1F1EE", stamp:"check" },
   { id:"noir",   name:"Bento Glass Noir",  desc:"Kaca gelap · oren · ungu",        sw:["#0B0B10","#FF7A2F","#8B5CF6","#EC4899"], meta:"#0B0B10", stamp:"check" },
