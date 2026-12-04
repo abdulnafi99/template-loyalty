@@ -10,6 +10,22 @@
   gtag('js', new Date());
   gtag('config', 'AW-18610513276');
 </script>
+<!-- Event snippet for Submit lead form conversion page
+     Dipanggil bila borang "Saya berminat" berjaya dihantar ke WhatsApp. -->
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18610513276/CuGnCMnjlsQdEPzKl6pF',
+      'event_callback': callback
+  });
+  return false;
+}
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PwaStudio — Digital Loyalty + Order PWA untuk Kedai Anda</title>
 <meta name="description" content="Sistem kad loyalti digital dan order melalui app untuk kafe & bisnes kecil. Tiada app store, imbas QR terus guna. Cuba demo sekarang.">
@@ -831,6 +847,8 @@ form.addEventListener("submit", async e => {
     return;
   }
   err.classList.remove("show");
+  // Google Ads: kira conversion "Submit lead form" (WhatsApp dibuka dalam tab baru, jadi tiada url)
+  try { if (typeof gtag_report_conversion === "function") gtag_report_conversion(); } catch (_) {}
   window.open(waLink(), "_blank", "noopener");
 });
 
